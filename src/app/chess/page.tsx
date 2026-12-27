@@ -10,7 +10,7 @@ export default function ChessPage() {
   const [room, setRoom] = useState<"human" | "cpu" | "train">("human");
 
   return (
-    <StudioShell title="Chess">
+    <StudioShell title="Chess" hero="/house/lum-aether-chess.jpg">
       <div className="mb-6 flex flex-wrap gap-2">
         <button
           onClick={() => setRoom("human")}

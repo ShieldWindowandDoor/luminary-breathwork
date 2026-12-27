@@ -38,6 +38,7 @@ import Learn from "@/components/Learn";
 import SettingsPanel from "@/components/SettingsPanel";
 import ProtocolBuilder from "@/components/ProtocolBuilder";
 import ThemeToggle from "@/components/ThemeToggle";
+import HouseMark from "@/components/HouseMark";
 import { useState } from "react";
 
 const NAV: { id: Tab; label: string; icon: typeof Home }[] = [
@@ -76,9 +77,7 @@ export default function HomePage() {
     <div className="flex h-screen bg-slate-950 text-slate-100 font-sans overflow-hidden">
       <aside className="hidden md:flex w-56 flex-col border-r border-slate-800 bg-slate-900/60 p-4 gap-1 overflow-y-auto">
         <div className="flex items-center gap-3 px-2 py-4 mb-2">
-          <div className="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center">
-            <Wind className="w-5 h-5 text-white" />
-          </div>
+          <HouseMark size={32} />
           <h1 className="text-lg font-semibold tracking-tight">Breathwork</h1>
         </div>
         <Link
@@ -114,9 +113,7 @@ export default function HomePage() {
       <div className="flex-1 flex flex-col min-w-0">
         <nav className="md:hidden flex items-center justify-between px-4 py-4 border-b border-slate-800 bg-slate-900/50">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center">
-              <Wind className="w-5 h-5 text-white" />
-            </div>
+            <HouseMark size={32} />
             <h1 className="text-xl font-semibold">Luminaries</h1>
           </div>
           <div className="flex gap-2">

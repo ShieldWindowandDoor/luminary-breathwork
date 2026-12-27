@@ -5,7 +5,7 @@ import MemoryApp from "@/components/studio/MemoryApp";
 
 export default function MemoryPage() {
   return (
-    <StudioShell title="Memory">
+    <StudioShell title="Memory" hero="/house/lum-aether-memory.jpg">
       <MemoryApp />
     </StudioShell>
   );

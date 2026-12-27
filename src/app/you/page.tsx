@@ -23,7 +23,7 @@ export default function YouPage() {
   const into = xpIntoLevel(xp.xp);
 
   return (
-    <StudioShell title="You">
+    <StudioShell title="You" hero="/house/lum-aether-house.jpg">
       <p className="mb-6 max-w-xl text-[#b7b0a6]">
         One login for the house. Every room writes the same XP ledger. Levels
         are 100 XP each. More earn paths come as the rooms grow.

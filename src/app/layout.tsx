@@ -6,7 +6,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Luminaries",
   description:
-    "A breathwork app with guided rhythmic breathing and breath hold tracking.",
+    "One house, many rooms. Breathwork, memory, chess, law, and XP on one login.",
 };
 
 const themeBoot = `(function(){try{var raw=localStorage.getItem('prana-settings');var theme='night';if(raw){var s=JSON.parse(raw);if(s&&s.theme==='day')theme='day';}document.documentElement.setAttribute('data-theme',theme);}catch(e){document.documentElement.setAttribute('data-theme','night');}})();`;

@@ -26,7 +26,7 @@ export default function BoardPage() {
   }, [rows]);
 
   return (
-    <StudioShell title="House board">
+    <StudioShell title="House board" hero="/house/lum-aether-house.jpg">
       <p className="mb-6 max-w-xl text-[#b7b0a6]">
         Honor scores. Anyone can fake a browser timer, so this is a roster of
         what people posted — not a prize list. Reaction times under 90 ms are
