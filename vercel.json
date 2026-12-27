@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/app",
+      "destination": "/breathwork",
+      "permanent": true
+    },
+    {
+      "source": "/app/:path*",
+      "destination": "/breathwork",
+      "permanent": true
+    }
+  ]
+}

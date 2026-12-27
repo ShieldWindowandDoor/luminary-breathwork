@@ -1,0 +1,41 @@
+<!-- wp:html -->
+<style>
+.lum-tr, .lum-tr * { box-sizing: border-box; }
+.lum-tr { font-family: ui-sans-serif, system-ui, sans-serif; color:#eee9e1; background:#2c2a27; width:100vw; max-width:100vw; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw); }
+.lum-tr-wrap { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 40px 0 72px; }
+.lum-tr h1 { font-weight:500; font-size: clamp(32px,5vw,44px); margin: 8px 0 12px; }
+.lum-tr .mute { color:#b7b0a6; line-height:1.65; }
+.lum-tr input { width:100%; background:#2c2a27; color:#eee9e1; border:1px solid #524e48; border-radius:12px; padding:10px 12px; margin: 6px 0 12px; }
+.lum-tr button { font-family:inherit; cursor:pointer; background:#8b85d1; color:#fff; border:0; border-radius:999px; padding:10px 18px; font-weight:600; }
+.lum-card { background:#3a3733; border:1px solid #524e48; border-radius:16px; padding:16px; }
+</style>
+<div class="lum-tr">
+  <div class="lum-tr-wrap">
+    <p style="letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:700;color:#b4aee0;margin:0;">Will</p>
+    <h1>Trust builders</h1>
+    <p class="mute">Name the parties. This is literacy practice, not a way to invent a trust that erases debts.</p>
+    <div class="lum-card mute" id="lum-tr-doc">“Jordan Hale agrees to pay River Sato $400 for a used bicycle, delivered Saturday.”</div>
+    <p style="margin-top:18px;">Who is paying?</p>
+    <input id="lum-tr-a" placeholder="Type the name">
+    <p>Who is receiving?</p>
+    <input id="lum-tr-b" placeholder="Type the name">
+    <button type="button" id="lum-tr-check">Check</button>
+    <p class="mute" id="lum-tr-note"></p>
+  </div>
+</div>
+<script>
+(function () {
+  document.getElementById("lum-tr-check").onclick = function () {
+    var a = document.getElementById("lum-tr-a").value.toLowerCase();
+    var b = document.getElementById("lum-tr-b").value.toLowerCase();
+    var okA = false;
+    if (a.indexOf("jordan") >= 0) { if (a.indexOf("hale") >= 0) okA = true; }
+    var okB = false;
+    if (b.indexOf("river") >= 0) { if (b.indexOf("sato") >= 0) okB = true; }
+    document.getElementById("lum-tr-note").textContent = (okA) ? (okB) ? "Yes. Jordan Hale pays. River Sato receives. A real trust document would still need local counsel." : "Payer is Jordan Hale. Payee is River Sato. Read the sentence again." : "Payer is Jordan Hale. Payee is River Sato. Read the sentence again.";
+      ? "Yes. Jordan Hale pays. River Sato receives. A real trust document would still need local counsel."
+      : "Payer is Jordan Hale. Payee is River Sato. Read the sentence again.";
+  };
+})();
+</script>
+<!-- /wp:html -->

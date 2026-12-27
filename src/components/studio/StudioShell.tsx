@@ -24,13 +24,27 @@ export default function StudioShell({
               <h1 className="text-lg font-semibold tracking-tight">{title}</h1>
             </div>
           </div>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-[#524e48] bg-[#3a3733] px-4 py-2 text-sm text-[#eee9e1] hover:border-[#6d675f]"
-          >
-            <LayoutDashboard className="h-4 w-4" />
-            Studios
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/you"
+              className="rounded-full border border-[#524e48] px-3 py-2 text-sm hover:border-[#6d675f]"
+            >
+              You
+            </Link>
+            <Link
+              href="/board"
+              className="rounded-full border border-[#524e48] px-3 py-2 text-sm hover:border-[#6d675f]"
+            >
+              Board
+            </Link>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 rounded-full border border-[#524e48] bg-[#3a3733] px-4 py-2 text-sm text-[#eee9e1] hover:border-[#6d675f]"
+            >
+              <LayoutDashboard className="h-4 w-4" />
+              Studios
+            </Link>
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>

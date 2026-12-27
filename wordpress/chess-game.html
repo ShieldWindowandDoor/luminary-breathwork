@@ -1,0 +1,66 @@
+<!-- wp:html -->
+<style>
+.lum-ch, .lum-ch * { box-sizing: border-box; }
+.lum-ch { font-family: ui-sans-serif, system-ui, sans-serif; color:#eee9e1; background:#2c2a27; width:100vw; max-width:100vw; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw); }
+.lum-ch-wrap { width: min(640px, calc(100% - 40px)); margin: 0 auto; padding: 40px 0 72px; }
+.lum-ch h1 { font-weight:500; font-size: clamp(32px,5vw,44px); margin: 8px 0 12px; }
+.lum-ch .mute { color:#b7b0a6; line-height:1.6; }
+.lum-ch button { font-family:inherit; cursor:pointer; }
+.lum-go { background:#8b85d1; color:#fff; border:0; border-radius:999px; padding:10px 18px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; font-size:13px; }
+.lum-board { display:grid; grid-template-columns: repeat(8, minmax(0,1fr)); width: min(100%, 420px); margin: 18px 0; border: 1px solid #524e48; }
+.lum-sq { aspect-ratio:1; border:0; font-size:11px; }
+.lum-light { background:#c4b7a2; color:#2c2a27; }
+.lum-dark { background:#5c5348; color:#eee9e1; }
+.lum-hit { outline: 3px solid #8b85d1; }
+.lum-miss { outline: 3px solid #a15c4a; }
+</style>
+<div class="lum-ch">
+  <div class="lum-ch-wrap">
+    <p style="letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:700;color:#b4aee0;margin:0;">Mind</p>
+    <h1>Blind chess</h1>
+    <p class="mute">Find the square. Tap it. Stockfish vs-computer lives in the full app later — this drill works on your phone tonight.</p>
+    <p id="lum-ch-ask" style="font-size:28px;margin:16px 0 8px;">e4</p>
+    <button class="lum-go" id="lum-ch-start" type="button">Start</button>
+    <div class="lum-board" id="lum-ch-board"></div>
+    <p class="mute" id="lum-ch-note">Hits 0</p>
+  </div>
+</div>
+<script>
+(function () {
+  var files = "abcdefgh".split("");
+  var board = document.getElementById("lum-ch-board");
+  var ask = document.getElementById("lum-ch-ask");
+  var note = document.getElementById("lum-ch-note");
+  var target = "e4", hits = 0, asked = 0;
+  function sqName(f, r) { return files[f] + (8 - r); }
+  function isLight(f, r) { return (f + r) % 2 === 0; }
+  function next() {
+    target = files[Math.floor(Math.random() * 8)] + (1 + Math.floor(Math.random() * 8));
+    ask.textContent = target;
+  }
+  function paint() {
+    board.innerHTML = "";
+    for (var r = 0; r < 8; r++) for (var f = 0; f < 8; f++) {
+      (function (f, r) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "lum-sq " + (isLight(f, r) ? "lum-light" : "lum-dark");
+        b.setAttribute("aria-label", sqName(f, r));
+        b.onclick = function () {
+          asked += 1;
+          var name = sqName(f, r);
+          var ok = name === target;
+          if (ok) hits += 1;
+          b.classList.add(ok ? "lum-hit" : "lum-miss");
+          note.textContent = "Hits " + hits + " / " + asked;
+          setTimeout(next, 220);
+        };
+        board.appendChild(b);
+      })(f, r);
+    }
+  }
+  paint();
+  document.getElementById("lum-ch-start").onclick = function () { hits = 0; asked = 0; note.textContent = "Hits 0"; next(); };
+})();
+</script>
+<!-- /wp:html -->

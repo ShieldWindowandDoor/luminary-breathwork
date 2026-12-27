@@ -1,0 +1,23 @@
+{
+  "_comment": "Merge these redirects into vercel.json after app.luminaries.love is attached. Also set HOUSE_REDIRECT=1 on Vercel.",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "breathwork.luminaries.love" }],
+      "destination": "https://app.luminaries.love/breathwork",
+      "permanent": true
+    },
+    {
+      "source": "/app",
+      "has": [{ "type": "host", "value": "breathwork.luminaries.love" }],
+      "destination": "https://app.luminaries.love/breathwork",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "breathwork.luminaries.love" }],
+      "destination": "https://app.luminaries.love/:path*",
+      "permanent": true
+    }
+  ]
+}

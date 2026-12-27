@@ -1,0 +1,80 @@
+<!-- wp:html -->
+<style>
+.lum-es, .lum-es * { box-sizing: border-box; }
+.lum-es { font-family: ui-sans-serif, system-ui, sans-serif; color:#eee9e1; background:#2c2a27; width:100vw; max-width:100vw; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw); }
+.lum-es-wrap { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 40px 0 72px; }
+.lum-es h1 { font-weight:500; font-size: clamp(32px,5vw,44px); margin: 8px 0 12px; }
+.lum-es .mute { color:#b7b0a6; line-height:1.65; }
+.lum-es button { font-family:inherit; cursor:pointer; }
+.lum-mark { width: 72px; height: 72px; border-radius: 16px; border: 1px solid #524e48; background:#3a3733; color:#eee9e1; font-size:28px; }
+.lum-es .row { display:flex; flex-wrap:wrap; gap:10px; margin: 16px 0; }
+.lum-box4 { width: 90px; height: 90px; border-radius: 12px; border: 1px solid #524e48; background:#3a3733; color:#eee9e1; }
+.lum-box4.on { background:#8b85d1; border-color:#8b85d1; }
+.lum-go { background:#8b85d1; color:#fff; border:0; border-radius:999px; padding:10px 18px; font-weight:600; }
+.lum-ghost { background:#3a3733; color:#eee9e1; border:1px solid #524e48; border-radius:999px; padding:10px 18px; }
+.lum-es textarea { width:100%; min-height:90px; background:#2c2a27; color:#eee9e1; border:1px solid #524e48; border-radius:12px; padding:10px; }
+</style>
+<div class="lum-es">
+  <div class="lum-es-wrap">
+    <p style="letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:700;color:#b4aee0;margin:0;">Mind</p>
+    <h1>ESP practice</h1>
+    <p class="mute">Lock a guess first. Then the computer draws. Scored against chance — not proof of a sixth sense.</p>
+    <p style="color:#b4aee0;letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:700;">Zener · 1 in 5</p>
+    <div class="row" id="lum-zener"></div>
+    <p class="mute" id="lum-z-note">No trials yet.</p>
+    <p style="color:#b4aee0;letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:700;margin-top:28px;">Four boxes · 1 in 4</p>
+    <div class="row" id="lum-boxes"></div>
+    <p class="mute" id="lum-b-note">No trials yet.</p>
+    <p style="color:#b4aee0;letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:700;margin-top:28px;">Impressions</p>
+    <p class="mute">Seal a target, write what you get, then open it.</p>
+    <button class="lum-go" id="lum-seal" type="button">Seal a target</button>
+    <textarea id="lum-imp" placeholder="Color, shape, place…" style="margin-top:12px;"></textarea>
+    <button class="lum-ghost" id="lum-open" type="button" style="margin-top:8px;">Open target</button>
+    <p class="mute" id="lum-i-note"></p>
+  </div>
+</div>
+<script>
+(function () {
+  var Z = [{id:"circle",m:"○"},{id:"cross",m:"+"},{id:"waves",m:"≈"},{id:"square",m:"□"},{id:"star",m:"★"}];
+  var SCENES = ["A red lighthouse on a wet cliff at dusk","A yellow bicycle leaning on a bakery window","Two black dogs asleep on a stone floor","A brass key on a folded linen napkin","An empty rowboat in green water","Sunflowers against a white farm wall","A spiral staircase in a dim library","Orange koi under a wooden bridge"];
+  function chance(h, t, p) {
+    if (!t) return "No trials yet.";
+    return h + " / " + t + " (" + Math.round(h / t * 100) + "%). Chance would be about " + (t * p).toFixed(1) + ".";
+  }
+  var zH = 0, zT = 0, zEl = document.getElementById("lum-zener"), zN = document.getElementById("lum-z-note");
+  Z.forEach(function (z) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lum-mark"; b.textContent = z.m;
+    b.onclick = function () {
+      var t = Z[Math.floor(Math.random() * 5)];
+      zT += 1; if (t.id === z.id) zH += 1;
+      zN.textContent = "You locked " + z.m + ". Draw was " + t.m + ". " + chance(zH, zT, 0.2);
+    };
+    zEl.appendChild(b);
+  });
+  var bH = 0, bT = 0, boxes = document.getElementById("lum-boxes"), bN = document.getElementById("lum-b-note");
+  for (var i = 0; i < 4; i++) {
+    (function (i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "lum-box4"; b.textContent = String(i + 1);
+      b.onclick = function () {
+        var t = Math.floor(Math.random() * 4);
+        bT += 1; if (t === i) bH += 1;
+        Array.prototype.forEach.call(boxes.children, function (c, j) { c.className = "lum-box4" + (j === t ? " on" : ""); });
+        bN.textContent = chance(bH, bT, 0.25);
+      };
+      boxes.appendChild(b);
+    })(i);
+  }
+  var sealed = "";
+  document.getElementById("lum-seal").onclick = function () {
+    sealed = SCENES[Math.floor(Math.random() * SCENES.length)];
+    document.getElementById("lum-imp").value = "";
+    document.getElementById("lum-i-note").textContent = "Target sealed. Write an impression, then open.";
+  };
+  document.getElementById("lum-open").onclick = function () {
+    document.getElementById("lum-i-note").textContent = sealed ? ("Target: " + sealed) : "Seal a target first.";
+  };
+})();
+</script>
+<!-- /wp:html -->

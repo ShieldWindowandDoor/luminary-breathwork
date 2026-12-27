@@ -1,0 +1,70 @@
+<!-- wp:html -->
+<style>
+.lum-fl, .lum-fl * { box-sizing: border-box; }
+.lum-fl { font-family: ui-sans-serif, system-ui, sans-serif; color:#eee9e1; background:#2c2a27; width:100vw; max-width:100vw; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw); }
+.lum-fl-wrap { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 40px 0 72px; }
+.lum-fl h1 { font-weight:500; font-size: clamp(32px,5vw,44px); margin: 8px 0 12px; }
+.lum-fl .mute { color:#b7b0a6; line-height:1.65; }
+.lum-fl button { font-family:inherit; cursor:pointer; display:block; width:100%; text-align:left; background:#3a3733; color:#eee9e1; border:1px solid #524e48; border-radius:12px; padding:12px 14px; margin:8px 0; }
+.lum-fl button:hover { border-color:#6d675f; }
+</style>
+<div class="lum-fl">
+  <div class="lum-fl-wrap">
+    <p style="letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:700;color:#b4aee0;margin:0;">Will</p>
+    <h1>Free Law</h1>
+    <p class="mute">Civic literacy. A gate, not legal advice, not a filing service, not a trick that puts you above a court.</p>
+    <div class="mute" id="lum-fl-lesson">
+      <p>This studio is how to read sources and notice what a document is doing. Pass the gate to show you understood this section.</p>
+      <p>If someone promises a magic phrase, a private trust, or a homemade filing will erase debts, treat that as a warning sign.</p>
+    </div>
+    <p id="lum-fl-q" style="font-size:18px;margin:20px 0 8px;"></p>
+    <div id="lum-fl-choices"></div>
+    <p class="mute" id="lum-fl-note"></p>
+  </div>
+</div>
+<script>
+(function () {
+  var quiz = [
+    { p: "What is this studio for?", c: ["Filing papers that cancel debts automatically","Learning to read law and documents, with gates before the next section","Replacing a licensed attorney in court","Teaching a secret status that courts must obey"], a: 1, w: "Literacy and gated study. Not a substitute for counsel." },
+    { p: "A product that says a homemade trust or phrase puts you beyond the court is best treated as:", c: ["Advanced training you should copy immediately","A claim to treat with skepticism","Required before module two","The definition of common law"], a: 1, w: "Extraordinary claims about escaping courts are a red flag." },
+    { p: "Passing a gate means:", c: ["You are licensed to practice law","You showed enough of this section to unlock the next one","Your documents are legally valid","A judge must accept your filing"], a: 1, w: "Gates measure study, not legal power." },
+    { p: "For a live dispute over money, land, or children, the honest next step is:", c: ["Only this app","A YouTube comment section","Qualified counsel in that jurisdiction, if you need representation","A trust you named after a planet"], a: 2, w: "Real matters need real, local advice." }
+  ];
+  var i = 0, right = 0;
+  var qEl = document.getElementById("lum-fl-q");
+  var cEl = document.getElementById("lum-fl-choices");
+  var nEl = document.getElementById("lum-fl-note");
+  function show() {
+    if (i >= quiz.length) {
+      qEl.textContent = "Gate " + right + " / " + quiz.length + ".";
+      cEl.innerHTML = "";
+      nEl.textContent = right >= 3 ? "You can sit with the next section when the full desk is live. Still not legal advice." : "Read the lesson again, then retry.";
+      if (right < 3) {
+        var b = document.createElement("button");
+        b.textContent = "Retry gate";
+        b.onclick = function () { i = 0; right = 0; show(); };
+        cEl.appendChild(b);
+      }
+      return;
+    }
+    var q = quiz[i];
+    qEl.textContent = q.p;
+    cEl.innerHTML = "";
+    nEl.textContent = "";
+    q.c.forEach(function (lab, idx) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = lab;
+      b.onclick = function () {
+        if (idx === q.a) right += 1;
+        nEl.textContent = q.w;
+        i += 1;
+        setTimeout(show, 900);
+      };
+      cEl.appendChild(b);
+    });
+  }
+  show();
+})();
+</script>
+<!-- /wp:html -->

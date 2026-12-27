@@ -10,7 +10,7 @@ export type Studio = {
 
 export const STUDIOS: Studio[] = [
   {
-    href: "/app",
+    href: "/breathwork",
     title: "Breathwork",
     kicker: "Body",
     blurb: "Rhythm, holds, tests, and the record of your practice.",

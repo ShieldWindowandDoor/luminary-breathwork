@@ -1,0 +1,75 @@
+<!-- wp:html -->
+<style>
+.lum-rx, .lum-rx * { box-sizing: border-box; }
+.lum-rx {
+  --lum-bg: #2c2a27; --lum-card: #3a3733; --lum-ink: #eee9e1; --lum-mute: #b7b0a6;
+  --lum-line: #524e48; --lum-pop: #8b85d1;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--lum-ink); background: var(--lum-bg);
+  width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+}
+.lum-rx-wrap { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 40px 0 72px; }
+.lum-rx h1 { font-weight: 500; letter-spacing: -0.03em; font-size: clamp(32px,5vw,44px); margin: 8px 0 12px; }
+.lum-rx p { color: var(--lum-mute); line-height: 1.6; }
+.lum-rx-pad {
+  width: 100%; min-height: 240px; border-radius: 24px; border: 0; cursor: pointer;
+  font-size: 28px; font-weight: 400; color: #fff; margin-top: 24px;
+}
+.lum-rx-idle, .lum-rx-done, .lum-rx-early { background: #3a3733; border: 1px solid #524e48; color: #eee9e1; }
+.lum-rx-wait { background: #8a6230; color: #fff; }
+.lum-rx-go { background: #3d9a6a; color: #fff; }
+</style>
+<div class="lum-rx">
+  <div class="lum-rx-wrap">
+    <p style="letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:700;color:#b4aee0;margin:0;">Mind</p>
+    <h1>Reaction</h1>
+    <p>Wait for green. Tap. Early taps are a false start. Best stays on this phone.</p>
+    <button id="lum-rx-pad" class="lum-rx-pad lum-rx-idle" type="button">Start</button>
+    <p id="lum-rx-best" style="margin-top:16px;color:#eee9e1;">Best on this device: —</p>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = "lum-reaction-v1";
+  var pad = document.getElementById("lum-rx-pad");
+  var bestEl = document.getElementById("lum-rx-best");
+  var phase = "idle";
+  var start = 0;
+  var timer = 0;
+  var best = Number(localStorage.getItem(KEY));
+  if (!isFinite(best) || best <= 0) best = null;
+  function showBest() {
+    bestEl.textContent = "Best on this device: " + (best == null ? "—" : best + " ms");
+  }
+  showBest();
+  function setPhase(next, label) {
+    phase = next;
+    pad.className = "lum-rx-pad lum-rx-" + next;
+    pad.textContent = label;
+  }
+  pad.addEventListener("click", function () {
+    if (phase === "idle" || phase === "done" || phase === "early") {
+      setPhase("wait", "Wait…");
+      timer = setTimeout(function () {
+        start = performance.now();
+        setPhase("go", "Now");
+      }, 900 + Math.random() * 2200);
+      return;
+    }
+    if (phase === "wait") {
+      clearTimeout(timer);
+      setPhase("early", "Too soon — again");
+      return;
+    }
+    if (phase !== "go") return;
+    var t = Math.round(performance.now() - start);
+    if (best == null || t < best) {
+      best = t;
+      localStorage.setItem(KEY, String(best));
+    }
+    showBest();
+    setPhase("done", t + " ms — again");
+  });
+})();
+</script>
+<!-- /wp:html -->

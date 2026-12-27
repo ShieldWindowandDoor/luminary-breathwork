@@ -18,12 +18,26 @@ export default function StudioHubPage() {
           </h1>
         </div>
         <p className="mt-4 max-w-xl text-lg text-[#b7b0a6]">
-          Sign in once. Practice breath, mind, speech, and legal literacy as
-          separate studios — each with its own loop.
+          Sign in once. Practice in the rooms. XP and levels live on this
+          house — the public site is for reading and search.
         </p>
+        <div className="mt-6 flex flex-wrap gap-2">
+          <Link
+            href="/you"
+            className="rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+          >
+            You
+          </Link>
+          <Link
+            href="/board"
+            className="rounded-full border border-[#524e48] bg-[#3a3733] px-5 py-2 text-sm"
+          >
+            House board
+          </Link>
+        </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {STUDIOS.filter((studio) =>
-            ["/app", "/memory", "/chess", "/esp", "/reaction", "/free-law", "/trust"].includes(
+            ["/breathwork", "/memory", "/chess", "/esp", "/reaction", "/free-law", "/trust"].includes(
               studio.href
             )
           ).map((studio) => (

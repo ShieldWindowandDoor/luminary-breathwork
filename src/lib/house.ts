@@ -1,0 +1,94 @@
+import { createClient } from "@/lib/supabase/client";
+import { loadMemoryBests } from "@/lib/memory/scores";
+import { loadBests as loadChessBests } from "@/lib/chess/scores";
+import { grantXp } from "@/lib/xp";
+
+export type PostedScore = {
+  user_id: string;
+  game: string;
+  score: number;
+  unit: string;
+  lower_is_better: boolean;
+  display_name?: string;
+};
+
+export function localBests(): { game: string; score: number; unit: string; lower: boolean }[] {
+  if (typeof window === "undefined") return [];
+  const reaction = Number(localStorage.getItem("lum-reaction-v1"));
+  const memory = loadMemoryBests();
+  const chess = loadChessBests();
+  const rows = [
+    Number.isFinite(reaction) && reaction >= 90 && reaction <= 1500
+      ? { game: "reaction", score: reaction, unit: "ms", lower: true }
+      : null,
+    memory.span ? { game: "memory-numbers", score: memory.span, unit: "digits", lower: false } : null,
+    memory.names ? { game: "memory-names", score: memory.names, unit: "/5", lower: false } : null,
+    memory.grid ? { game: "memory-grid", score: memory.grid, unit: "size", lower: false } : null,
+    chess.find ? { game: "chess-find", score: chess.find, unit: "hits", lower: false } : null,
+  ];
+  return rows.filter(Boolean) as { game: string; score: number; unit: string; lower: boolean }[];
+}
+
+export function gameLabel(game: string) {
+  const map: Record<string, string> = {
+    reaction: "Reaction",
+    "memory-numbers": "Numbers span",
+    "memory-names": "Names",
+    "memory-grid": "Grid",
+    "chess-find": "Find square",
+  };
+  return map[game] || game;
+}
+
+export async function saveDisplayName(name: string) {
+  const supabase = createClient();
+  if (!supabase) return { error: "Accounts are not connected yet." };
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return { error: "Sign in first." };
+  const display_name = name.trim().slice(0, 32) || "Anonymous";
+  const { error } = await supabase.from("house_profiles").upsert({
+    user_id: data.user.id,
+    display_name,
+    updated_at: new Date().toISOString(),
+  });
+  return { error: error?.message };
+}
+
+export async function publishLocalBests() {
+  const supabase = createClient();
+  if (!supabase) return { error: "Accounts are not connected yet.", n: 0 };
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return { error: "Sign in first.", n: 0 };
+  const rows = localBests();
+  if (!rows.length) return { error: "Play a round first.", n: 0 };
+  const { error } = await supabase.from("posted_scores").upsert(
+    rows.map((row) => ({
+      user_id: data.user!.id,
+      game: row.game,
+      score: row.score,
+      unit: row.unit,
+      lower_is_better: row.lower,
+      updated_at: new Date().toISOString(),
+    }))
+  );
+  if (!error) await grantXp("post-board", 10 * rows.length);
+  return { error: error?.message, n: rows.length };
+}
+
+export async function loadBoard(): Promise<{ rows: PostedScore[]; error?: string }> {
+  const supabase = createClient();
+  if (!supabase) return { rows: [], error: "Accounts are not connected yet." };
+  const { data: scores, error } = await supabase
+    .from("posted_scores")
+    .select("user_id, game, score, unit, lower_is_better");
+  if (error) return { rows: [], error: error.message };
+  const { data: profiles } = await supabase.from("house_profiles").select("user_id, display_name");
+  const names = new Map((profiles || []).map((p) => [p.user_id as string, p.display_name as string]));
+  return {
+    rows: (scores || []).map((row) => ({
+      ...row,
+      score: Number(row.score),
+      display_name: names.get(row.user_id as string) || "Anonymous",
+    })),
+  };
+}

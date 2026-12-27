@@ -5,17 +5,22 @@ export const WORDS = [
   "cedar", "ink", "stone", "honey", "path", "bell", "shore", "grain",
 ];
 
-export const FIRST = [
-  "Ava", "Noah", "Maya", "Eli", "Sofia", "Owen", "Lila", "Kai",
-  "Nora", "Jules", "Ivy", "Theo", "Rosa", "Leo", "Nina", "Asher",
-  "Mira", "Jonah", "Priya", "Dean", "Hana", "Omar", "Sable", "Rex",
-  "Cora", "Nico", "Amara", "Felix", "June", "Rafi", "Eden", "Cole",
-  "Tessa", "Hugo", "Anika", "Miles", "Willa", "Soren", "Bea", "Ilan",
-  "Kira", "Pavel", "Noor", "Seth", "Lara", "Yusef", "Greta", "Arlo",
-  "Suki", "Dario", "Ines", "Malik", "Freya", "Ezra", "Nia", "Quinn",
-  "Zara", "Luca", "Mei", "Bruno", "Ada", "Kenji", "Ruth", "Tomas",
-  "Elsa", "Ibrahim", "Pia", "Gavin", "Yara", "Nolan", "Imani", "Reid",
+export const FIRST_WOMEN = [
+  "Ava", "Maya", "Sofia", "Lila", "Nora", "Ivy", "Rosa", "Nina",
+  "Mira", "Priya", "Hana", "Cora", "Amara", "June", "Tessa", "Anika",
+  "Willa", "Bea", "Kira", "Lara", "Greta", "Suki", "Ines", "Freya",
+  "Nia", "Zara", "Mei", "Ada", "Ruth", "Elsa", "Pia", "Yara", "Imani",
 ];
+
+export const FIRST_MEN = [
+  "Noah", "Eli", "Owen", "Theo", "Leo", "Asher", "Jonah", "Dean",
+  "Omar", "Felix", "Cole", "Hugo", "Miles", "Soren", "Ilan", "Pavel",
+  "Seth", "Yusef", "Arlo", "Dario", "Malik", "Ezra", "Bruno", "Kenji",
+  "Tomas", "Ibrahim", "Gavin", "Nolan", "Reid", "Rafi", "Rex",
+];
+
+/** @deprecated Use FIRST_WOMEN / FIRST_MEN so names match faces. */
+export const FIRST = [...FIRST_WOMEN, ...FIRST_MEN];
 
 export const LAST = [
   "Hale", "Cho", "Reed", "Vargas", "Quinn", "Sato", "Berg", "Diaz",
@@ -28,16 +33,25 @@ export const LAST = [
   "Tran", "Olsen", "Moreau", "Grant", "Chavez", "Novak", "Adebayo", "West",
 ];
 
+function face(id: string) {
+  return `/memory/faces/${id}.jpg`;
+}
+
+export const FACES_WOMEN = [
+  "02", "04", "05", "07", "20", "23", "24", "26", "28", "30", "33", "34",
+  "38", "40", "41", "42", "43",
+].map(face);
+
+export const FACES_MEN = [
+  "01", "03", "08", "21", "22", "25", "27", "29", "31", "32", "35", "36",
+  "37", "39", "45",
+].map(face);
+
 export const FACES = [
-  "/memory/faces/01.jpg",
-  "/memory/faces/02.jpg",
-  "/memory/faces/03.jpg",
-  "/memory/faces/04.jpg",
-  "/memory/faces/05.jpg",
-  "/memory/faces/07.jpg",
-  "/memory/faces/08.jpg",
-  ...Array.from({ length: 89 }, (_, i) => `/memory/faces/${String(i + 20).padStart(2, "0")}.jpg`),
-];
+  ...FACES_WOMEN,
+  ...FACES_MEN,
+  ...Array.from({ length: 89 }, (_, i) => face(String(i + 20).padStart(2, "0"))),
+].filter((src, i, all) => all.indexOf(src) === i);
 
 export function pick<T>(list: T[], n: number): T[] {
   const copy = [...list];
@@ -60,14 +74,26 @@ export function letters(n: number) {
 
 export type Person = { id: string; first: string; last: string; photo: string };
 
-export function people(n: number): Person[] {
-  const firsts = pick(FIRST, n);
-  const lasts = pick(LAST, n);
-  const photos = pick(FACES, n);
+function pack(
+  firsts: string[],
+  photos: string[],
+  lasts: string[],
+  offset: number
+): Person[] {
   return firsts.map((first, i) => ({
-    id: `${first}-${lasts[i]}`,
+    id: `${first}-${lasts[offset + i]}`,
     first,
-    last: lasts[i],
+    last: lasts[offset + i],
     photo: photos[i],
   }));
+}
+
+/** Mix of women and men; each face gets a first name of the same gender. */
+export function people(n: number): Person[] {
+  const nWomen = Math.ceil(n / 2);
+  const nMen = n - nWomen;
+  const lasts = pick(LAST, n);
+  const women = pack(pick(FIRST_WOMEN, nWomen), pick(FACES_WOMEN, nWomen), lasts, 0);
+  const men = pack(pick(FIRST_MEN, nMen), pick(FACES_MEN, nMen), lasts, nWomen);
+  return pick([...women, ...men], n);
 }

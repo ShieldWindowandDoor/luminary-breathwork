@@ -47,17 +47,17 @@ export default function ReactionPage() {
 
   return (
     <StudioShell title="Reaction">
-      <p className="mb-6 text-slate-300">
+      <p className="mb-6 text-[#b7b0a6]">
         Wait for green. Click or tap. Early clicks count as a false start.
       </p>
       <button
         onClick={phase === "idle" || phase === "done" || phase === "early" ? arm : tap}
         className={`flex h-64 w-full items-center justify-center rounded-3xl text-2xl font-light ${
           phase === "go"
-            ? "bg-emerald-500 text-slate-950"
+            ? "bg-[#3d9a6a] text-white"
             : phase === "wait"
-              ? "bg-amber-700"
-              : "bg-slate-900 border border-slate-700"
+              ? "bg-[#8a6230] text-white"
+              : "border border-[#524e48] bg-[#3a3733]"
         }`}
       >
         {phase === "idle" && "Start"}
@@ -66,7 +66,7 @@ export default function ReactionPage() {
         {phase === "early" && "Too soon — again"}
         {phase === "done" && `${ms} ms — again`}
       </button>
-      <p className="mt-4 text-indigo-200">Best on this device: {best ?? "—"} ms</p>
+      <p className="mt-4 text-[#eee9e1]">Best on this device: {best ?? "—"} ms</p>
     </StudioShell>
   );
 }

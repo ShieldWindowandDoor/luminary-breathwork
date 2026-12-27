@@ -1,0 +1,379 @@
+<!-- wp:html -->
+<style>
+.lum-mem, .lum-mem * { box-sizing: border-box; }
+.lum-mem {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: #eee9e1; background: #2c2a27;
+  width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+}
+.lum-mem-wrap { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 36px 0 80px; }
+.lum-mem h1 { font-weight: 500; letter-spacing: -.03em; font-size: clamp(32px,5vw,44px); margin: 8px 0 12px; }
+.lum-mem .mute { color: #b7b0a6; line-height: 1.6; }
+.lum-mem .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; align-items: center; }
+.lum-mem button, .lum-mem input, .lum-mem textarea { font-family: inherit; font-size: 16px; }
+.lum-pill { border: 1px solid #524e48; background: #3a3733; color: #eee9e1; border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.lum-pill.on { background: #8b85d1; border-color: #8b85d1; color: #fff; font-weight: 600; }
+.lum-btn { background: #8b85d1; color: #fff; border: 0; border-radius: 999px; padding: 12px 18px; font-weight: 600; cursor: pointer; }
+.lum-ghost { background: #3a3733; color: #eee9e1; border: 1px solid #524e48; border-radius: 999px; padding: 12px 18px; cursor: pointer; }
+.lum-box { background: #3a3733; border: 1px solid #524e48; border-radius: 16px; padding: 20px; text-align: center; font-size: 30px; letter-spacing: .25em; min-height: 76px; }
+.lum-mem input, .lum-mem textarea { background: #2c2a27; color: #eee9e1; border: 1px solid #524e48; border-radius: 12px; padding: 10px 12px; width: 100%; }
+.lum-panel { display: none; }
+.lum-panel.on { display: block; }
+.lum-help { background: #3a3733; border: 1px solid #524e48; border-radius: 12px; padding: 12px 16px; color: #b7b0a6; margin: 8px 0 16px; }
+.lum-faces { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 640px) { .lum-faces { grid-template-columns: repeat(3, 1fr); } }
+.lum-face { text-align: center; background: #3a3733; border: 1px solid #524e48; border-radius: 16px; padding: 12px; }
+.lum-face img, .lum-quiz img { width: 112px; height: 112px; object-fit: cover; border-radius: 999px; }
+.lum-cells { display: grid; gap: 8px; max-width: 360px; }
+.lum-cell { aspect-ratio: 1; border-radius: 10px; border: 1px solid #524e48; background: #3a3733; cursor: pointer; }
+.lum-cell.on { background: #8b85d1; border-color: #8b85d1; }
+</style>
+<div class="lum-mem" id="lum-mem-root">
+  <div class="lum-mem-wrap">
+    <p style="letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:700;color:#b4aee0;margin:0;">Mind</p>
+    <h1>Memory</h1>
+    <p class="mute">Pick a drill. Names remix every round. Bests stay on this phone.</p>
+    <div class="row" id="lum-tabs">
+      <button type="button" class="lum-pill on" data-mode="span">Numbers</button>
+      <button type="button" class="lum-pill" data-mode="names">Names</button>
+      <button type="button" class="lum-pill" data-mode="words">Word list</button>
+      <button type="button" class="lum-pill" data-mode="grid">Grid</button>
+    </div>
+    <p class="lum-help" id="lum-help">Press Flash numbers. Digits appear, then become dots. Type them and Check. Right answers get longer.</p>
+
+    <div class="lum-panel on" id="panel-span">
+      <div class="row">
+        <button type="button" class="lum-pill on" id="lum-fwd">Forward</button>
+        <button type="button" class="lum-pill" id="lum-back">Backward</button>
+      </div>
+      <p class="mute" id="lum-span-n">4 digits this round</p>
+      <div class="lum-box" id="lum-span-d">Press Flash numbers</div>
+      <div class="row">
+        <button type="button" class="lum-btn" id="lum-flash">Flash numbers</button>
+        <input id="lum-guess" inputmode="numeric" placeholder="Type the digits" style="flex:1;min-width:140px;border-radius:999px;">
+        <button type="button" class="lum-ghost" id="lum-check">Check</button>
+      </div>
+      <p id="lum-span-note"></p>
+    </div>
+
+    <div class="lum-panel" id="panel-names">
+      <p class="mute">Six photos with names for 14 seconds, then pick who is who. Names match the photo. Pairings are new each round.</p>
+      <button type="button" class="lum-btn" id="lum-names-go">New round</button>
+      <div id="lum-names-area"></div>
+      <p id="lum-names-note"></p>
+    </div>
+
+    <div class="lum-panel" id="panel-words">
+      <p class="mute">Twelve words, ten seconds. Type any you still have.</p>
+      <button type="button" class="lum-btn" id="lum-words-go">Show list</button>
+      <div id="lum-words-area"></div>
+      <p id="lum-words-note"></p>
+    </div>
+
+    <div class="lum-panel" id="panel-grid">
+      <div class="row">
+        <button type="button" class="lum-pill on" id="lum-lights">Lights</button>
+        <button type="button" class="lum-pill" id="lum-flip">Flip</button>
+      </div>
+      <p class="mute" id="lum-grid-hint">4×4. Five squares light. Tap the same five, then Check.</p>
+      <div class="lum-cells" id="lum-grid-board" style="grid-template-columns:repeat(4,minmax(0,1fr));"></div>
+      <div class="row">
+        <button type="button" class="lum-btn" id="lum-grid-flash">Flash</button>
+        <button type="button" class="lum-ghost" id="lum-grid-check">Check</button>
+      </div>
+      <p id="lum-grid-note"></p>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function boot() {
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$("lum-flash") || $("lum-flash").getAttribute("data-ready")) return;
+  $("lum-flash").setAttribute("data-ready", "1");
+  var FIRST_W = "Ava Maya Sofia Lila Nora Ivy Rosa Nina Mira Priya Hana Cora Amara June Tessa Anika Willa Bea Kira Lara Greta Suki Ines Freya Nia Zara Mei Ada Ruth Elsa Pia Yara Imani".split(" ");
+  var FIRST_M = "Noah Eli Owen Theo Leo Asher Jonah Dean Omar Felix Cole Hugo Miles Soren Ilan Pavel Seth Yusef Arlo Dario Malik Ezra Bruno Kenji Tomas Ibrahim Gavin Nolan Reid Rafi Rex".split(" ");
+  var LAST = "Hale Cho Reed Vargas Quinn Sato Berg Diaz Shaw Okeke Frost Patel Moss Klein Ortega Wade Lang Nunez Kaur Bishop Alvarez Park Voss Hart Costa Bloom Lind Romero Singh Keller Blair Cruz Tran Olsen Grant West".split(" ");
+  var WORDS = "river lamp oak coin steam bridge wool gate ember salt drum pearl moss key linen thorn harbor flint dove clay mirror wheat anchor veil cedar ink stone honey path bell shore grain".split(" ");
+  var PEXELS_W = [415829,614810,1239291,1181686,1130626,774909,733872,762020,1858175,428333,937481,1036623,1181424,1181519,1181690];
+  var PEXELS_M = [2379004,1222271,1516680,91227,1681010,1043471,220453,1024311,1300402];
+  var PEXELS = PEXELS_W.concat(PEXELS_M);
+  function face(id) {
+    return "https://images.pexels.com/photos/" + id + "/pexels-photo-" + id + ".jpeg";
+  }
+  function pick(list, n) {
+    var copy = list.slice(), out = [];
+    while (out.length < n) {
+      if (!copy.length) break;
+      var i = Math.floor(Math.random() * copy.length);
+      out.push(copy.splice(i, 1)[0]);
+    }
+    return out;
+  }
+  var HELP = {
+    span: "Press Flash numbers. Digits appear, then become dots. Type them and Check. Forward is the same order. Backward is last digit first.",
+    names: "New round shows six photos with names for 14 seconds. Then pick the name for a photo only. Names are new every round.",
+    words: "Show list for ten seconds, then type any you remember.",
+    grid: "Lights: Flash, tap those squares, Check. Perfect rounds grow the board. Flip: tap two cards and find twins."
+  };
+  var mode = "span";
+  document.querySelectorAll("#lum-tabs button").forEach(function (b) {
+    b.onclick = function () {
+      mode = b.getAttribute("data-mode");
+      document.querySelectorAll("#lum-tabs button").forEach(function (x) { x.className = "lum-pill" + (x === b ? " on" : ""); });
+      document.querySelectorAll(".lum-panel").forEach(function (p) { p.className = "lum-panel" + (p.id === "panel-" + mode ? " on" : ""); });
+      $("lum-help").textContent = HELP[mode];
+    };
+  });
+
+  var len = 4, back = false, secret = "", showing = false, timer;
+  $("lum-fwd").onclick = function () { back = false; $("lum-fwd").className = "lum-pill on"; $("lum-back").className = "lum-pill"; };
+  $("lum-back").onclick = function () { back = true; $("lum-back").className = "lum-pill on"; $("lum-fwd").className = "lum-pill"; };
+  $("lum-flash").onclick = function () {
+    clearTimeout(timer);
+    secret = "";
+    for (var i = 0; i < len; i++) secret += Math.floor(Math.random() * 10);
+    $("lum-guess").value = "";
+    $("lum-span-note").textContent = "";
+    showing = true;
+    $("lum-span-d").textContent = secret;
+    $("lum-span-n").textContent = len + " digits this round";
+    timer = setTimeout(function () {
+      showing = false;
+      var dots = "";
+      for (var j = 0; j < len; j++) dots += "•";
+      $("lum-span-d").textContent = dots;
+    }, 900 + len * 260);
+  };
+  $("lum-check").onclick = function () {
+    if (!secret) { $("lum-span-note").textContent = "Press Flash numbers first."; return; }
+    var want = back ? secret.split("").reverse().join("") : secret;
+    var got = $("lum-guess").value.replace(/\D/g, "");
+    if (!got) { $("lum-span-note").textContent = "Type the digits that flashed."; return; }
+    if (got === want) { len += 1; $("lum-span-note").textContent = "Right. Next is one longer."; $("lum-span-n").textContent = len + " digits this round"; }
+    else $("lum-span-note").textContent = "Those digits were " + want + ". Stay at " + len + ".";
+  };
+
+  $("lum-names-go").onclick = function () {
+    var firstsW = pick(FIRST_W, 3), firstsM = pick(FIRST_M, 3);
+    var lasts = pick(LAST, 6);
+    var photosW = pick(PEXELS_W, 3), photosM = pick(PEXELS_M, 3);
+    var cast = [];
+    for (var i = 0; i < 3; i++) cast.push({ name: firstsW[i] + " " + lasts[i], photo: face(photosW[i]) });
+    for (var j = 0; j < 3; j++) cast.push({ name: firstsM[j] + " " + lasts[j + 3], photo: face(photosM[j]) });
+    var queue = pick(cast, 6);
+    var area = $("lum-names-area");
+    var note = $("lum-names-note");
+    note.textContent = "";
+    area.innerHTML = "";
+    var g = document.createElement("div");
+    g.className = "lum-faces";
+    cast.forEach(function (p) {
+      var c = document.createElement("div");
+      c.className = "lum-face";
+      var img = document.createElement("img");
+      img.src = p.photo; img.alt = "";
+      var t = document.createElement("p");
+      t.textContent = p.name;
+      c.appendChild(img); c.appendChild(t); g.appendChild(c);
+    });
+    area.appendChild(g);
+    $("lum-names-go").style.display = "none";
+    setTimeout(function () {
+      var qi = 0, score = 0;
+      function q() {
+        if (qi >= 5) {
+          note.textContent = "Round over. " + score + " / 5.";
+          area.innerHTML = "";
+          $("lum-names-go").style.display = "inline-flex";
+          return;
+        }
+        var person = queue[qi];
+        var names = [];
+        for (var i = 0; i < 6; i++) names.push(queue[i].name);
+        var wrong = pick(names.filter(function (n) { return n !== person.name; }), 3);
+        var opts = pick([person.name].concat(wrong), 4);
+        area.innerHTML = "";
+        var box = document.createElement("div");
+        box.style.textAlign = "center";
+        var img = document.createElement("img");
+        img.src = person.photo; img.alt = "Who is this?"; img.className = "lum-quiz";
+        img.style.width = "140px"; img.style.height = "140px"; img.style.borderRadius = "999px"; img.style.objectFit = "cover";
+        box.appendChild(img);
+        opts.forEach(function (n) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "lum-ghost"; b.style.display = "block"; b.style.width = "100%"; b.style.margin = "8px 0";
+          b.textContent = n;
+          b.onclick = function () { if (n === person.name) score += 1; qi += 1; q(); };
+          box.appendChild(b);
+        });
+        area.appendChild(box);
+      }
+      q();
+    }, 14000);
+  };
+
+  var wlist = [];
+  $("lum-words-go").onclick = function () {
+    wlist = pick(WORDS, 12);
+    $("lum-words-note").textContent = "";
+    var area = $("lum-words-area");
+    area.innerHTML = "";
+    var ul = document.createElement("div");
+    ul.className = "lum-box";
+    ul.style.fontSize = "18px";
+    ul.style.letterSpacing = "0";
+    ul.style.textAlign = "left";
+    ul.style.display = "grid";
+    ul.style.gridTemplateColumns = "1fr 1fr";
+    wlist.forEach(function (w) { var p = document.createElement("div"); p.textContent = w; ul.appendChild(p); });
+    area.appendChild(ul);
+    setTimeout(function () {
+      area.innerHTML = "";
+      var ta = document.createElement("textarea");
+      ta.placeholder = "Type the words you remember";
+      ta.style.minHeight = "110px";
+      area.appendChild(ta);
+      var sc = document.createElement("button");
+      sc.type = "button"; sc.className = "lum-ghost"; sc.textContent = "Score"; sc.style.marginTop = "8px";
+      sc.onclick = function () {
+        var got = {};
+        ta.value.toLowerCase().split(/[\s,]+/).forEach(function (w) {
+          w = w.replace(/[^a-z]/g, "");
+          if (w) got[w] = 1;
+        });
+        var n = 0, missed = [];
+        wlist.forEach(function (w) { if (got[w]) n += 1; else missed.push(w); });
+        $("lum-words-note").textContent = n + " / 12. Missed: " + missed.join(", ");
+      };
+      area.appendChild(sc);
+    }, 10000);
+  };
+
+  var size = 4, lit = [], picked = [], flashing = false, gver = "lights";
+  function need() { return size <= 4 ? 5 : size === 5 ? 7 : 10; }
+  function paintGrid() {
+    var board = $("lum-grid-board");
+    board.innerHTML = "";
+    board.style.gridTemplateColumns = "repeat(" + size + ", minmax(0,1fr))";
+    $("lum-grid-hint").textContent = size + "×" + size + ". " + need() + " squares light. Get them all and it grows.";
+    var n = size * size;
+    for (var i = 0; i < n; i++) {
+      (function (i) {
+        var c = document.createElement("button");
+        c.type = "button";
+        var on = flashing ? lit.indexOf(i) >= 0 : picked.indexOf(i) >= 0;
+        c.className = "lum-cell" + (on ? " on" : "");
+        c.onclick = function () {
+          if (flashing || !lit.length) return;
+          var x = picked.indexOf(i);
+          if (x >= 0) picked.splice(x, 1);
+          else if (picked.length < need()) picked.push(i);
+          paintGrid();
+        };
+        board.appendChild(c);
+      })(i);
+    }
+  }
+  $("lum-lights").onclick = function () { gver = "lights"; $("lum-lights").className = "lum-pill on"; $("lum-flip").className = "lum-pill"; $("lum-grid-flash").style.display = ""; $("lum-grid-check").style.display = ""; paintGrid(); };
+  $("lum-grid-flash").onclick = function () {
+    var cells = [];
+    for (var i = 0; i < size * size; i++) cells.push(i);
+    lit = pick(cells, need());
+    picked = [];
+    flashing = true;
+    $("lum-grid-note").textContent = "";
+    paintGrid();
+    setTimeout(function () { flashing = false; paintGrid(); }, 1400 + size * 120);
+  };
+  $("lum-grid-check").onclick = function () {
+    if (flashing || !lit.length) return;
+    var hit = 0;
+    for (var i = 0; i < picked.length; i++) if (lit.indexOf(picked[i]) >= 0) hit += 1;
+    if (hit === need()) {
+      if (picked.length === need()) {
+        if (size < 6) { size += 1; $("lum-grid-note").textContent = "All of them. Grid is now " + size + "x" + size + "."; }
+        else $("lum-grid-note").textContent = "All of them on a 6x6.";
+      }
+    } else $("lum-grid-note").textContent = hit + " of " + need() + ". Stay on " + size + "x" + size + ".";
+  };
+  var deck = [], up = [], done = [], lock = false, kind = "number", cols = 4, rows = 4;
+  function dealPairs() {
+    var n = (cols * rows) / 2;
+    var keys = kind === "photo" ? pick(PEXELS, n) : [];
+    if (kind !== "photo") for (var i = 1; i <= n; i++) keys.push(i);
+    var doubled = [];
+    keys.forEach(function (v, i) {
+      doubled.push({ id: i * 2, key: "p" + i, v: v });
+      doubled.push({ id: i * 2 + 1, key: "p" + i, v: v });
+    });
+    deck = pick(doubled, doubled.length);
+    up = []; done = []; lock = false;
+  }
+  function paintFlip() {
+    $("lum-grid-hint").textContent = "Flip two. Find the twins. Choose Numbers or Pictures, then Deal.";
+    $("lum-grid-flash").style.display = "none";
+    $("lum-grid-check").style.display = "none";
+    var board = $("lum-grid-board");
+    board.innerHTML = "";
+    board.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0,1fr))";
+    if (!deck.length) {
+      var deal = document.createElement("button");
+      deal.type = "button"; deal.className = "lum-btn"; deal.textContent = "Deal";
+      deal.onclick = function () { dealPairs(); paintFlip(); };
+      board.appendChild(deal);
+      var nb = document.createElement("button");
+      nb.type = "button"; nb.className = kind === "number" ? "lum-pill on" : "lum-pill"; nb.textContent = "Numbers";
+      nb.onclick = function () { kind = "number"; deck = []; paintFlip(); };
+      var pb = document.createElement("button");
+      pb.type = "button"; pb.className = kind === "photo" ? "lum-pill on" : "lum-pill"; pb.textContent = "Pictures";
+      pb.onclick = function () { kind = "photo"; deck = []; paintFlip(); };
+      board.appendChild(nb); board.appendChild(pb);
+      return;
+    }
+    deck.forEach(function (card) {
+      var open = up.indexOf(card.id) >= 0 || done.indexOf(card.key) >= 0;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "lum-cell"; b.style.overflow = "hidden"; b.style.fontWeight = "600";
+      if (open) {
+        if (kind === "photo") {
+          var img = document.createElement("img");
+          img.src = face(card.v); img.alt = ""; img.style.cssText = "width:100%;height:100%;object-fit:cover;";
+          b.appendChild(img);
+        } else b.textContent = String(card.v);
+      }
+      b.onclick = function () {
+        if (lock || up.indexOf(card.id) >= 0 || done.indexOf(card.key) >= 0) return;
+        up.push(card.id);
+        if (up.length < 2) { paintFlip(); return; }
+        var a, c;
+        deck.forEach(function (d) { if (d.id === up[0]) a = d; if (d.id === up[1]) c = d; });
+        if (a.key === c.key) {
+          done.push(a.key); up = [];
+          if (done.length === (cols * rows) / 2) {
+            if (cols === 4) {
+              if (rows === 4) { $("lum-grid-note").textContent = "Cleared. Next is 4x6."; rows = 6; }
+              else { $("lum-grid-note").textContent = "Cleared. Next is 6x6."; cols = 6; rows = 6; }
+            } else $("lum-grid-note").textContent = "Cleared a 6x6.";
+            setTimeout(function () { dealPairs(); paintFlip(); }, 600);
+          }
+          paintFlip();
+        } else {
+          lock = true; paintFlip();
+          setTimeout(function () { up = []; lock = false; paintFlip(); }, 800);
+        }
+      };
+      board.appendChild(b);
+    });
+  }
+  $("lum-flip").onclick = function () {
+    gver = "flip"; $("lum-flip").className = "lum-pill on"; $("lum-lights").className = "lum-pill";
+    deck = []; paintFlip();
+  };
+  paintGrid();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- /wp:html -->
