@@ -1,0 +1,39 @@
+import Link from "next/link";
+import { LayoutDashboard, Wind } from "lucide-react";
+import type { ReactNode } from "react";
+
+export default function StudioShell({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="min-h-screen bg-[#2c2a27] text-[#eee9e1]">
+      <header className="border-b border-[#524e48] bg-[#2c2a27]">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
+          <div className="flex items-center gap-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#8b85d1]">
+              <Wind className="h-4 w-4 text-white" />
+            </span>
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#b4aee0]">
+                Luminaries
+              </p>
+              <h1 className="text-lg font-semibold tracking-tight">{title}</h1>
+            </div>
+          </div>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-full border border-[#524e48] bg-[#3a3733] px-4 py-2 text-sm text-[#eee9e1] hover:border-[#6d675f]"
+          >
+            <LayoutDashboard className="h-4 w-4" />
+            Studios
+          </Link>
+        </div>
+      </header>
+      <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
+    </div>
+  );
+}

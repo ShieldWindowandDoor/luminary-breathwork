@@ -1,0 +1,30 @@
+<!-- Reused dusk “door” for WP studio pages. Replace TITLE, BLURB, TRAINER. -->
+<!-- wp:html -->
+<style>
+.lum-home, .lum-home * { box-sizing: border-box; }
+.lum-home {
+  --lum-bg: #2c2a27; --lum-card: #3a3733; --lum-ink: #eee9e1; --lum-mute: #b7b0a6;
+  --lum-line: #524e48; --lum-pop: #8b85d1;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--lum-ink); background: var(--lum-bg);
+  width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+}
+.lum-home a { text-decoration: none; }
+.lum-wrap { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 56px 0 72px; }
+.lum-kicker { letter-spacing: .2em; text-transform: uppercase; font-size: 11px; font-weight: 700; color: #b4aee0; margin: 0; }
+.lum-h { font-weight: 500; letter-spacing: -0.035em; line-height: 1.12; margin: 12px 0 14px; font-size: clamp(32px,5vw,48px); }
+.lum-p { color: var(--lum-mute); line-height: 1.65; font-size: 17px; margin: 0 0 24px; }
+.lum-btn {
+  display: inline-flex; background: var(--lum-pop); color: #fff !important; font-weight: 600;
+  letter-spacing: .04em; text-transform: uppercase; font-size: 13px; border-radius: 999px; padding: 14px 22px;
+}
+</style>
+<div class="lum-home">
+  <div class="lum-wrap">
+    <p class="lum-kicker">KICKER</p>
+    <h1 class="lum-h">TITLE</h1>
+    <p class="lum-p">BLURB</p>
+    <a class="lum-btn" href="TRAINER">Open the trainer</a>
+  </div>
+</div>
+<!-- /wp:html -->

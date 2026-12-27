@@ -1,0 +1,172 @@
+<!-- HOME PAGE BODY only. Paste into WordPress: Pages → Home → ⋮ → Code editor.
+     Site header: wordpress/generatepress-header-widget.html
+-->
+
+<!-- wp:html -->
+<style>
+.lum-home, .lum-home * { box-sizing: border-box; }
+.lum-home {
+  --lum-bg: #2c2a27;
+  --lum-card: #3a3733;
+  --lum-ink: #eee9e1;
+  --lum-mute: #b7b0a6;
+  --lum-line: #524e48;
+  --lum-pop: #8b85d1;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--lum-ink);
+  background: var(--lum-bg);
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+.lum-home a { text-decoration: none; }
+.lum-wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+.lum-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--lum-pop); color: #fff !important;
+  font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 13px;
+  border-radius: 999px; padding: 14px 22px;
+}
+.lum-btn:hover { background: #7a74c4; color: #fff !important; }
+.lum-btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--lum-ink) !important; border: 1px solid var(--lum-line);
+  background: var(--lum-card); border-radius: 999px; padding: 13px 20px; font-weight: 600; font-size: 14px;
+}
+.lum-btn-ghost:hover { border-color: #6d675f; color: var(--lum-ink) !important; }
+.lum-kicker {
+  letter-spacing: .2em; text-transform: uppercase; font-size: 11px; font-weight: 700; color: #b4aee0;
+  margin: 0;
+}
+.lum-h { font-weight: 500; letter-spacing: -0.035em; line-height: 1.12; margin: 12px 0 14px; color: var(--lum-ink); }
+.lum-p { color: var(--lum-mute); line-height: 1.65; font-size: 17px; margin: 0; }
+.lum-card {
+  background: var(--lum-card);
+  border: 1px solid var(--lum-line);
+  border-radius: 16px;
+  padding: 24px;
+  color: inherit;
+  display: block;
+}
+a.lum-card:hover { border-color: #6d675f; }
+.lum-grid { display: grid; gap: 14px; }
+@media (min-width: 800px) {
+  .lum-grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .lum-grid-2 { grid-template-columns: 1.1fr .9fr; }
+}
+.lum-tag {
+  display: inline-block; margin-top: 14px; font-size: 12px; letter-spacing: .12em;
+  text-transform: uppercase; color: #b4aee0;
+}
+</style>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="lum-home" style="padding:56px 0 48px;">
+  <div class="lum-wrap">
+    <p class="lum-kicker">Luminaries</p>
+    <h1 class="lum-h" style="font-size:clamp(36px,6.4vw,64px);max-width:14ch;">One house. Many rooms.</h1>
+    <p class="lum-p" style="max-width:36em;">Breath, memory, chess, law literacy, and quiet drills — each its own studio. One login when you are ready. Not one mega-app.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;">
+      <a class="lum-btn" href="#rooms">See the rooms</a>
+      <a class="lum-btn-ghost" href="https://breathwork.luminaries.love/">Open breathwork</a>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="lum-home" id="rooms" style="padding:8px 0 56px;">
+  <div class="lum-wrap">
+    <p class="lum-kicker">Open now</p>
+    <h2 class="lum-h" style="font-size:clamp(26px,3.6vw,40px);">Studios you can walk into tonight.</h2>
+    <div class="lum-grid lum-grid-3" style="margin-top:8px;">
+      <a class="lum-card" href="https://breathwork.luminaries.love/app">
+        <p class="lum-kicker">Body</p>
+        <h3 style="font-weight:500;font-size:22px;margin:8px 0;">Breathwork</h3>
+        <p class="lum-p">Rhythm, holds, tests, and the record of your practice.</p>
+        <span class="lum-tag">Live</span>
+      </a>
+      <a class="lum-card" href="https://breathwork.luminaries.love/memory">
+        <p class="lum-kicker">Mind</p>
+        <h3 style="font-weight:500;font-size:22px;margin:8px 0;">Memory</h3>
+        <p class="lum-p">Numbers, matching letters, names with photos, word lists, and a grid.</p>
+        <span class="lum-tag">Live</span>
+      </a>
+      <a class="lum-card" href="https://breathwork.luminaries.love/chess">
+        <p class="lum-kicker">Mind</p>
+        <h3 style="font-weight:500;font-size:22px;margin:8px 0;">Blind chess</h3>
+        <p class="lum-p">Squares, Stockfish, drills, and a board you can hide.</p>
+        <span class="lum-tag">Live</span>
+      </a>
+      <a class="lum-card" href="https://breathwork.luminaries.love/esp">
+        <p class="lum-kicker">Mind</p>
+        <h3 style="font-weight:500;font-size:22px;margin:8px 0;">ESP practice</h3>
+        <p class="lum-p">Zener, four boxes, sealed impressions. Scored against chance.</p>
+        <span class="lum-tag">Live</span>
+      </a>
+      <a class="lum-card" href="https://breathwork.luminaries.love/reaction">
+        <p class="lum-kicker">Mind</p>
+        <h3 style="font-weight:500;font-size:22px;margin:8px 0;">Reaction</h3>
+        <p class="lum-p">Wait for the flash. Tap. See your milliseconds.</p>
+        <span class="lum-tag">Live</span>
+      </a>
+      <a class="lum-card" href="https://breathwork.luminaries.love/free-law">
+        <p class="lum-kicker">Will</p>
+        <h3 style="font-weight:500;font-size:22px;margin:8px 0;">Free Law</h3>
+        <p class="lum-p">Civic literacy. A gate, a desk, not legal advice.</p>
+        <span class="lum-tag">Alpha</span>
+      </a>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="lum-home" style="padding:8px 0 56px;">
+  <div class="lum-wrap">
+    <p class="lum-kicker">Next rooms</p>
+    <h2 class="lum-h" style="font-size:clamp(26px,3.6vw,36px);">Still being built.</h2>
+    <div class="lum-grid lum-grid-3" style="margin-top:8px;">
+      <div class="lum-card">
+        <p class="lum-kicker">Mind</p>
+        <h3 style="font-weight:500;font-size:22px;margin:8px 0;">Meditation</h3>
+        <p class="lum-p">Timed sits: arrive, stay, note.</p>
+      </div>
+      <div class="lum-card">
+        <p class="lum-kicker">Body</p>
+        <h3 style="font-weight:500;font-size:22px;margin:8px 0;">Yoga</h3>
+        <p class="lum-p">Hold sequences. Inner work in the lessons.</p>
+      </div>
+      <div class="lum-card">
+        <p class="lum-kicker">Speech</p>
+        <h3 style="font-weight:500;font-size:22px;margin:8px 0;">Conversation</h3>
+        <p class="lum-p">Rehearse asking, selling, and boundaries.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="lum-home" style="padding:8px 0 64px;">
+  <div class="lum-wrap lum-card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;">
+    <div style="max-width:40em;">
+      <p class="lum-kicker">How it works</p>
+      <h2 class="lum-h" style="font-size:26px;">The catalog lives here. The trainers live in the rooms.</h2>
+      <p class="lum-p">This site is the house. Each card opens a room. Breathwork is already on its own door. Memory, chess, and ESP use the same trainer host.</p>
+    </div>
+    <a class="lum-btn" href="#rooms">Pick a room</a>
+  </div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="lum-home" style="padding:0 0 36px;border-top:1px solid #524e48;">
+  <div class="lum-wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:20px;color:#b7b0a6;font-size:13px;">
+    <span>© Luminaries</span>
+    <a href="https://breathwork.luminaries.love/" style="color:#b4aee0;">Breathwork app →</a>
+  </div>
+</div>
+<!-- /wp:html -->

@@ -1,0 +1,47 @@
+/* GENERATEPRESS — Appearance → Customize → Additional CSS
+   Dusk (warm charcoal, cream type). Hides the “Home” title and GP footer.
+*/
+
+html,
+body {
+  background-color: #2c2a27;
+  color: #eee9e1;
+}
+
+.entry-header,
+.page-header,
+h1.entry-title {
+  display: none !important;
+}
+
+.site-content,
+#content,
+.inside-article,
+.separate-containers .inside-article,
+.separate-containers .site-main,
+.one-container .site-content {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.inside-article,
+.separate-containers .inside-article {
+  background-color: #2c2a27 !important;
+  box-shadow: none !important;
+}
+
+.site-main,
+#primary,
+.content-area {
+  background-color: #2c2a27 !important;
+}
+
+.site-footer,
+.footer-widgets,
+.footer-bar,
+.copyright-bar,
+.site-info {
+  display: none !important;
+}
