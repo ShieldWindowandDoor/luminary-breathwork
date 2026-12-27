@@ -35,12 +35,23 @@ export async function grantXp(source: string, amount: number) {
   const n = Math.max(0, Math.floor(amount));
   if (!n) return loadXp();
 
+  const { data: existing } = await supabase
+    .from("xp_events")
+    .select("id")
+    .eq("user_id", auth.user.id)
+    .eq("source", source)
+    .maybeSingle();
+  if (existing) return loadXp();
+
   const { error: eventError } = await supabase.from("xp_events").insert({
     user_id: auth.user.id,
     source,
     amount: n,
   });
-  if (eventError) return { error: eventError.message, xp: 0, level: 1 };
+  if (eventError) {
+    if (eventError.code === "23505") return loadXp();
+    return { error: eventError.message, xp: 0, level: 1 };
+  }
 
   const current = await loadXp();
   if (current.error && current.xp === 0) return current;

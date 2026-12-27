@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/client";
 import { loadMemoryBests } from "@/lib/memory/scores";
 import { loadBests as loadChessBests } from "@/lib/chess/scores";
 import { grantXp } from "@/lib/xp";
+import { boardPostSource } from "@/lib/xp-catalog";
 
 export type PostedScore = {
   user_id: string;
@@ -71,7 +72,7 @@ export async function publishLocalBests() {
       updated_at: new Date().toISOString(),
     }))
   );
-  if (!error) await grantXp("post-board", 10 * rows.length);
+  if (!error) await grantXp(boardPostSource(), 10 * rows.length);
   return { error: error?.message, n: rows.length };
 }
 

@@ -53,10 +53,10 @@ export const STUDIOS: Studio[] = [
   },
   {
     href: "/chess",
-    title: "Blind chess",
+    title: "Chess",
     kicker: "Mind",
-    blurb: "Squares, pieces, and reconstruction with the board hidden.",
-    status: "alpha",
+    blurb: "Play a person who is signed in, or the computer. Blind drills still live here.",
+    status: "live",
   },
   {
     href: "/law",

@@ -5,6 +5,7 @@ import StudioShell from "@/components/studio/StudioShell";
 import AuthPanel from "@/components/AuthPanel";
 import { gameLabel, localBests, publishLocalBests, saveDisplayName } from "@/lib/house";
 import { loadXp, xpIntoLevel, XP_PER_LEVEL, type XpState } from "@/lib/xp";
+import { XP_RULES } from "@/lib/xp-catalog";
 
 export default function YouPage() {
   const [name, setName] = useState("");
@@ -24,8 +25,8 @@ export default function YouPage() {
   return (
     <StudioShell title="You">
       <p className="mb-6 max-w-xl text-[#b7b0a6]">
-        One login for the house. Practice in the rooms, post scores, and gain
-        experience. Levels are 100 XP each. Course trees come later.
+        One login for the house. Every room writes the same XP ledger. Levels
+        are 100 XP each. More earn paths come as the rooms grow.
       </p>
       <div className="mb-6 rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
         <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#b4aee0]">
@@ -44,6 +45,13 @@ export default function YouPage() {
         <p className="mt-2 text-sm text-[#b7b0a6]">
           {XP_PER_LEVEL - into} XP to level {xp.level + 1}.
         </p>
+        <ul className="mt-4 space-y-1 text-sm text-[#b7b0a6]">
+          {XP_RULES.map((rule) => (
+            <li key={rule.when}>
+              <span className="text-[#eee9e1]">{rule.amount} XP</span> — {rule.when}
+            </li>
+          ))}
+        </ul>
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <AuthPanel />

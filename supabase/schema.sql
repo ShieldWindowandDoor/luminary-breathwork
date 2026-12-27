@@ -97,3 +97,76 @@ create policy "Users write own xp totals"
   on public.xp_totals for all
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
+
+create unique index if not exists xp_events_user_source on public.xp_events (user_id, source);
+
+-- Live chess: two signed-in people, one board, realtime row.
+
+create table if not exists public.chess_games (
+  id uuid primary key default gen_random_uuid(),
+  code text not null unique,
+  white_id uuid references auth.users (id) on delete set null,
+  black_id uuid references auth.users (id) on delete set null,
+  fen text not null,
+  pgn text not null default '',
+  last_uci text,
+  turn text not null default 'w' check (turn in ('w', 'b')),
+  status text not null default 'waiting' check (
+    status in ('waiting', 'playing', 'white_won', 'black_won', 'draw', 'aborted')
+  ),
+  white_ms int not null default 600000,
+  black_ms int not null default 600000,
+  turn_started_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+alter table public.chess_games enable row level security;
+alter table public.chess_games replica identity full;
+
+drop policy if exists "Anyone can read chess games" on public.chess_games;
+create policy "Anyone can read chess games"
+  on public.chess_games for select using (true);
+
+drop policy if exists "Players create chess games" on public.chess_games;
+create policy "Players create chess games"
+  on public.chess_games for insert
+  with check (
+    auth.uid() is not null
+    and status = 'waiting'
+    and (
+      (white_id = auth.uid() and black_id is null)
+      or (black_id = auth.uid() and white_id is null)
+    )
+  );
+
+drop policy if exists "Players update chess games" on public.chess_games;
+create policy "Players update chess games"
+  on public.chess_games for update
+  using (auth.uid() = white_id or auth.uid() = black_id)
+  with check (auth.uid() = white_id or auth.uid() = black_id);
+
+drop policy if exists "Join open chess seat" on public.chess_games;
+create policy "Join open chess seat"
+  on public.chess_games for update
+  using (
+    status = 'waiting'
+    and auth.uid() is not null
+    and (white_id is null or black_id is null)
+    and auth.uid() is distinct from white_id
+    and auth.uid() is distinct from black_id
+  )
+  with check (
+    status = 'playing'
+    and white_id is not null
+    and black_id is not null
+    and white_id is distinct from black_id
+    and (white_id = auth.uid() or black_id = auth.uid())
+  );
+
+do $$
+begin
+  alter publication supabase_realtime add table public.chess_games;
+exception
+  when duplicate_object then null;
+end $$;
