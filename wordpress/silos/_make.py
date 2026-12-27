@@ -3,6 +3,8 @@
 from pathlib import Path
 
 APP = "https://app.luminaries.love"
+# Breathwork already runs on the old Vercel host until app.luminaries.love DNS exists.
+BREATH = "https://breathwork.luminaries.love"
 PAGES = [
     {
         "file": "memory.html",
@@ -100,7 +102,11 @@ PAGES = [
 
 def page(p):
     items = "".join(f"<li>{x}</li>" for x in p["points"])
-    href = APP + p["path"] + "?from=/" + p["file"].replace(".html", "")
+    href = (
+        BREATH
+        if p["file"] == "breathwork.html"
+        else APP + p["path"] + "?from=/" + p["file"].replace(".html", "")
+    )
     return f"""<!-- wp:html -->
 <style>
 .lum-silo, .lum-silo * {{ box-sizing: border-box; }}
