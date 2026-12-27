@@ -9,6 +9,11 @@
       "source": "/app/:path*",
       "destination": "/breathwork",
       "permanent": true
+    },
+    {
+      "source": "/free-law",
+      "destination": "/law",
+      "permanent": true
     }
   ]
 }

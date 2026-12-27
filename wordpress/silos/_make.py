@@ -59,29 +59,68 @@ PAGES = [
         ],
     },
     {
-        "file": "free-law.html",
-        "kicker": "Will",
-        "title": "Free Law",
-        "blurb": "Civic literacy. Not legal advice. This silo is for explainers. The gated trainer is in the house.",
-        "path": "/free-law",
-        "cta": "Open Free Law in the house",
+        "file": "law.html",
+        "kicker": "True Law",
+        "title": "Law",
+        "blurb": "Public rules you can cite. Common law, equity, trust law, procedure, contracts, and property. Equity is not another word for trusts — trusts are equity’s most famous child. Not legal advice.",
+        "path": "/law",
+        "cta": "Open Law in the house",
         "points": [
-            "Literacy path with a gate",
-            "Document desk in the trainer",
-            "Progress on your house login",
+            "Foundations, then pick a branch",
+            "Gates measure study, not legal power",
+            "Document desk after the trust funding gate",
+        ],
+    },
+    {
+        "file": "free-law.html",
+        "kicker": "True Law",
+        "title": "Law",
+        "blurb": "This slug used to be called Free Law. The room is Law now. Same literacy path. Not legal advice.",
+        "path": "/law",
+        "cta": "Open Law in the house",
+        "points": [
+            "Renamed to Law",
+            "Branches: common law, equity, trusts, procedure, contracts, property",
+            "Old links still land here until the house redirect is live",
         ],
     },
     {
         "file": "trust-builders.html",
-        "kicker": "Will",
-        "title": "Trust builders",
-        "blurb": "Parties, funding, and a document desk. Use this slug for long-form. Practice and review in the house.",
-        "path": "/trust",
-        "cta": "Open Trust builders in the house",
+        "kicker": "True Law",
+        "title": "Trust law",
+        "blurb": "Trusts sit under equity, not as a separate universe. Parties, funding, and a document desk. Not legal advice.",
+        "path": "/law/trusts",
+        "cta": "Open Trust law in the house",
         "points": [
-            "Parties and funding notes",
-            "Paste-and-review desk",
-            "One account with the other rooms",
+            "Settlor, trustee, beneficiary",
+            "Funding is a real transfer",
+            "Equity is the parent; trusts are the child",
+        ],
+    },
+    {
+        "file": "common-law.html",
+        "kicker": "True Law",
+        "title": "Common law",
+        "blurb": "Judge-made principle, precedent, holdings tied to facts. Public and written. Not a membership that opts you out of statutes.",
+        "path": "/law/common",
+        "cta": "Open common law in the house",
+        "points": [
+            "Sits with constitutions and statutes",
+            "Holdings, not slogans",
+            "Cite the court and the facts",
+        ],
+    },
+    {
+        "file": "equity.html",
+        "kicker": "True Law",
+        "title": "Equity",
+        "blurb": "Conscience courts: injunctions, specific performance, and the home of the trust. Wider than trust law.",
+        "path": "/law/equity",
+        "cta": "Open equity in the house",
+        "points": [
+            "Not a synonym for trusts",
+            "Remedies when money is not enough",
+            "Merged courts still do equity",
         ],
     },
     {
@@ -102,6 +141,16 @@ PAGES = [
 
 def page(p):
     items = "".join(f"<li>{x}</li>" for x in p["points"])
+    extra = ""
+    if p["file"] == "law.html":
+        extra = """
+    <h2 style="font-weight:500;font-size:22px;margin:36px 0 12px;color:#eee9e1;">Branches</h2>
+    <ul>
+      <li><a href="/common-law/" style="color:#b4aee0;">Common law</a></li>
+      <li><a href="/equity/" style="color:#b4aee0;">Equity</a> (parent of trusts, not a synonym)</li>
+      <li><a href="/trust-builders/" style="color:#b4aee0;">Trust law</a></li>
+    </ul>
+"""
     href = (
         BREATH
         if p["file"] == "breathwork.html"
@@ -133,6 +182,7 @@ def page(p):
     <p><a class="lum-go" href="{href}">{p["cta"]}</a></p>
     <h2 style="font-weight:500;font-size:22px;margin:36px 0 12px;color:#eee9e1;">In this room</h2>
     <ul>{items}</ul>
+    {extra}
     <p style="margin-top:28px;">More guides will live on this slug. Sign in at <a href="{APP}/you" style="color:#b4aee0;">You</a> to keep XP and levels across every studio.</p>
   </div>
 </div>

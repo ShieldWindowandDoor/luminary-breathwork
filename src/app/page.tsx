@@ -37,7 +37,7 @@ export default function StudioHubPage() {
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {STUDIOS.filter((studio) =>
-            ["/breathwork", "/memory", "/chess", "/esp", "/reaction", "/free-law", "/trust"].includes(
+            ["/breathwork", "/memory", "/chess", "/esp", "/reaction", "/law", "/law/trusts"].includes(
               studio.href
             )
           ).map((studio) => (

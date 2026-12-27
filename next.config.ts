@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/app", destination: "/breathwork", permanent: true },
       { source: "/app/:path*", destination: "/breathwork", permanent: true },
+      { source: "/free-law", destination: "/law", permanent: true },
+      { source: "/free-law/:path*", destination: "/law", permanent: true },
     ];
   },
 };

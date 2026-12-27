@@ -1,10 +1,5 @@
-import StudioShell from "@/components/studio/StudioShell";
-import FreeLawApp from "@/components/studio/FreeLawApp";
+import { redirect } from "next/navigation";
 
-export default function FreeLawPage() {
-  return (
-    <StudioShell title="Free Law">
-      <FreeLawApp />
-    </StudioShell>
-  );
+export default function FreeLawLegacyPage() {
+  redirect("/law");
 }
