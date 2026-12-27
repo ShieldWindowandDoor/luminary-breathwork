@@ -32,7 +32,7 @@
 .lum-btn-ghost {
   display: inline-flex; align-items: center; gap: 8px;
   color: var(--lum-ink) !important; border: 1px solid var(--lum-line);
-  background: var(--lum-card); border-radius: 999px; padding: 13px 20px; font-weight: 600; font-size: 14px;
+  background: rgba(58,55,51,.72); border-radius: 999px; padding: 13px 20px; font-weight: 600; font-size: 14px;
 }
 .lum-btn-ghost:hover { border-color: #6d675f; color: var(--lum-ink) !important; }
 .lum-kicker {
@@ -48,8 +48,13 @@
   padding: 24px;
   color: inherit;
   display: block;
+  overflow: hidden;
 }
 a.lum-card:hover { border-color: #6d675f; }
+.lum-card img {
+  width: 100%; height: 148px; object-fit: cover; display: block;
+  margin: -24px -24px 16px; width: calc(100% + 48px); max-width: none;
+}
 .lum-grid { display: grid; gap: 14px; }
 @media (min-width: 800px) {
   .lum-grid-3 { grid-template-columns: repeat(3, 1fr); }
@@ -59,15 +64,24 @@ a.lum-card:hover { border-color: #6d675f; }
   display: inline-block; margin-top: 14px; font-size: 12px; letter-spacing: .12em;
   text-transform: uppercase; color: #b4aee0;
 }
+.lum-home-hero {
+  min-height: min(72vh, 640px);
+  display: flex; align-items: flex-end;
+  padding: 96px 0 56px;
+  background-color: #2c2a27;
+  background-image: linear-gradient(180deg, rgba(44,42,39,.32) 0%, rgba(44,42,39,.62) 48%, #2c2a27 100%), url("https://raw.githubusercontent.com/ShieldWindowandDoor/luminary-breathwork/main/public/house/lum-aether-house.jpg");
+  background-size: cover;
+  background-position: center;
+}
 </style>
 <!-- /wp:html -->
 
 <!-- wp:html -->
-<div class="lum-home" style="padding:56px 0 48px;">
+<div class="lum-home lum-home-hero">
   <div class="lum-wrap">
     <p class="lum-kicker">Luminaries</p>
     <h1 class="lum-h" style="font-size:clamp(36px,6.4vw,64px);max-width:14ch;">One house. Many rooms.</h1>
-    <p class="lum-p" style="max-width:36em;">This site is the catalog: silos, guides, and blogs. Play, login, XP, and levels live in the house.</p>
+    <p class="lum-p" style="max-width:36em;color:#eee9e1;">This site is the catalog: silos, guides, and blogs. Play, login, XP, and levels live in the house.</p>
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;">
       <a class="lum-btn" href="https://app.luminaries.love/">Enter the house</a>
       <a class="lum-btn-ghost" href="#rooms">See the rooms</a>
@@ -83,36 +97,42 @@ a.lum-card:hover { border-color: #6d675f; }
     <h2 class="lum-h" style="font-size:clamp(26px,3.6vw,40px);">Studios you can walk into tonight.</h2>
     <div class="lum-grid lum-grid-3" style="margin-top:8px;">
       <a class="lum-card" href="https://luminaries.love/breathwork/">
+        <img src="https://raw.githubusercontent.com/ShieldWindowandDoor/luminary-breathwork/main/public/house/lum-aether-breath.jpg" alt="">
         <p class="lum-kicker">Body</p>
         <h3 style="font-weight:500;font-size:22px;margin:8px 0;">Breathwork</h3>
         <p class="lum-p">Rhythm, holds, tests, and the record of your practice.</p>
         <span class="lum-tag">Live</span>
       </a>
       <a class="lum-card" href="https://luminaries.love/memory/">
+        <img src="https://raw.githubusercontent.com/ShieldWindowandDoor/luminary-breathwork/main/public/house/lum-aether-memory.jpg" alt="">
         <p class="lum-kicker">Mind</p>
         <h3 style="font-weight:500;font-size:22px;margin:8px 0;">Memory</h3>
         <p class="lum-p">Numbers, matching letters, names with photos, word lists, and a grid.</p>
         <span class="lum-tag">Live</span>
       </a>
       <a class="lum-card" href="https://luminaries.love/chess/">
+        <img src="https://raw.githubusercontent.com/ShieldWindowandDoor/luminary-breathwork/main/public/house/lum-aether-chess.jpg" alt="">
         <p class="lum-kicker">Mind</p>
-        <h3 style="font-weight:500;font-size:22px;margin:8px 0;">Blind chess</h3>
-        <p class="lum-p">Squares, Stockfish, drills, and a board you can hide.</p>
+        <h3 style="font-weight:500;font-size:22px;margin:8px 0;">Chess</h3>
+        <p class="lum-p">Play a person, the computer, or hide the board.</p>
         <span class="lum-tag">Live</span>
       </a>
       <a class="lum-card" href="https://luminaries.love/esp/">
+        <img src="https://raw.githubusercontent.com/ShieldWindowandDoor/luminary-breathwork/main/public/house/lum-aether-esp.jpg" alt="">
         <p class="lum-kicker">Mind</p>
         <h3 style="font-weight:500;font-size:22px;margin:8px 0;">ESP practice</h3>
         <p class="lum-p">Zener, four boxes, sealed impressions. Scored against chance.</p>
         <span class="lum-tag">Live</span>
       </a>
       <a class="lum-card" href="https://luminaries.love/reaction/">
+        <img src="https://raw.githubusercontent.com/ShieldWindowandDoor/luminary-breathwork/main/public/house/lum-aether-reaction.jpg" alt="">
         <p class="lum-kicker">Mind</p>
         <h3 style="font-weight:500;font-size:22px;margin:8px 0;">Reaction</h3>
         <p class="lum-p">Wait for the flash. Tap. See your milliseconds.</p>
         <span class="lum-tag">Live</span>
       </a>
       <a class="lum-card" href="https://luminaries.love/law/">
+        <img src="https://raw.githubusercontent.com/ShieldWindowandDoor/luminary-breathwork/main/public/house/lum-aether-law.jpg" alt="">
         <p class="lum-kicker">True Law</p>
         <h3 style="font-weight:500;font-size:22px;margin:8px 0;">Law</h3>
         <p class="lum-p">Common law, equity, trusts, procedure. Gates. Not legal advice.</p>
@@ -130,16 +150,19 @@ a.lum-card:hover { border-color: #6d675f; }
     <h2 class="lum-h" style="font-size:clamp(26px,3.6vw,36px);">Still being built.</h2>
     <div class="lum-grid lum-grid-3" style="margin-top:8px;">
       <div class="lum-card">
+        <img src="https://raw.githubusercontent.com/ShieldWindowandDoor/luminary-breathwork/main/public/house/lum-aether-meditation.jpg" alt="">
         <p class="lum-kicker">Mind</p>
         <h3 style="font-weight:500;font-size:22px;margin:8px 0;">Meditation</h3>
         <p class="lum-p">Timed sits: arrive, stay, note.</p>
       </div>
       <div class="lum-card">
+        <img src="https://raw.githubusercontent.com/ShieldWindowandDoor/luminary-breathwork/main/public/house/lum-aether-yoga.jpg" alt="">
         <p class="lum-kicker">Body</p>
         <h3 style="font-weight:500;font-size:22px;margin:8px 0;">Yoga</h3>
         <p class="lum-p">Hold sequences. Inner work in the lessons.</p>
       </div>
       <div class="lum-card">
+        <img src="https://raw.githubusercontent.com/ShieldWindowandDoor/luminary-breathwork/main/public/house/lum-aether-talk.jpg" alt="">
         <p class="lum-kicker">Speech</p>
         <h3 style="font-weight:500;font-size:22px;margin:8px 0;">Conversation</h3>
         <p class="lum-p">Rehearse asking, selling, and boundaries.</p>
