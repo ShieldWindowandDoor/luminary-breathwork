@@ -274,8 +274,8 @@ export default function ComputerGame() {
       position: blind ? EMPTY : fen,
       boardOrientation: (color === "w" ? "white" : "black") as "white" | "black",
       onPieceDrop: onDrop,
-      onSquareClick: ({ square }) => tapSquare(square),
-      onPieceClick: ({ square }) => {
+      onSquareClick: ({ square }: { square: string }) => tapSquare(square),
+      onPieceClick: ({ square }: { square: string | null }) => {
         if (square) tapSquare(square);
       },
       animationDurationInMs: 180,
