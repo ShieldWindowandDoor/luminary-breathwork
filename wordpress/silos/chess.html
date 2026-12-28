@@ -1,5 +1,9 @@
 <!-- wp:html -->
 <style>
+#right-sidebar, #left-sidebar, #secondary, .widget-area { display: none !important; width: 0 !important; }
+body.right-sidebar #primary, body.left-sidebar #primary, #primary.content-area, .content-area {
+  width: 100% !important; max-width: 100% !important; float: none !important;
+}
 .lum-silo, .lum-silo * { box-sizing: border-box; }
 .lum-silo {
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
@@ -7,6 +11,7 @@
   width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
 }
 .lum-silo a { text-decoration: none; }
+.lum-silo a[href] { color: #b4aee0; }
 .lum-silo-hero {
   min-height: min(62vh, 560px);
   display: flex; align-items: flex-end;
@@ -15,11 +20,13 @@
   background-size: cover;
   background-position: center;
 }
-.lum-silo-wrap { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 80px; }
+.lum-silo-wrap { width: min(760px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 80px; }
 .lum-silo-hero .lum-silo-wrap { padding: 72px 0 40px; }
 .lum-silo h1 { font-weight: 500; letter-spacing: -.03em; font-size: clamp(32px,5vw,48px); margin: 8px 0 14px; color: #eee9e1; }
+.lum-silo h2 { font-weight: 500; font-size: 22px; margin: 36px 0 12px; color: #eee9e1; }
+.lum-silo h3 { font-weight: 500; font-size: 18px; margin: 24px 0 8px; color: #eee9e1; }
 .lum-silo p, .lum-silo li { color: #b7b0a6; line-height: 1.65; font-size: 17px; }
-.lum-silo ul { padding-left: 1.2em; }
+.lum-silo ul, .lum-silo ol { padding-left: 1.2em; }
 .lum-go {
   display: inline-flex; background: #8b85d1; color: #fff !important; font-weight: 600;
   letter-spacing: .04em; text-transform: uppercase; font-size: 13px; border-radius: 999px; padding: 14px 22px; margin-top: 8px;
@@ -30,15 +37,38 @@
     <div class="lum-silo-wrap">
       <p style="letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:700;color:#b4aee0;margin:0;">Mind</p>
       <h1>Chess</h1>
-      <p style="color:#eee9e1;max-width:36em;">Play a person who is signed in, or the computer. Blind drills still live here. This page is the chess silo. The board lives in the house.</p>
-      <p><a class="lum-go" href="https://app.luminaries.love/chess?from=/chess">Open chess in the house</a></p>
+      <p style="color:#eee9e1;max-width:36em;">Most blind-chess apps leave the pieces on the board. You get faster at clicking, not at seeing. This silo is the map. The path lives in the house: coordinates, piece rays, a spoken game, then a real game with the board gone.</p>
+      <p><a class="lum-go" href="https://app.luminaries.love/chess?from=/chess">Open the blind path</a></p>
     </div>
   </div>
   <div class="lum-silo-wrap" style="padding-top:8px;">
-    <h2 style="font-weight:500;font-size:22px;margin:0 0 12px;color:#eee9e1;">In this room</h2>
-    <ul><li>Live games with another signed-in person</li><li>Computer play and vision drills</li><li>XP on the same house ledger</li></ul>
+    <h2>In this room</h2>
+    <ul><li>A path, not a pile of flashcards</li><li>Tap empty boards, hear squares, rebuild from moves</li><li>Then play the computer (or a person) with the pieces hidden</li></ul>
     
-    <p style="margin-top:28px;">More guides will live on this slug. Sign in at <a href="https://app.luminaries.love/you" style="color:#b4aee0;">You</a> to keep XP and levels across every studio.</p>
+    
+    <h2>Why the other trainers fail</h2>
+    <p>Search “blindfold chess trainer” and you get the same pile. A 2005 page. A chess.com puzzle with the pieces still sitting there. An app that asks “is e4 light or dark?” a thousand times and then has nowhere to go.</p>
+    <p>They fail for four reasons.</p>
+    <p><strong style="color:#eee9e1;">The board never leaves.</strong> If the pieces are on the screen, you are training your eyes and your mouse. Visualization is the skill of holding a position when nothing is drawn. A drill that shows the knight on d4 is not a visualization drill. It is a clicking drill with extra words.</p>
+    <p><strong style="color:#eee9e1;">They stop at flashcards.</strong> Color of a square. Knight from g1. Maybe bishop diagonals. That is the first week of a real path, treated as the whole product. Nobody asks you to hear eight moves and then say what is on c3. Nobody makes you play a full game with the board gone.</p>
+    <p><strong style="color:#eee9e1;">They have no ears.</strong> Over the board, blindfold chess is speech. Your opponent says “knight f3.” You update the picture. You answer. Trainers that never speak a move, and never force you to speak one back, are training a different sport.</p>
+    <p><strong style="color:#eee9e1;">They are an island.</strong> Memory is a different subscription. Play is a different site. Scores die when you close the tab. Here Memory, chess, breath, and law share one login. The honor board is the house, not a chess-only leaderboard.</p>
+    <h2>The path in the house</h2>
+    <ol>
+      <li>Name the color of a square with nothing on screen.</li>
+      <li>Hear a square spoken, then tap it on an empty board — files and ranks as places, not letters.</li>
+      <li>Who starts on each back-rank square.</li>
+      <li>Tap every square a knight, bishop, rook, queen, or king attacks from a given origin. The origin is marked. The rest of the board is empty. You paint the rays.</li>
+      <li>Hold a flash of four squares after they vanish.</li>
+      <li>Hear a real line of moves. Name what is left on a square. That is reconstruction, which is the jump the flashcard apps never make.</li>
+      <li>Play the computer with the pieces hidden. Speak or type SAN. Then play a person the same way when you are ready.</li>
+    </ol>
+    <p>That last step is the product. The rest exists so the last step is not a panic.</p>
+    <h2>How to practice</h2>
+    <p>Sixty-second rounds on the early steps. Do not grind color forever. When color is cheap, move to hearing squares. When knight rays are cheap, add bishop and rook the same day. Reconstruction is slower — one line, listen twice, then answer. Blind play against the computer at Beginner until you stop dropping pieces in the first ten moves.</p>
+    <p>This page is the silo for search and for the argument. The drills themselves are in the house, on the same account as everything else.</p>
+
+    <p style="margin-top:28px;">Sign in at <a href="https://app.luminaries.love/you">You</a> to keep XP and levels across every studio.</p>
   </div>
 </div>
 <!-- /wp:html -->

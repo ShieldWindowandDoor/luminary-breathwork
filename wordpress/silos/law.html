@@ -1,5 +1,9 @@
 <!-- wp:html -->
 <style>
+#right-sidebar, #left-sidebar, #secondary, .widget-area { display: none !important; width: 0 !important; }
+body.right-sidebar #primary, body.left-sidebar #primary, #primary.content-area, .content-area {
+  width: 100% !important; max-width: 100% !important; float: none !important;
+}
 .lum-silo, .lum-silo * { box-sizing: border-box; }
 .lum-silo {
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
@@ -7,6 +11,7 @@
   width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
 }
 .lum-silo a { text-decoration: none; }
+.lum-silo a[href] { color: #b4aee0; }
 .lum-silo-hero {
   min-height: min(62vh, 560px);
   display: flex; align-items: flex-end;
@@ -15,11 +20,13 @@
   background-size: cover;
   background-position: center;
 }
-.lum-silo-wrap { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 80px; }
+.lum-silo-wrap { width: min(760px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 80px; }
 .lum-silo-hero .lum-silo-wrap { padding: 72px 0 40px; }
 .lum-silo h1 { font-weight: 500; letter-spacing: -.03em; font-size: clamp(32px,5vw,48px); margin: 8px 0 14px; color: #eee9e1; }
+.lum-silo h2 { font-weight: 500; font-size: 22px; margin: 36px 0 12px; color: #eee9e1; }
+.lum-silo h3 { font-weight: 500; font-size: 18px; margin: 24px 0 8px; color: #eee9e1; }
 .lum-silo p, .lum-silo li { color: #b7b0a6; line-height: 1.65; font-size: 17px; }
-.lum-silo ul { padding-left: 1.2em; }
+.lum-silo ul, .lum-silo ol { padding-left: 1.2em; }
 .lum-go {
   display: inline-flex; background: #8b85d1; color: #fff !important; font-weight: 600;
   letter-spacing: .04em; text-transform: uppercase; font-size: 13px; border-radius: 999px; padding: 14px 22px; margin-top: 8px;
@@ -35,17 +42,24 @@
     </div>
   </div>
   <div class="lum-silo-wrap" style="padding-top:8px;">
-    <h2 style="font-weight:500;font-size:22px;margin:0 0 12px;color:#eee9e1;">In this room</h2>
+    <h2>In this room</h2>
     <ul><li>Foundations, then pick a branch</li><li>Gates measure study, not legal power</li><li>Document desk after the trust funding gate</li></ul>
     
-    <h2 style="font-weight:500;font-size:22px;margin:36px 0 12px;color:#eee9e1;">Branches</h2>
+    <h2>Branches</h2>
     <ul>
       <li><a href="/common-law/" style="color:#b4aee0;">Common law</a></li>
       <li><a href="/equity/" style="color:#b4aee0;">Equity</a> (parent of trusts, not a synonym)</li>
       <li><a href="/trust-builders/" style="color:#b4aee0;">Trust law</a></li>
     </ul>
 
-    <p style="margin-top:28px;">More guides will live on this slug. Sign in at <a href="https://app.luminaries.love/you" style="color:#b4aee0;">You</a> to keep XP and levels across every studio.</p>
+    
+    <h2>True Law, not a slogan</h2>
+    <p>This silo is public rules you can cite: constitutions, statutes, reported cases, and the old split between law and equity. It is literacy. It is not a membership, not a flag, and not advice for your facts. If you have a live dispute, that is a lawyer’s job.</p>
+    <p>Common law is judge-made principle tied to facts and holdings. Equity is the conscience side — injunctions, specific performance, and the home of the trust. Trusts are equity’s most famous child, not a separate universe and not a synonym for equity. Procedure is how a claim actually moves. Contracts and property are the everyday private law most people mean when they say “the law.”</p>
+    <h2>How the house uses it</h2>
+    <p>Gates measure whether you read the lesson, not whether you hold office. The document desk opens after the trust-funding gate because a trust that is never funded is a speech. Start on foundations, then pick a branch.</p>
+
+    <p style="margin-top:28px;">Sign in at <a href="https://app.luminaries.love/you">You</a> to keep XP and levels across every studio.</p>
   </div>
 </div>
 <!-- /wp:html -->

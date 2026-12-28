@@ -24,13 +24,13 @@ PAGES = [
         "kicker": "Mind",
         "title": "Chess",
         "hero": "lum-aether-chess.jpg",
-        "blurb": "Play a person who is signed in, or the computer. Blind drills still live here. This page is the chess silo. The board lives in the house.",
+        "blurb": "Most blind-chess apps leave the pieces on the board. You get faster at clicking, not at seeing. This silo is the map. The path lives in the house: coordinates, piece rays, a spoken game, then a real game with the board gone.",
         "path": "/chess",
-        "cta": "Open chess in the house",
+        "cta": "Open the blind path",
         "points": [
-            "Live games with another signed-in person",
-            "Computer play and vision drills",
-            "XP on the same house ledger",
+            "A path, not a pile of flashcards",
+            "Tap empty boards, hear squares, rebuild from moves",
+            "Then play the computer (or a person) with the pieces hidden",
         ],
     },
     {
@@ -148,22 +148,103 @@ PAGES = [
 ]
 
 
+ARTICLES = {
+    "chess.html": """
+    <h2>Why the other trainers fail</h2>
+    <p>Search “blindfold chess trainer” and you get the same pile. A 2005 page. A chess.com puzzle with the pieces still sitting there. An app that asks “is e4 light or dark?” a thousand times and then has nowhere to go.</p>
+    <p>They fail for four reasons.</p>
+    <p><strong style="color:#eee9e1;">The board never leaves.</strong> If the pieces are on the screen, you are training your eyes and your mouse. Visualization is the skill of holding a position when nothing is drawn. A drill that shows the knight on d4 is not a visualization drill. It is a clicking drill with extra words.</p>
+    <p><strong style="color:#eee9e1;">They stop at flashcards.</strong> Color of a square. Knight from g1. Maybe bishop diagonals. That is the first week of a real path, treated as the whole product. Nobody asks you to hear eight moves and then say what is on c3. Nobody makes you play a full game with the board gone.</p>
+    <p><strong style="color:#eee9e1;">They have no ears.</strong> Over the board, blindfold chess is speech. Your opponent says “knight f3.” You update the picture. You answer. Trainers that never speak a move, and never force you to speak one back, are training a different sport.</p>
+    <p><strong style="color:#eee9e1;">They are an island.</strong> Memory is a different subscription. Play is a different site. Scores die when you close the tab. Here Memory, chess, breath, and law share one login. The honor board is the house, not a chess-only leaderboard.</p>
+    <h2>The path in the house</h2>
+    <ol>
+      <li>Name the color of a square with nothing on screen.</li>
+      <li>Hear a square spoken, then tap it on an empty board — files and ranks as places, not letters.</li>
+      <li>Who starts on each back-rank square.</li>
+      <li>Tap every square a knight, bishop, rook, queen, or king attacks from a given origin. The origin is marked. The rest of the board is empty. You paint the rays.</li>
+      <li>Hold a flash of four squares after they vanish.</li>
+      <li>Hear a real line of moves. Name what is left on a square. That is reconstruction, which is the jump the flashcard apps never make.</li>
+      <li>Play the computer with the pieces hidden. Speak or type SAN. Then play a person the same way when you are ready.</li>
+    </ol>
+    <p>That last step is the product. The rest exists so the last step is not a panic.</p>
+    <h2>How to practice</h2>
+    <p>Sixty-second rounds on the early steps. Do not grind color forever. When color is cheap, move to hearing squares. When knight rays are cheap, add bishop and rook the same day. Reconstruction is slower — one line, listen twice, then answer. Blind play against the computer at Beginner until you stop dropping pieces in the first ten moves.</p>
+    <p>This page is the silo for search and for the argument. The drills themselves are in the house, on the same account as everything else.</p>
+""",
+    "memory.html": """
+    <h2>What this room trains</h2>
+    <p>Memory work here is not a trivia app. Digit span (forward and backward) is working memory. Name–face rounds use photos that match the name’s gender, because a mismatch is a bug, not a difficulty setting. Word lists and light grids are the same family: hold, then report.</p>
+    <h2>How to use it</h2>
+    <p>Short daily rounds beat weekend marathons. Post scores from You when you want them on the house board. XP is honor, not a prize race. The How to play copy in the room is the real instructions — if a control is dead, that is a bug, not a riddle.</p>
+    <p>Chess vision in the other studio is a cousin of this work. Same login. Same ledger. Different pictures.</p>
+""",
+    "esp.html": """
+    <h2>What this is (and is not)</h2>
+    <p>Zener cards, four boxes, sealed impressions. You guess. We count. The interesting number is you versus chance over many rounds, not one lucky night. This is practice and a log, not a claim that you have powers, and not a lab that will publish a paper from your phone.</p>
+    <h2>How to sit with it</h2>
+    <p>Do a short deck. Do not stare until you invent a story. Record the hit rate. Come back. If the house board is on, post from You. Articles on method and history can grow on this slug; the drill stays in the house so the count is one count.</p>
+""",
+    "reaction.html": """
+    <h2>The loop</h2>
+    <p>Wait. The pad flashes. You tap. We show milliseconds. Times under 90 ms are thrown out — that is not superhuman, that is a misfire or a cheat of the start. This is an honor pad, not an esports anti-cheat stack.</p>
+    <h2>Why it lives in the house</h2>
+    <p>Guides and notes can rank on this page. The pad itself is in the house so a reaction score sits next to breath holds and chess XP on the same person, not in three cookies.</p>
+""",
+    "law.html": """
+    <h2>True Law, not a slogan</h2>
+    <p>This silo is public rules you can cite: constitutions, statutes, reported cases, and the old split between law and equity. It is literacy. It is not a membership, not a flag, and not advice for your facts. If you have a live dispute, that is a lawyer’s job.</p>
+    <p>Common law is judge-made principle tied to facts and holdings. Equity is the conscience side — injunctions, specific performance, and the home of the trust. Trusts are equity’s most famous child, not a separate universe and not a synonym for equity. Procedure is how a claim actually moves. Contracts and property are the everyday private law most people mean when they say “the law.”</p>
+    <h2>How the house uses it</h2>
+    <p>Gates measure whether you read the lesson, not whether you hold office. The document desk opens after the trust-funding gate because a trust that is never funded is a speech. Start on foundations, then pick a branch.</p>
+""",
+    "free-law.html": """
+    <p>This URL is the old name. The room is Law now — same literacy path, same “not legal advice.” Use <a href="/law/" style="color:#b4aee0;">/law/</a> as the hub, then common law, equity, and trusts.</p>
+""",
+    "trust-builders.html": """
+    <h2>Trusts under equity</h2>
+    <p>A trust is a relationship equity enforces: a settlor transfers property, a trustee holds it for a beneficiary. Parties have names. Funding is a real transfer of a real thing — a deed, an account retitled, a certificate assigned. Writing “I have a trust” on a page does not move the house.</p>
+    <p>This is not a kit for hiding from courts or taxes. It is the shape of the device, in public language, with a desk in the house after you pass the funding gate. Not legal advice.</p>
+""",
+    "common-law.html": """
+    <h2>Holdings, not slogans</h2>
+    <p>Common law is the body of principle courts write when they decide cases. A holding is tied to facts. Dicta is the rest. Citing “the common law” as if it were a club that opts you out of statutes is a category error. Statutes sit with cases. Constitutions sit above both in the jurisdictions that have them.</p>
+    <p>Read a case for the facts, the issue, the rule, and the result. Then you have something you can point at. The house drills that habit. Not legal advice.</p>
+""",
+    "equity.html": """
+    <h2>Wider than trusts</h2>
+    <p>Equity grew as the chancellor’s conscience next to the rigid common-law writs. Merged courts still do equity: they can order a person to do or not do a thing when damages are a poor fit. Trusts live here. So do laches, clean hands, specific performance, and the injunction.</p>
+    <p>Calling equity “trusts” flattens the parent into the child. This page is the parent. Trust law is next door. Not legal advice.</p>
+""",
+    "breathwork.html": """
+    <h2>Rhythm, hold, test, log</h2>
+    <p>The studio is pattern work (box, coherent, sleep waves), holds, and tests like BOLT and a simple CO₂ protocol. None of this is a medical device. If you are pregnant, dizzy, or told not to change how you breathe, that is a doctor, not this page.</p>
+    <p>Read here. Practice in the house so minutes and streaks sit on the same account as Memory and chess. The How to play / How to sit copy in the studio is the instruction set — follow that, not a random forum protocol.</p>
+""",
+}
+
+
 def page(p):
     items = "".join(f"<li>{x}</li>" for x in p["points"])
     extra = ""
     if p["file"] == "law.html":
         extra = """
-    <h2 style="font-weight:500;font-size:22px;margin:36px 0 12px;color:#eee9e1;">Branches</h2>
+    <h2>Branches</h2>
     <ul>
       <li><a href="/common-law/" style="color:#b4aee0;">Common law</a></li>
       <li><a href="/equity/" style="color:#b4aee0;">Equity</a> (parent of trusts, not a synonym)</li>
       <li><a href="/trust-builders/" style="color:#b4aee0;">Trust law</a></li>
     </ul>
 """
+    article = ARTICLES.get(p["file"], "")
     href = APP + p["path"] + "?from=/" + p["file"].replace(".html", "")
     hero = f"{IMG}/{p['hero']}"
     return f"""<!-- wp:html -->
 <style>
+#right-sidebar, #left-sidebar, #secondary, .widget-area {{ display: none !important; width: 0 !important; }}
+body.right-sidebar #primary, body.left-sidebar #primary, #primary.content-area, .content-area {{
+  width: 100% !important; max-width: 100% !important; float: none !important;
+}}
 .lum-silo, .lum-silo * {{ box-sizing: border-box; }}
 .lum-silo {{
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
@@ -171,6 +252,7 @@ def page(p):
   width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
 }}
 .lum-silo a {{ text-decoration: none; }}
+.lum-silo a[href] {{ color: #b4aee0; }}
 .lum-silo-hero {{
   min-height: min(62vh, 560px);
   display: flex; align-items: flex-end;
@@ -179,11 +261,13 @@ def page(p):
   background-size: cover;
   background-position: center;
 }}
-.lum-silo-wrap {{ width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 80px; }}
+.lum-silo-wrap {{ width: min(760px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 80px; }}
 .lum-silo-hero .lum-silo-wrap {{ padding: 72px 0 40px; }}
 .lum-silo h1 {{ font-weight: 500; letter-spacing: -.03em; font-size: clamp(32px,5vw,48px); margin: 8px 0 14px; color: #eee9e1; }}
+.lum-silo h2 {{ font-weight: 500; font-size: 22px; margin: 36px 0 12px; color: #eee9e1; }}
+.lum-silo h3 {{ font-weight: 500; font-size: 18px; margin: 24px 0 8px; color: #eee9e1; }}
 .lum-silo p, .lum-silo li {{ color: #b7b0a6; line-height: 1.65; font-size: 17px; }}
-.lum-silo ul {{ padding-left: 1.2em; }}
+.lum-silo ul, .lum-silo ol {{ padding-left: 1.2em; }}
 .lum-go {{
   display: inline-flex; background: #8b85d1; color: #fff !important; font-weight: 600;
   letter-spacing: .04em; text-transform: uppercase; font-size: 13px; border-radius: 999px; padding: 14px 22px; margin-top: 8px;
@@ -199,10 +283,11 @@ def page(p):
     </div>
   </div>
   <div class="lum-silo-wrap" style="padding-top:8px;">
-    <h2 style="font-weight:500;font-size:22px;margin:0 0 12px;color:#eee9e1;">In this room</h2>
+    <h2>In this room</h2>
     <ul>{items}</ul>
     {extra}
-    <p style="margin-top:28px;">More guides will live on this slug. Sign in at <a href="{APP}/you" style="color:#b4aee0;">You</a> to keep XP and levels across every studio.</p>
+    {article}
+    <p style="margin-top:28px;">Sign in at <a href="{APP}/you">You</a> to keep XP and levels across every studio.</p>
   </div>
 </div>
 <!-- /wp:html -->

@@ -26,7 +26,7 @@ function uciLine(game: Chess) {
     .join(" ");
 }
 
-export default function ComputerGame() {
+export default function ComputerGame({ startBlind = false }: { startBlind?: boolean }) {
   const gameRef = useRef(new Chess());
   const workerRef = useRef<Worker | null>(null);
   const pendingRef = useRef<((uci: string) => void) | null>(null);
@@ -42,7 +42,7 @@ export default function ComputerGame() {
   const [typed, setTyped] = useState("");
   const [voiceOn, setVoiceOn] = useState(true);
   const [listenOn, setListenOn] = useState(false);
-  const [blind, setBlind] = useState(false);
+  const [blind, setBlind] = useState(startBlind);
   const [selected, setSelected] = useState<string | null>(null);
   const tapLock = useRef(false);
   const EMPTY = "8/8/8/8/8/8/8/8 w - - 0 1";

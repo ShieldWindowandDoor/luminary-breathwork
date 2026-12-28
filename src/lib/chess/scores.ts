@@ -1,16 +1,38 @@
 const KEY = "lum-chess-drill-bests-v1";
 
-export type DrillId = "color" | "home" | "knight" | "bishop" | "recall" | "find";
+export type DrillId =
+  | "color"
+  | "home"
+  | "find"
+  | "knight"
+  | "bishop"
+  | "rook"
+  | "queen"
+  | "king"
+  | "recall"
+  | "rebuild";
 
 export type Bests = Record<DrillId, number>;
 
+export const EMPTY_BESTS: Bests = {
+  color: 0,
+  home: 0,
+  find: 0,
+  knight: 0,
+  bishop: 0,
+  rook: 0,
+  queen: 0,
+  king: 0,
+  recall: 0,
+  rebuild: 0,
+};
+
 export function loadBests(): Bests {
-  const empty: Bests = { color: 0, home: 0, knight: 0, bishop: 0, recall: 0, find: 0 };
-  if (typeof window === "undefined") return empty;
+  if (typeof window === "undefined") return { ...EMPTY_BESTS };
   try {
-    return { ...empty, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
+    return { ...EMPTY_BESTS, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
   } catch {
-    return empty;
+    return { ...EMPTY_BESTS };
   }
 }
 

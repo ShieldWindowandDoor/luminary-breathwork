@@ -45,3 +45,41 @@ h1.entry-title {
 .site-info {
   display: none !important;
 }
+
+/* Full-width pages: drop the GeneratePress sidebar. */
+#right-sidebar,
+#left-sidebar,
+#secondary,
+.widget-area,
+.sidebar,
+aside.widget-area {
+  display: none !important;
+  width: 0 !important;
+}
+
+.right-sidebar .content-area,
+.left-sidebar .content-area,
+.both-sidebars .content-area,
+body.right-sidebar #primary,
+body.left-sidebar #primary,
+body.both-sidebars #primary,
+.separate-containers #primary,
+#primary.content-area,
+.content-area {
+  width: 100% !important;
+  max-width: 100% !important;
+  float: none !important;
+  margin: 0 !important;
+}
+
+.grid-container,
+.inside-article,
+.site-content {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.inside-article {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}

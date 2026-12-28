@@ -2,100 +2,39 @@
 
 import { useEffect, useState } from "react";
 import { loadBests, saveBest, type DrillId } from "@/lib/chess/scores";
+import { START, isLight, pieceFrom, randomSquare } from "@/lib/chess/vision";
 import ChessFindDrill from "@/components/studio/ChessFindDrill";
+import ChessTapVision from "@/components/studio/ChessTapVision";
+import ChessRebuild from "@/components/studio/ChessRebuild";
+import ComputerGame from "@/components/studio/ComputerGame";
 
-const FILES = "abcdefgh";
-const RANKS = "12345678";
 const ROUND = 60;
 
-const START: Record<string, string> = {
-  a1: "white rook",
-  b1: "white knight",
-  c1: "white bishop",
-  d1: "white queen",
-  e1: "white king",
-  f1: "white bishop",
-  g1: "white knight",
-  h1: "white rook",
-  a8: "black rook",
-  b8: "black knight",
-  c8: "black bishop",
-  d8: "black queen",
-  e8: "black king",
-  f8: "black bishop",
-  g8: "black knight",
-  h8: "black rook",
-};
+const PATH: { id: DrillId | "blindplay"; label: string; why: string }[] = [
+  { id: "color", label: "1. Color", why: "Name light or dark with no board." },
+  { id: "find", label: "2. Hear a square", why: "The square is spoken. You tap it. Coordinates become places." },
+  { id: "home", label: "3. Home pieces", why: "Who lives on a1, e1, d8 — from memory, not from a diagram." },
+  { id: "knight", label: "4. Knight", why: "Tap every landing from a square. Empty board, full L." },
+  { id: "bishop", label: "5. Bishop", why: "Full diagonals. The board is a map, not a picture you stare at." },
+  { id: "rook", label: "6. Rook", why: "Files and ranks as rays." },
+  { id: "queen", label: "7. Queen", why: "Bishop plus rook in one picture." },
+  { id: "king", label: "8. King", why: "The one-step halo." },
+  { id: "recall", label: "9. Flash list", why: "Hold four squares after they vanish." },
+  { id: "rebuild", label: "10. Hear a game", why: "Moves are spoken. You name what is left on a square." },
+  { id: "blindplay", label: "11. Play blind", why: "Computer game with the pieces gone. Speak or type. This is the point." },
+];
 
-function square() {
-  return `${FILES[Math.floor(Math.random() * 8)]}${RANKS[Math.floor(Math.random() * 8)]}`;
-}
-
-function isLight(sq: string) {
-  const f = FILES.indexOf(sq[0]);
-  const r = Number(sq[1]);
-  return (f + r) % 2 === 1;
-}
-
-function knightFrom(sq: string) {
-  const f = FILES.indexOf(sq[0]);
-  const r = Number(sq[1]);
-  const out: string[] = [];
-  for (const [df, dr] of [
-    [1, 2],
-    [1, -2],
-    [-1, 2],
-    [-1, -2],
-    [2, 1],
-    [2, -1],
-    [-2, 1],
-    [-2, -1],
-  ] as const) {
-    const nf = f + df;
-    const nr = r + dr;
-    if (nf >= 0 && nf <= 7 && nr >= 1 && nr <= 8) out.push(`${FILES[nf]}${nr}`);
-  }
-  return out.sort();
-}
-
-function bishopFrom(sq: string) {
-  const f0 = FILES.indexOf(sq[0]);
-  const r0 = Number(sq[1]);
-  const out: string[] = [];
-  for (const [df, dr] of [
-    [1, 1],
-    [1, -1],
-    [-1, 1],
-    [-1, -1],
-  ] as const) {
-    let f = f0 + df;
-    let r = r0 + dr;
-    while (f >= 0 && f <= 7 && r >= 1 && r <= 8) {
-      out.push(`${FILES[f]}${r}`);
-      f += df;
-      r += dr;
-    }
-  }
-  return out.sort();
-}
-
-function parseSquares(raw: string) {
-  return raw
-    .toLowerCase()
-    .split(/[\s,]+/)
-    .map((s) => s.trim())
-    .filter((s) => /^[a-h][1-8]$/.test(s));
-}
+const TAP: DrillId[] = ["knight", "bishop", "rook", "queen", "king"];
 
 export default function ChessDrills() {
-  const [mode, setMode] = useState<DrillId>("color");
+  const [mode, setMode] = useState<DrillId | "blindplay">("color");
   const [left, setLeft] = useState(ROUND);
   const [running, setRunning] = useState(false);
   const [score, setScore] = useState(0);
   const [bests, setBests] = useState(loadBests);
-  const [sq, setSq] = useState(square);
+  const [sq, setSq] = useState(randomSquare);
   const [homeSq, setHomeSq] = useState("e1");
-  const [knightSq, setKnightSq] = useState("g1");
+  const [origin, setOrigin] = useState("d4");
   const [seen, setSeen] = useState<string[]>([]);
   const [hidden, setHidden] = useState(false);
   const [pick, setPick] = useState("");
@@ -109,7 +48,7 @@ export default function ChessDrills() {
     if (!running) return;
     if (left <= 0) {
       setRunning(false);
-      setBests(saveBest(mode, score));
+      if (mode !== "blindplay") setBests(saveBest(mode, score));
       setMsg(`Time. ${score} this round.`);
       return;
     }
@@ -122,13 +61,13 @@ export default function ChessDrills() {
     setLeft(ROUND);
     setRunning(true);
     setMsg("");
-    setSq(square());
+    setSq(randomSquare());
     setHomeSq(Object.keys(START)[Math.floor(Math.random() * 16)]);
-    setKnightSq(square());
+    setOrigin(randomSquare());
   };
 
   const hit = (right: boolean, text: string) => {
-    if (!running) {
+    if (!running && mode !== "rebuild") {
       setMsg("Start the clock first.");
       return;
     }
@@ -136,114 +75,88 @@ export default function ChessDrills() {
     setMsg(text);
   };
 
-  const answerColor = (light: boolean) => {
-    const right = isLight(sq) === light;
-    hit(right, right ? `${sq} yes.` : `${sq} is ${isLight(sq) ? "light" : "dark"}.`);
-    setSq(square());
-  };
+  const tapKind = TAP.includes(mode as DrillId) ? (mode as "knight" | "bishop" | "rook" | "queen" | "king") : null;
 
-  const answerHome = (label: string) => {
-    const right = START[homeSq] === label;
-    hit(right, right ? "Yes." : `${homeSq} is ${START[homeSq]}.`);
-    const keys = Object.keys(START);
-    setHomeSq(keys[Math.floor(Math.random() * keys.length)]);
-  };
-
-  const checkKnight = () => {
-    const want = knightFrom(knightSq);
-    const got = [...new Set(parseSquares(pick))].sort();
-    const right = want.length === got.length && want.every((s, i) => s === got[i]);
-    hit(right, right ? "Clean." : `From ${knightSq}: ${want.join(" ")}`);
-    setKnightSq(square());
-    setPick("");
-  };
-
-  const checkBishop = () => {
-    const want = bishopFrom(knightSq);
-    const got = [...new Set(parseSquares(pick))].sort();
-    const right = want.length === got.length && want.every((s, i) => s === got[i]);
-    hit(right, right ? "Clean." : `From ${knightSq}: ${want.join(" ")}`);
-    setKnightSq(square());
-    setPick("");
-  };
-
-  const flash = () => {
-    if (!running) {
-      setMsg("Start the clock first.");
-      return;
-    }
-    const list = [square(), square(), square(), square()];
-    setSeen(list);
-    setHidden(false);
-    setPick("");
-    window.setTimeout(() => setHidden(true), 2500);
-  };
-
-  const checkRecall = () => {
-    const got = parseSquares(pick);
-    const n = seen.filter((s, i) => got[i] === s).length;
-    hit(n === 4, `${n}/4 — ${seen.join(" ")}`);
-  };
-
-  const modes: { id: DrillId; label: string }[] = [
-    { id: "color", label: "Square color" },
-    { id: "home", label: "Who starts here" },
-    { id: "knight", label: "Knight from" },
-    { id: "bishop", label: "Bishop from" },
-    { id: "recall", label: "Hidden list" },
-    { id: "find", label: "Find square" },
-  ];
+  const timed = mode !== "find" && mode !== "rebuild" && mode !== "blindplay";
 
   return (
-    <>
-      {mode !== "find" && (
-      <div className="mb-4 flex flex-wrap items-center gap-3">
-        <p className="text-lg text-indigo-200">
-          {left}s · this round {score} · best {bests[mode]}
+    <div className="space-y-6">
+      <div className="rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8b85d1]">Why this room exists</p>
+        <h2 className="mt-2 text-2xl font-medium tracking-tight">Other blind trainers train clicking. This one trains seeing.</h2>
+        <ul className="mt-4 space-y-2 text-[#b7b0a6]">
+          <li>They leave the pieces on the board, so you practice mouse, not visualization.</li>
+          <li>They stop at color quizzes and knight rings. You never hear a game, never rebuild a position, never play blind.</li>
+          <li>They have no speech loop. Real blindfold chess is audio: opponent says a move, you answer.</li>
+          <li>They are a separate toy from memory work. Here the same login holds Memory, this path, and live games.</li>
+        </ul>
+        <p className="mt-4 text-[#eee9e1]">
+          Walk the steps. The last one is a real game with the board gone.
         </p>
-        <button
-          onClick={begin}
-          className="rounded-full bg-indigo-500 px-4 py-2 text-sm font-bold uppercase"
-        >
-          Start 60s
-        </button>
       </div>
-      )}
-      <div className="mb-6 flex flex-wrap gap-2">
-        {modes.map((m) => (
+
+      <div className="flex flex-wrap gap-2">
+        {PATH.map((step) => (
           <button
-            key={m.id}
+            key={step.id}
             onClick={() => {
-              setMode(m.id);
+              setMode(step.id);
               setMsg("");
               setPick("");
               setRunning(false);
               setLeft(ROUND);
               setScore(0);
+              setOrigin(randomSquare());
             }}
-            className={`rounded-full px-4 py-2 text-sm ${
-              mode === m.id ? "bg-indigo-500" : "border border-slate-700"
+            className={`rounded-full px-3 py-1.5 text-sm ${
+              mode === step.id ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"
             }`}
           >
-            {m.label}
-            <span className="ml-2 text-xs opacity-70">{bests[m.id]}</span>
+            {step.label}
+            {step.id !== "blindplay" ? (
+              <span className="ml-1 text-xs opacity-70">{bests[step.id]}</span>
+            ) : null}
           </button>
         ))}
       </div>
 
+      <p className="text-[#b7b0a6]">{PATH.find((s) => s.id === mode)?.why}</p>
+
+      {timed && (
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="text-lg text-[#eee9e1]">
+            {left}s · this round {score} · best {bests[mode]}
+          </p>
+          <button
+            onClick={begin}
+            className="rounded-full bg-[#8b85d1] px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+          >
+            Start 60s
+          </button>
+        </div>
+      )}
+
       {mode === "color" && (
-        <div className="rounded-3xl border border-slate-800 bg-slate-900 p-8 text-center">
+        <div className="rounded-3xl border border-[#524e48] bg-[#3a3733] p-8 text-center">
           <p className="text-6xl font-light tracking-widest">{sq}</p>
           <div className="mt-6 flex justify-center gap-3">
             <button
-              onClick={() => answerColor(true)}
-              className="rounded-full bg-amber-100 px-6 py-2 text-slate-900"
+              onClick={() => {
+                const right = isLight(sq);
+                hit(right, right ? `${sq} yes.` : `${sq} is ${isLight(sq) ? "light" : "dark"}.`);
+                setSq(randomSquare());
+              }}
+              className="rounded-full bg-[#eee9e1] px-6 py-2 text-[#2c2a27]"
             >
               Light
             </button>
             <button
-              onClick={() => answerColor(false)}
-              className="rounded-full bg-slate-800 px-6 py-2"
+              onClick={() => {
+                const right = !isLight(sq);
+                hit(right, right ? `${sq} yes.` : `${sq} is ${isLight(sq) ? "light" : "dark"}.`);
+                setSq(randomSquare());
+              }}
+              className="rounded-full border border-[#524e48] px-6 py-2"
             >
               Dark
             </button>
@@ -252,14 +165,19 @@ export default function ChessDrills() {
       )}
 
       {mode === "home" && (
-        <div className="rounded-3xl border border-slate-800 bg-slate-900 p-8 text-center">
+        <div className="rounded-3xl border border-[#524e48] bg-[#3a3733] p-8 text-center">
           <p className="text-6xl font-light tracking-widest">{homeSq}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
             {[...new Set(Object.values(START))].map((label) => (
               <button
                 key={label}
-                onClick={() => answerHome(label)}
-                className="rounded-full border border-slate-600 px-3 py-2 text-sm hover:bg-indigo-600"
+                onClick={() => {
+                  const right = START[homeSq] === label;
+                  hit(right, right ? "Yes." : `${homeSq} is ${START[homeSq]}.`);
+                  const keys = Object.keys(START);
+                  setHomeSq(keys[Math.floor(Math.random() * keys.length)]);
+                }}
+                className="rounded-full border border-[#524e48] px-3 py-2 text-sm hover:border-[#8b85d1]"
               >
                 {label}
               </button>
@@ -268,39 +186,37 @@ export default function ChessDrills() {
         </div>
       )}
 
-      {(mode === "knight" || mode === "bishop") && (
-        <div className="rounded-3xl border border-slate-800 bg-slate-900 p-8">
-          <p className="text-center text-6xl font-light tracking-widest">{knightSq}</p>
-          <p className="mt-2 text-center text-sm text-slate-400">
-            {mode === "bishop"
-              ? "Every square this bishop can go. Empty board, so full diagonals."
-              : "Every square this knight can land."}
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <input
-              value={pick}
-              onChange={(e) => setPick(e.target.value)}
-              className="min-w-64 flex-1 rounded-full border border-slate-700 bg-slate-950 px-4 py-2"
-              placeholder={mode === "bishop" ? "b2 c3 d4 …" : "e2 f3 …"}
-            />
-            <button
-              onClick={mode === "bishop" ? checkBishop : checkKnight}
-              className="rounded-full bg-indigo-500 px-5 py-2 text-sm font-bold uppercase"
-            >
-              Check
-            </button>
-          </div>
-        </div>
+      {tapKind && (
+        <ChessTapVision
+          key={`${tapKind}-${origin}-${score}`}
+          origin={origin}
+          want={pieceFrom(tapKind, origin)}
+          prompt={`Tap every square a ${tapKind} attacks from ${origin}. Origin is gold. Empty board.`}
+          onDone={(ok, want) => {
+            hit(ok, ok ? "Clean." : `From ${origin}: ${want.join(" ")}`);
+            setOrigin(randomSquare());
+          }}
+        />
       )}
 
       {mode === "recall" && (
-        <div className="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+        <div className="rounded-3xl border border-[#524e48] bg-[#3a3733] p-8">
           <p className="mb-4 font-mono text-2xl tracking-widest">
             {hidden ? "····" : seen.join("  ") || "—"}
           </p>
           <button
-            onClick={flash}
-            className="rounded-full bg-indigo-500 px-5 py-2 text-sm font-bold uppercase"
+            onClick={() => {
+              if (!running) {
+                setMsg("Start the clock first.");
+                return;
+              }
+              const list = [randomSquare(), randomSquare(), randomSquare(), randomSquare()];
+              setSeen(list);
+              setHidden(false);
+              setPick("");
+              window.setTimeout(() => setHidden(true), 2500);
+            }}
+            className="rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
           >
             Flash four
           </button>
@@ -309,12 +225,20 @@ export default function ChessDrills() {
               <input
                 value={pick}
                 onChange={(e) => setPick(e.target.value)}
-                className="min-w-64 flex-1 rounded-full border border-slate-700 bg-slate-950 px-4 py-2"
+                className="min-w-64 flex-1 rounded-full border border-[#524e48] bg-[#2c2a27] px-4 py-2"
                 placeholder="e4 d5 a1 h8"
               />
               <button
-                onClick={checkRecall}
-                className="rounded-full border border-indigo-400/50 px-5 py-2"
+                onClick={() => {
+                  const got = pick
+                    .toLowerCase()
+                    .split(/[\s,]+/)
+                    .map((s) => s.trim())
+                    .filter((s) => /^[a-h][1-8]$/.test(s));
+                  const n = seen.filter((s, i) => got[i] === s).length;
+                  hit(n === 4, `${n}/4 — ${seen.join(" ")}`);
+                }}
+                className="rounded-full border border-[#524e48] px-5 py-2"
               >
                 Check
               </button>
@@ -322,8 +246,25 @@ export default function ChessDrills() {
           )}
         </div>
       )}
+
       {mode === "find" && <ChessFindDrill best={bests.find} />}
-      {msg && mode !== "find" && <p className="mt-4 text-lg text-indigo-200">{msg}</p>}
-    </>
+      {mode === "rebuild" && (
+        <ChessRebuild
+          onScored={(ok) => {
+            if (ok) {
+              setScore((n) => {
+                const next = n + 1;
+                setBests(saveBest("rebuild", next));
+                return next;
+              });
+            }
+            setMsg(ok ? "Held." : "Look again. Speak the line once more.");
+          }}
+        />
+      )}
+      {mode === "blindplay" && <ComputerGame startBlind />}
+
+      {msg && mode !== "find" && <p className="text-lg text-[#eee9e1]">{msg}</p>}
+    </div>
   );
 }

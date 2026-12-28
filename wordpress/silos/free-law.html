@@ -1,5 +1,9 @@
 <!-- wp:html -->
 <style>
+#right-sidebar, #left-sidebar, #secondary, .widget-area { display: none !important; width: 0 !important; }
+body.right-sidebar #primary, body.left-sidebar #primary, #primary.content-area, .content-area {
+  width: 100% !important; max-width: 100% !important; float: none !important;
+}
 .lum-silo, .lum-silo * { box-sizing: border-box; }
 .lum-silo {
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
@@ -7,6 +11,7 @@
   width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
 }
 .lum-silo a { text-decoration: none; }
+.lum-silo a[href] { color: #b4aee0; }
 .lum-silo-hero {
   min-height: min(62vh, 560px);
   display: flex; align-items: flex-end;
@@ -15,11 +20,13 @@
   background-size: cover;
   background-position: center;
 }
-.lum-silo-wrap { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 80px; }
+.lum-silo-wrap { width: min(760px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 80px; }
 .lum-silo-hero .lum-silo-wrap { padding: 72px 0 40px; }
 .lum-silo h1 { font-weight: 500; letter-spacing: -.03em; font-size: clamp(32px,5vw,48px); margin: 8px 0 14px; color: #eee9e1; }
+.lum-silo h2 { font-weight: 500; font-size: 22px; margin: 36px 0 12px; color: #eee9e1; }
+.lum-silo h3 { font-weight: 500; font-size: 18px; margin: 24px 0 8px; color: #eee9e1; }
 .lum-silo p, .lum-silo li { color: #b7b0a6; line-height: 1.65; font-size: 17px; }
-.lum-silo ul { padding-left: 1.2em; }
+.lum-silo ul, .lum-silo ol { padding-left: 1.2em; }
 .lum-go {
   display: inline-flex; background: #8b85d1; color: #fff !important; font-weight: 600;
   letter-spacing: .04em; text-transform: uppercase; font-size: 13px; border-radius: 999px; padding: 14px 22px; margin-top: 8px;
@@ -35,10 +42,13 @@
     </div>
   </div>
   <div class="lum-silo-wrap" style="padding-top:8px;">
-    <h2 style="font-weight:500;font-size:22px;margin:0 0 12px;color:#eee9e1;">In this room</h2>
+    <h2>In this room</h2>
     <ul><li>Renamed to Law</li><li>Branches: common law, equity, trusts, procedure, contracts, property</li><li>Old links still land here until the house redirect is live</li></ul>
     
-    <p style="margin-top:28px;">More guides will live on this slug. Sign in at <a href="https://app.luminaries.love/you" style="color:#b4aee0;">You</a> to keep XP and levels across every studio.</p>
+    
+    <p>This URL is the old name. The room is Law now — same literacy path, same “not legal advice.” Use <a href="/law/" style="color:#b4aee0;">/law/</a> as the hub, then common law, equity, and trusts.</p>
+
+    <p style="margin-top:28px;">Sign in at <a href="https://app.luminaries.love/you">You</a> to keep XP and levels across every studio.</p>
   </div>
 </div>
 <!-- /wp:html -->
