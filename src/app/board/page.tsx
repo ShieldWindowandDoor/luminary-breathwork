@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import StudioShell from "@/components/studio/StudioShell";
 import { gameLabel, loadBoard, type PostedScore } from "@/lib/house";
+import { formatHold } from "@/lib/yoga/holds";
 
 export default function BoardPage() {
   const [rows, setRows] = useState<PostedScore[]>([]);
@@ -49,7 +50,7 @@ export default function BoardPage() {
                     {i + 1}. {row.display_name}
                   </span>
                   <span>
-                    {row.score} {row.unit}
+                    {row.game === "yoga-hold" ? formatHold(row.score) : `${row.score} ${row.unit}`}
                   </span>
                 </li>
               ))}

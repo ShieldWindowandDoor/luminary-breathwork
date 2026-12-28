@@ -19,6 +19,10 @@ const LIVE = [
   "/christos",
   "/dreams",
   "/puzzles",
+  "/primer",
+  "/tonight",
+  "/attention",
+  "/loci",
 ];
 
 export default function StudioHubPage() {

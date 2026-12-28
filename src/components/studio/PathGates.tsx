@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Chapter } from "@/lib/path/types";
 import { isOpen, loadPath, savePath, scoreGate } from "@/lib/path/progress";
 import { grantXp } from "@/lib/xp";
@@ -23,6 +23,14 @@ export default function PathGates({
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [result, setResult] = useState("");
 
+  useEffect(() => {
+    const p = loadPath(pathId);
+    const next = chapters.find(
+      (c) => isOpen(c.id, p.passed, chapters) && !p.passed.includes(c.id),
+    );
+    if (next) setActive(next.id);
+  }, [pathId, chapters]);
+
   const chapter = chapters.find((c) => c.id === active) ?? chapters[0];
   const passed = new Set(progress.passed);
   const unlocked = chapter ? isOpen(chapter.id, progress.passed, chapters) : false;
@@ -30,6 +38,9 @@ export default function PathGates({
   return (
     <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
       <aside className="space-y-2">
+        <p className="px-1 text-[11px] font-bold uppercase tracking-[0.22em] text-[#b4aee0]">
+          {passed.size} / {chapters.length} passed
+        </p>
         {chapters.map((c, i) => {
           const open = isOpen(c.id, progress.passed, chapters);
           const done = passed.has(c.id);
@@ -100,7 +111,15 @@ export default function PathGates({
                     const next = { passed: [...new Set([...progress.passed, chapter.id])] };
                     savePath(pathId, next);
                     setTick((n) => n + 1);
-                    setResult(`Passed at ${pct}%. Next chapter is open.`);
+                    const i = chapters.findIndex((c) => c.id === chapter.id);
+                    const following = chapters[i + 1];
+                    if (following) {
+                      setActive(following.id);
+                      setAnswers({});
+                      setResult(`Passed at ${pct}%. ${following.title} is open.`);
+                    } else {
+                      setResult(`Passed at ${pct}%. The path is complete. Keep the practice.`);
+                    }
                     await grantXp(`${pathId}:${chapter.id}`, 25);
                   } else {
                     setResult(`${pct}% — need ${chapter.passScore}%. Read again, then retry.`);

@@ -65,6 +65,40 @@ export const OPENINGS: Opening[] = [
     ],
   },
   {
+    id: "caro",
+    name: "Caro-Kann",
+    lines: [
+      ["e4", "c6", "d4", "d5", "Nc3", "dxe4", "Nxe4", "Bf5"],
+      ["e4", "c6", "d4", "d5", "e5", "Bf5"],
+      ["e4", "c6", "d4", "d5", "Nd2", "dxe4"],
+    ],
+  },
+  {
+    id: "english",
+    name: "English",
+    lines: [
+      ["c4", "e5", "Nc3", "Nf6", "Nf3", "Nc6"],
+      ["c4", "c5", "Nc3", "Nc6", "g3", "g6"],
+      ["c4", "Nf6", "Nc3", "e6", "Nf3", "d5"],
+    ],
+  },
+  {
+    id: "kid",
+    name: "King's Indian",
+    lines: [
+      ["d4", "Nf6", "c4", "g6", "Nc3", "Bg7", "e4", "d6"],
+      ["d4", "Nf6", "c4", "g6", "Nc3", "d5"],
+    ],
+  },
+  {
+    id: "nimzo",
+    name: "Nimzo-Indian",
+    lines: [
+      ["d4", "Nf6", "c4", "e6", "Nc3", "Bb4"],
+      ["d4", "Nf6", "c4", "e6", "Nf3", "b6"],
+    ],
+  },
+  {
     id: "kings-pawn",
     name: "King's pawn mix",
     lines: [

@@ -10,6 +10,7 @@ import { formatHold, loadYogaBadges, YOGA_BADGES } from "@/lib/yoga/holds";
 import { loadXp, type XpState } from "@/lib/xp";
 import { XP_RULES } from "@/lib/xp-catalog";
 import { loadHousePathRows } from "@/lib/house-paths";
+import { dayKey, DREAM_BADGES, loadDreamBadges, loadNights, nightStreak } from "@/lib/dreams/log";
 
 export default function YouPage() {
   const [name, setName] = useState("");
@@ -18,11 +19,21 @@ export default function YouPage() {
   const [xp, setXp] = useState<XpState>({ xp: 0, level: 1 });
   const [yogaBadges, setYogaBadges] = useState<string[]>([]);
   const [paths, setPaths] = useState<ReturnType<typeof loadHousePathRows>>([]);
+  const [dreamBadges, setDreamBadges] = useState<string[]>([]);
+  const [tonight, setTonight] = useState({ evening: false, morning: false, streak: 0 });
 
   useEffect(() => {
     setBests(localBests());
     setYogaBadges(loadYogaBadges());
     setPaths(loadHousePathRows());
+    setDreamBadges(loadDreamBadges());
+    const nights = loadNights();
+    const row = nights.find((n) => n.day === dayKey());
+    setTonight({
+      evening: Boolean(row?.evening),
+      morning: Boolean(row?.line),
+      streak: nightStreak(nights),
+    });
     loadXp().then((state) => {
       setXp({ xp: state.xp, level: state.level });
     });
@@ -36,6 +47,29 @@ export default function YouPage() {
         Not a prize race. Not a rank over other people.
       </p>
       <LightLadder xp={xp.xp} level={xp.level} />
+      <div className="my-6 rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
+        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#b4aee0]">
+          Tonight
+        </p>
+        <p className="mt-2 text-sm text-[#eee9e1]">
+          Evening sentence: {tonight.evening ? "set" : "not set"}. Morning line:{" "}
+          {tonight.morning ? "written" : "not written"}. Streak: {tonight.streak}.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link
+            href="/tonight"
+            className="inline-flex rounded-full bg-[#8b85d1] px-3 py-1.5 text-sm text-white"
+          >
+            Tonight
+          </Link>
+          <Link
+            href="/dreams"
+            className="inline-flex rounded-full border border-[#524e48] px-3 py-1.5 text-sm hover:border-[#8b85d1]"
+          >
+            Open Dreams
+          </Link>
+        </div>
+      </div>
       {paths.length > 0 && (
         <div className="my-6 rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#b4aee0]">
@@ -73,8 +107,23 @@ export default function YouPage() {
           <Link href="/mediumship" className="rounded-full border border-[#524e48] px-3 py-1.5 hover:border-[#8b85d1]">
             Mediumship
           </Link>
+          <Link href="/primer" className="rounded-full border border-[#524e48] px-3 py-1.5 hover:border-[#8b85d1]">
+            Primer
+          </Link>
           <Link href="/puzzles" className="rounded-full border border-[#524e48] px-3 py-1.5 hover:border-[#8b85d1]">
             Puzzles
+          </Link>
+          <Link href="/persuasion" className="rounded-full border border-[#524e48] px-3 py-1.5 hover:border-[#8b85d1]">
+            Conversation
+          </Link>
+          <Link href="/tonight" className="rounded-full border border-[#524e48] px-3 py-1.5 hover:border-[#8b85d1]">
+            Tonight
+          </Link>
+          <Link href="/attention" className="rounded-full border border-[#524e48] px-3 py-1.5 hover:border-[#8b85d1]">
+            Attention
+          </Link>
+          <Link href="/loci" className="rounded-full border border-[#524e48] px-3 py-1.5 hover:border-[#8b85d1]">
+            Palace
           </Link>
           <Link href="/law" className="rounded-full border border-[#524e48] px-3 py-1.5 hover:border-[#8b85d1]">
             Law
@@ -116,10 +165,22 @@ export default function YouPage() {
             <ul className="space-y-1 text-sm">
               {bests.map((b) => (
                 <li key={b.game}>
-                  {gameLabel(b.game)} — {b.game === "yoga-hold" ? formatHold(b.score) : `${b.score} ${b.unit}`}
+                  {gameLabel(b.game)} — {formatBest(b)}
                 </li>
               ))}
             </ul>
+          )}
+          {dreamBadges.length > 0 && (
+            <div className="pt-2">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#b4aee0]">
+                Dream badges
+              </p>
+              <ul className="mt-2 space-y-1 text-sm text-[#b7b0a6]">
+                {DREAM_BADGES.filter((b) => dreamBadges.includes(b.id)).map((b) => (
+                  <li key={b.id}>{b.name}</li>
+                ))}
+              </ul>
+            </div>
           )}
           {yogaBadges.length > 0 && (
             <div className="pt-2">
@@ -149,4 +210,10 @@ export default function YouPage() {
       </div>
     </StudioShell>
   );
+}
+
+function formatBest(b: { game: string; score: number; unit: string }) {
+  if (b.game === "yoga-hold") return formatHold(b.score);
+  if (b.unit === "nights" && b.score === 1) return "1 night";
+  return `${b.score} ${b.unit}`;
 }

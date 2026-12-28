@@ -12,6 +12,22 @@ export const SCENES = [
   "Orange koi under a wooden bridge",
   "A snowed-in cabin with one lit window",
   "A violin case open on a train seat",
+  "A green door with a rusted number seven",
+  "White sheets on a line above dry grass",
+  "A copper kettle steaming on a black stove",
+  "Three candles in a drafty window",
+  "A moth on a pale lampshade",
+  "Wet cobbles under a blue awning",
+  "A single red glove on a park bench",
+  "Stacks of old maps on a oak desk",
+  "A goat on a stone wall at noon",
+  "Rain on a greenhouse roof",
+  "A silver spoon in a bowl of cherries",
+  "Bare feet on a warm wooden floor",
+  "A clock with no hands on a brick wall",
+  "Lavender in a cracked clay pot",
+  "A black umbrella inside a yellow room",
+  "Smoke from a chimney against snow",
 ];
 
 export const ZENER = [

@@ -15,19 +15,15 @@ export const XP_RULES = [
   },
   {
     amount: 25,
-    when: "Pass a knowledge gate (law, psychic, mediumship, Christos, or dreams chapter)",
+    when: "Pass a knowledge gate (primer, law, psychic, mediumship, Christos, dreams, conversation, sit, attention, or palace)",
   },
   {
     amount: 15,
-    when: "Finish the puzzle set (once)",
+    when: "Finish a puzzle set (once per set)",
   },
   {
-    amount: 25,
-    when: "Mark a lucid night (once)",
-  },
-  {
-    amount: 30,
-    when: "Seven mornings in a row on the dream log (once)",
+    amount: 15,
+    when: "Earn a dream badge (15–40 XP, once per badge)",
   },
   {
     amount: 12,

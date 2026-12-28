@@ -1,4 +1,5 @@
 import type { Chapter } from "@/lib/path/types";
+import { DREAM_MORE } from "@/lib/dreams/more";
 
 export const DREAM_CHAPTERS: Chapter[] = [
   {
@@ -329,4 +330,5 @@ export const DREAM_CHAPTERS: Chapter[] = [
       },
     ],
   },
+  ...DREAM_MORE,
 ];

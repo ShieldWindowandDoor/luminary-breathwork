@@ -3,13 +3,22 @@
 import { useEffect, useRef, useState } from "react";
 import StudioShell from "@/components/studio/StudioShell";
 import HowToPlay from "@/components/studio/HowToPlay";
+import PathGates from "@/components/studio/PathGates";
+import { MEDITATION_CHAPTERS } from "@/lib/meditation/chapters";
 import Link from "next/link";
 import { grantXp } from "@/lib/xp";
 import { dailyPracticeSource } from "@/lib/xp-catalog";
 import { houseBell } from "@/lib/bell";
-
-const KEY = "lum-meditation-sits-v1";
-const NOTES = "lum-meditation-notes-v1";
+import {
+  addSit,
+  loadLastNote,
+  loadSitCount,
+  loadSitLog,
+  sitMinutesTotal,
+  sitStreak,
+  updateLatestNote,
+  type SitRecord,
+} from "@/lib/meditation/sits";
 
 export default function MeditationPage() {
   const [minutes, setMinutes] = useState(10);
@@ -17,10 +26,14 @@ export default function MeditationPage() {
   const [phase, setPhase] = useState<"idle" | "arrive" | "stay" | "note" | "done">("idle");
   const [sits, setSits] = useState(0);
   const [note, setNote] = useState("");
+  const [log, setLog] = useState<SitRecord[]>([]);
+  const [tab, setTab] = useState<"sit" | "chapters">("sit");
   const end = useRef(0);
 
   useEffect(() => {
-    setSits(Number(localStorage.getItem(KEY) || 0) || 0);
+    setSits(loadSitCount());
+    setNote(loadLastNote());
+    setLog(loadSitLog());
   }, []);
 
   useEffect(() => {
@@ -39,9 +52,9 @@ export default function MeditationPage() {
         } else {
           houseBell();
           setPhase("done");
-          const n = sits + 1;
-          setSits(n);
-          localStorage.setItem(KEY, String(n));
+          const saved = addSit(minutes, "");
+          setSits(saved.n);
+          setLog(saved.rows);
           void grantXp(dailyPracticeSource("meditation"), 8);
         }
       }
@@ -68,8 +81,34 @@ export default function MeditationPage() {
         <Link href="/christos" className="text-[#b4aee0]">
           Christos
         </Link>
+        . Looking at one object lives in{" "}
+        <Link href="/attention" className="text-[#b4aee0]">
+          attention
+        </Link>
         .
       </p>
+      <div className="mb-6 flex flex-wrap gap-2">
+        <button
+          onClick={() => setTab("sit")}
+          className={`rounded-full px-4 py-2 text-sm ${tab === "sit" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+        >
+          Sit
+        </button>
+        <button
+          onClick={() => setTab("chapters")}
+          className={`rounded-full px-4 py-2 text-sm ${tab === "chapters" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+        >
+          Chapters
+        </button>
+      </div>
+      {tab === "chapters" ? (
+        <PathGates
+          pathId="meditation"
+          chapters={MEDITATION_CHAPTERS}
+          disclaimer="A timed sit. Not a clinic. Not a replacement for sleep. If panic or trauma is running the sit, get living help."
+        />
+      ) : (
+        <>
       <HowToPlay
         steps={[
           "Pick a length. Sit so you can see the timer without hunting for it.",
@@ -133,7 +172,7 @@ export default function MeditationPage() {
             value={note}
             onChange={(e) => {
               setNote(e.target.value);
-              localStorage.setItem(NOTES, e.target.value);
+              setLog(updateLatestNote(e.target.value));
             }}
             rows={3}
             className="mt-1 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2 text-[#eee9e1]"
@@ -141,7 +180,24 @@ export default function MeditationPage() {
           />
         </label>
       )}
-      <p className="mt-4 text-[#eee9e1]">Sits finished on this device: {sits}</p>
+      <p className="mt-4 text-[#eee9e1]">
+        Sits finished on this device: {sits}. Minutes in the log: {sitMinutesTotal(log)}.
+        Streak: {sitStreak(log)} {sitStreak(log) === 1 ? "day" : "days"}.
+      </p>
+      {log.length > 0 && (
+        <ul className="mt-6 space-y-2">
+          {log.slice(0, 8).map((r) => (
+            <li key={r.t} className="rounded-2xl border border-[#524e48] bg-[#3a3733] px-4 py-3 text-sm">
+              <p className="text-[10px] uppercase tracking-widest text-[#b4aee0]">
+                {r.t.slice(0, 10)} · {r.minutes} min
+              </p>
+              {r.note && <p className="mt-1 text-[#b7b0a6]">{r.note}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
+        </>
+      )}
     </StudioShell>
   );
 }

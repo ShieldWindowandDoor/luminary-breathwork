@@ -10,10 +10,38 @@ export type Studio = {
 
 export const STUDIOS: Studio[] = [
   {
+    href: "/primer",
+    title: "House primer",
+    kicker: "Mind",
+    blurb: "How the house works. Gates, then go practice.",
+    status: "live",
+  },
+  {
     href: "/breathwork",
     title: "Breathwork",
     kicker: "Body",
     blurb: "Rhythm, holds, tests, and the record of your practice.",
+    status: "live",
+  },
+  {
+    href: "/tonight",
+    title: "Tonight",
+    kicker: "Mind",
+    blurb: "The short list: sentence, sit, one object, one spoken minute.",
+    status: "live",
+  },
+  {
+    href: "/attention",
+    title: "Attention",
+    kicker: "Mind",
+    blurb: "Look at one ordinary thing. Write five facts. Not a vision school.",
+    status: "live",
+  },
+  {
+    href: "/loci",
+    title: "Memory palace",
+    kicker: "Mind",
+    blurb: "A place you know, used as a shelf. Walk, hide, recall.",
     status: "live",
   },
   {
@@ -27,7 +55,7 @@ export const STUDIOS: Studio[] = [
     href: "/yoga",
     title: "Yoga",
     kicker: "Body",
-    blurb: "Holds, Sanskrit names, and groupings — stress, hamstrings, hips.",
+    blurb: "Holds, Sanskrit, groupings, and sequences — stress, hips, evening.",
     status: "live",
   },
   {
@@ -69,14 +97,14 @@ export const STUDIOS: Studio[] = [
     href: "/dreams",
     title: "Dreams",
     kicker: "Inner",
-    blurb: "Nightly path. Gates to lucid dreaming. Morning line, evening sentence.",
+    blurb: "Nightly path to lucid dreaming. Signs, morning line, evening sentence.",
     status: "live",
   },
   {
     href: "/puzzles",
     title: "Puzzles",
     kicker: "Mind",
-    blurb: "A pattern test in the family of IQ items — not a licensed exam.",
+    blurb: "Two pattern sets in the family of IQ items — not a licensed exam.",
     status: "live",
   },
   {
@@ -111,7 +139,7 @@ export const STUDIOS: Studio[] = [
     href: "/persuasion",
     title: "Conversation",
     kicker: "Speech",
-    blurb: "Rehearse asking, selling, and boundaries with a partner you chose.",
+    blurb: "Ask, sell, boundaries, listen, repair. Out loud. Sixty seconds. A path of speech.",
     status: "live",
   },
 ];

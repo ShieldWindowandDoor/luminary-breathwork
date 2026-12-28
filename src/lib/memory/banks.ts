@@ -3,6 +3,9 @@ export const WORDS = [
   "ember", "salt", "drum", "pearl", "moss", "key", "linen", "thorn",
   "harbor", "flint", "dove", "clay", "mirror", "wheat", "anchor", "veil",
   "cedar", "ink", "stone", "honey", "path", "bell", "shore", "grain",
+  "lantern", "hearth", "wick", "crown", "window", "dawn", "moon", "halo",
+  "chalk", "copper", "basin", "ridge", "frost", "maple", "quartz", "loom",
+  "cinder", "plank", "sail", "kettle", "pine", "ash", "grove", "meadow",
 ];
 
 export const FIRST_WOMEN = [

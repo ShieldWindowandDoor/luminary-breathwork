@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/client";
 import { loadMemoryBests } from "@/lib/memory/scores";
 import { loadBests as loadChessBests } from "@/lib/chess/scores";
 import { loadYogaHolds, longestHold } from "@/lib/yoga/holds";
+import { loadNights, lucidCount, nightStreak } from "@/lib/dreams/log";
 import { grantXp } from "@/lib/xp";
 import { boardPostSource } from "@/lib/xp-catalog";
 
@@ -20,6 +21,9 @@ export function localBests(): { game: string; score: number; unit: string; lower
   const memory = loadMemoryBests();
   const chess = loadChessBests();
   const yogaLong = longestHold(loadYogaHolds());
+  const dreamNights = loadNights();
+  const streak = nightStreak(dreamNights);
+  const lucids = lucidCount(dreamNights);
   const rows = [
     Number.isFinite(reaction) && reaction >= 90 && reaction <= 1500
       ? { game: "reaction", score: reaction, unit: "ms", lower: true }
@@ -39,7 +43,17 @@ export function localBests(): { game: string; score: number; unit: string; lower
           lower: false,
         }
       : null,
+    Number(localStorage.getItem("lum-puzzle-best-b-v1"))
+      ? {
+          game: "puzzles-b",
+          score: Number(localStorage.getItem("lum-puzzle-best-b-v1")),
+          unit: "/24",
+          lower: false,
+        }
+      : null,
     yogaLong ? { game: "yoga-hold", score: yogaLong, unit: "s", lower: false } : null,
+    streak ? { game: "dream-streak", score: streak, unit: "nights", lower: false } : null,
+    lucids ? { game: "dream-lucid", score: lucids, unit: "nights", lower: false } : null,
   ];
   return rows.filter(Boolean) as { game: string; score: number; unit: string; lower: boolean }[];
 }
@@ -54,8 +68,11 @@ export function gameLabel(game: string) {
     "chess-color": "Square color",
     "chess-knight": "Knight rays",
     "chess-rebuild": "Hear a game",
-    puzzles: "Puzzles",
+    puzzles: "Puzzles A",
+    "puzzles-b": "Puzzles B",
     "yoga-hold": "Yoga longest hold",
+    "dream-streak": "Dream streak",
+    "dream-lucid": "Lucid nights",
   };
   return map[game] || game;
 }

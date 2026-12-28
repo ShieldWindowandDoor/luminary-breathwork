@@ -22,17 +22,7 @@ import {
   type YogaHolds,
   type YogaPoseId,
 } from "@/lib/yoga/holds";
-
-const SEQUENCE = [
-  { name: "Mountain", sanskrit: "Tadasana", seconds: 30, cue: "Feet under hips. Soften the jaw. Stand as if the crown is lifted." },
-  { name: "Forward fold", sanskrit: "Uttanasana", seconds: 40, cue: "Hinge at the hips. Knees soft. Let the head hang." },
-  { name: "Down dog", sanskrit: "Adho Mukha Svanasana", seconds: 40, cue: "Hands root. Hips high. Pedal the heels if you need to." },
-  { name: "Warrior II", sanskrit: "Virabhadrasana II", seconds: 35, cue: "Front knee over ankle. Gaze over the front hand. Then the other side is next." },
-  { name: "Warrior II, other side", sanskrit: "Virabhadrasana II", seconds: 35, cue: "Same shape, other leg. Shoulders heavy." },
-  { name: "Child", sanskrit: "Balasana", seconds: 40, cue: "Hips toward heels. Forehead rests. This is restore." },
-  { name: "Happy baby", sanskrit: "Ananda Balasana", seconds: 40, cue: "On the back. Grab the outer feet or big toes. Knees toward the armpits." },
-  { name: "Rest", sanskrit: "Savasana", seconds: 45, cue: "Lie down or sit. This is the pose." },
-];
+import { YOGA_SEQUENCES, sequenceById } from "@/lib/yoga/sequences";
 
 export default function YogaPage() {
   const [tab, setTab] = useState<"holds" | "sequence">("holds");
@@ -271,8 +261,10 @@ function MaxHolds() {
 }
 
 function Sequence() {
+  const [seqId, setSeqId] = useState(YOGA_SEQUENCES[0].id);
+  const seq = sequenceById(seqId);
   const [i, setI] = useState(0);
-  const [left, setLeft] = useState(SEQUENCE[0].seconds);
+  const [left, setLeft] = useState(seq.steps[0].seconds);
   const [on, setOn] = useState(false);
   const tick = useRef(0);
 
@@ -283,34 +275,54 @@ function Sequence() {
         if (n > 1) return n - 1;
         setI((idx) => {
           const next = idx + 1;
-          if (next >= SEQUENCE.length) {
+          if (next >= seq.steps.length) {
             setOn(false);
             void grantXp(dailyPracticeSource("yoga"), 8);
             return idx;
           }
-          setLeft(SEQUENCE[next].seconds);
+          setLeft(seq.steps[next].seconds);
           return next;
         });
         return 0;
       });
     }, 1000);
     return () => window.clearInterval(tick.current);
-  }, [on]);
+  }, [on, seq]);
 
-  const pose = SEQUENCE[i];
-  const done = i === SEQUENCE.length - 1 && !on && left === 0;
+  const pose = seq.steps[i] ?? seq.steps[0];
+  const done = i === seq.steps.length - 1 && !on && left === 0;
 
   return (
     <div>
       <HowToPlay
         steps={[
-          "Press Begin. Each shape has a countdown.",
+          "Pick a sequence. Press Begin. Each shape has a countdown.",
           "Read the cue, then look away from the screen.",
           "Skip a shape if it is not for you today. The last hold is rest.",
         ]}
       />
+      <div className="mb-6 flex flex-wrap gap-2">
+        {YOGA_SEQUENCES.map((s) => (
+          <button
+            key={s.id}
+            disabled={on}
+            onClick={() => {
+              setSeqId(s.id);
+              setI(0);
+              setLeft(s.steps[0].seconds);
+              setOn(false);
+            }}
+            className={`rounded-full px-4 py-2 text-sm ${
+              seqId === s.id ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"
+            }`}
+          >
+            {s.name}
+          </button>
+        ))}
+      </div>
+      <p className="mb-4 max-w-lg text-sm text-[#b7b0a6]">{seq.line}</p>
       <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b4aee0]">
-        {i + 1} / {SEQUENCE.length}
+        {i + 1} / {seq.steps.length}
       </p>
       <h2 className="mt-2 text-3xl font-medium">
         {done ? "Sequence complete" : poseLabel(pose)}
@@ -322,7 +334,7 @@ function Sequence() {
           <button
             onClick={() => {
               setI(0);
-              setLeft(SEQUENCE[0].seconds);
+              setLeft(seq.steps[0].seconds);
               setOn(true);
             }}
             className="rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
@@ -334,9 +346,9 @@ function Sequence() {
           <>
             <button
               onClick={() => {
-                if (i < SEQUENCE.length - 1) {
+                if (i < seq.steps.length - 1) {
                   setI(i + 1);
-                  setLeft(SEQUENCE[i + 1].seconds);
+                  setLeft(seq.steps[i + 1].seconds);
                 } else {
                   setOn(false);
                   setLeft(0);

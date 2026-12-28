@@ -1,4 +1,5 @@
 import type { LawBranchId } from "./branches";
+import { EXTRA_MODULES } from "./extra";
 
 export type QuizQuestion = {
   id: string;
@@ -765,6 +766,7 @@ export const MODULES: Module[] = [
       },
     ],
   },
+  ...EXTRA_MODULES,
 ];
 
 export function modulesFor(branch: LawBranchId) {

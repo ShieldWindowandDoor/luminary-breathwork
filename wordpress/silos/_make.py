@@ -154,9 +154,9 @@ PAGES = [
         "path": "/meditation",
         "cta": "Open a sit",
         "points": [
-            "Five, ten, or twenty minutes",
-            "First minute to arrive, last half-minute to note",
-            "XP once a day when you finish",
+            "Five, ten, fifteen, or twenty minutes",
+            "Arrive, stay, note — and a gated path",
+            "A sit log on the device",
         ],
     },
     {
@@ -169,8 +169,8 @@ PAGES = [
         "cta": "Open yoga holds",
         "points": [
             "Count-up timer for your longest hold",
-            "English and Sanskrit names — including Ananda Balasana, happy baby",
-            "Groupings: stress relief, hamstrings, hips, and more",
+            "English and Sanskrit — including Ananda Balasana",
+            "Sequences: stress, hips, morning, evening, spine",
         ],
     },
     {
@@ -178,12 +178,12 @@ PAGES = [
         "kicker": "Speech",
         "title": "Conversation",
         "hero": "lum-aether-talk.jpg",
-        "blurb": "Sixty seconds out loud. Asking, selling, boundaries. Rehearsal, not a personality test.",
+        "blurb": "Sixty seconds out loud. Asking, selling, boundaries, listening, repair. A path of speech. Not a personality test.",
         "path": "/persuasion",
         "cta": "Open conversation",
         "points": [
-            "Three decks of prompts",
-            "Speak, then take the next card",
+            "Eight decks, including listening and repair",
+            "Gated chapters on ask, sell, boundary, consent",
             "No score for charm",
         ],
     },
@@ -238,9 +238,9 @@ PAGES = [
         "path": "/dreams",
         "cta": "Open the dream path",
         "points": [
-            "Eight gated chapters, recall before lucidity",
+            "Gates in order, recall before lucidity",
             "Every night: evening sentence, morning line",
-            "Reality checks you actually mean",
+            "Signs you actually meet, and checks you mean",
         ],
     },
     {
@@ -248,13 +248,69 @@ PAGES = [
         "kicker": "Mind",
         "title": "Puzzles",
         "hero": "lum-aether-memory.jpg",
-        "blurb": "Twelve pattern items in the family of an IQ test. Not a licensed exam, not a diagnosis. Finishing it writes XP toward your degree of light.",
+        "blurb": "Two pattern sets in the family of IQ items. Not a licensed exam, not a diagnosis. Finishing a set writes XP toward your degree of light.",
         "path": "/puzzles",
-        "cta": "Open the puzzle set",
+        "cta": "Open the puzzle sets",
         "points": [
+            "Set A and Set B",
             "Number, letter, analogy, space, logic",
-            "Score is hits out of twelve",
             "The ladder itself is on You",
+        ],
+    },
+    {
+        "file": "primer.html",
+        "kicker": "Mind",
+        "title": "House primer",
+        "hero": "lum-aether-house.jpg",
+        "blurb": "How the house works, in order. One login. Rooms for body, mind, inner work, law, and speech. Then go practice.",
+        "path": "/primer",
+        "cta": "Open the primer",
+        "points": [
+            "Eight gates: house, You, gates, body, mind, inner, speech and law, tonight",
+            "A map, not the walk",
+            "Degrees of light still live on You",
+        ],
+    },
+    {
+        "file": "attention.html",
+        "kicker": "Mind",
+        "title": "Attention",
+        "hero": "lum-aether-meditation.jpg",
+        "blurb": "Look at one ordinary thing for a minute. Write five facts a stranger could check. Not a vision school. Not surveillance.",
+        "path": "/attention",
+        "cta": "Open Attention",
+        "points": [
+            "Look, sound, or body as object",
+            "Gated chapters, then a log",
+            "Meditation is the seat; this is the object",
+        ],
+    },
+    {
+        "file": "loci.html",
+        "kicker": "Mind",
+        "title": "Memory palace",
+        "hero": "lum-aether-memory.jpg",
+        "blurb": "A place you know, used as a shelf. Walk ten stops, hide the images, recall. Not a cosmic map.",
+        "path": "/loci",
+        "cta": "Open the palace",
+        "points": [
+            "Your path, not a stolen video palace",
+            "One sticky image per stop",
+            "Memory next door still has span and names",
+        ],
+    },
+    {
+        "file": "tonight.html",
+        "kicker": "Mind",
+        "title": "Tonight",
+        "hero": "lum-aether-house.jpg",
+        "blurb": "The short list. Evening sentence, morning line, a sit, one object, one spoken minute. Do not tour the hub.",
+        "path": "/tonight",
+        "cta": "Open Tonight",
+        "points": [
+            "A checklist, not a new religion",
+            "Links into Dreams, Meditation, Attention, Conversation",
+            "The primer is the map if you are lost",
         ],
     },
 ]
@@ -335,12 +391,13 @@ ARTICLES = {
 """,
     "yoga.html": """
     <h2>Holds, not a class</h2>
-    <p>A sequence you can finish in a few minutes: mountain, fold, down dog, warrior both sides, rest. Each shape has a cue and a clock. Skip anything that is not for your body today.</p>
-    <p>Max holds is a second clock: it counts up until you come down. English names sit next to Sanskrit — Mountain · Tadasana, Happy baby · Ananda Balasana. Filter by purpose (stress relief, restore, strength, balance) or by muscle (hamstrings, hips, core, legs, shoulders, spine). XP at the long marks. Stop if anything hurts. This is not yoga therapy and not an asana exam.</p>
+    <p>Sequences you can finish: house short, stress land, hips, morning stand, evening down, stay, hamstrings, spine. Each shape has a cue and a clock. Skip anything that is not for your body today.</p>
+    <p>Max holds is a second clock: it counts up until you come down. English names sit next to Sanskrit — Mountain · Tadasana, Happy baby · Ananda Balasana. Filter by purpose or by muscle. XP at the long marks. Stop if anything hurts. This is not yoga therapy and not an asana exam.</p>
 """,
     "conversation.html": """
     <h2>Out loud</h2>
-    <p>Reading a script in your head is not practice. Sixty seconds of speech is. Asking, selling, and boundaries are three decks. The room does not grade warmth. It only gives you the next card.</p>
+    <p>Reading a script in your head is not practice. Sixty seconds of speech is. Asking, selling, boundaries, listening, repair, silence, exit, and praise. The room does not grade warmth. It only gives you the next card, then a log of minutes you finished.</p>
+    <p>A gated path sits next to the decks: how to ask, how to wait, how not to sell harm, how to end a talk. Consent if a live person is in the drill. Ambush coaching is not this room.</p>
 """,
     "psychic.html": """
     <h2>Chapters, then a target</h2>
@@ -360,12 +417,32 @@ ARTICLES = {
     "dreams.html": """
     <h2>Every night</h2>
     <p>Lucid dreaming here means you notice, while asleep, that you are dreaming. The house treats that as a skill of memory and attention: recall first, then reality checks, then a single evening sentence, then — if you want it — a gentle return to bed. Flying is not the first job. Staying is.</p>
-    <p>Gates open in order. The practice is nightly. Nightmares that will not land belong with a living professional, not this slug. Degrees of light live on You.</p>
+    <p>Signs are glitches you actually meet: hands, text, a wrong house. Tap them when they show. Gates open in order. Nightmares that will not land belong with a living professional, not this slug. Degrees of light live on You.</p>
 """,
     "puzzles.html": """
     <h2>A pattern test, named honestly</h2>
-    <p>Number series, letter series, analogies, a cube, a turn, a syllogism. That is the family of items used in IQ tests. We do not print an IQ number. We print hits out of twelve. Chance is about three.</p>
-    <p>Finishing the set writes XP. The degree of light — Ember, Wick, Lamp, through Crown — is the profile ladder on You, not a certificate from this puzzle.</p>
+    <p>Number series, letter series, analogies, space, logic. That is the family of items used in IQ tests. We do not print an IQ number. We print hits out of a set. Set A is twelve. Set B is twenty-four. Chance is about a quarter.</p>
+    <p>Finishing a set writes XP once. The degree of light — Ember through Crown — is the profile ladder on You, not a certificate from this puzzle.</p>
+""",
+    "primer.html": """
+    <h2>A map, then a walk</h2>
+    <p>The house is many rooms with one login and one ledger of light. The public site is for reading. The app is for play. A degree is 100 XP. Names run Ember through Crown on You. Light is not a rank over other people.</p>
+    <p>If a room promises powers, a diagnosis, or a license, it is lying. Read the primer, then sit, or hold, or write a morning line. Collecting rooms without practice is a tour.</p>
+""",
+    "attention.html": """
+    <h2>Look first</h2>
+    <p>Psychic training logs a hunch before you look. Meditation is the seat. Attention is the object: a cup, a sound, the pressure of the chair. Sixty seconds. Five facts a stranger could check. No story, no medical scan, no stranger on a train.</p>
+    <p>Tie it to a kettle or a door, the same hook as a dream check, with eyes open. If the minute makes you raw, stop.</p>
+""",
+    "loci.html": """
+    <h2>A shelf you can walk</h2>
+    <p>A memory palace is a place you know. Front door, hall, kitchen, a chair. Five to twelve stops. One sticky image per stop — large, silly, in contact with the furniture. Walk it the same day and the next morning.</p>
+    <p>Do not steal a video mansion. Do not encode other people’s shame. Do not store passwords you cannot afford to leak. Memory next door still has digit span and names.</p>
+""",
+    "tonight.html": """
+    <h2>Do not tour the hub</h2>
+    <p>Tonight is a short list. Evening sentence. Morning line. A sit. One object. One spoken minute. Evening yoga if the body wants a down sequence. The primer if you are lost.</p>
+    <p>A streak of one honest night beats a screenshot of every studio. Degrees of light still live on You.</p>
 """,
     "breathwork.html": """
     <h2>Rhythm, hold, test, log</h2>
