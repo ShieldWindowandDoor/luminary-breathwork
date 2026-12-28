@@ -1,49 +1,63 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import StudioShell from "@/components/studio/StudioShell";
 import AuthPanel from "@/components/AuthPanel";
+import LightLadder from "@/components/studio/LightLadder";
 import { gameLabel, localBests, publishLocalBests, saveDisplayName } from "@/lib/house";
-import { loadXp, xpIntoLevel, XP_PER_LEVEL, type XpState } from "@/lib/xp";
+import { formatHold, loadYogaBadges, YOGA_BADGES } from "@/lib/yoga/holds";
+import { loadXp, type XpState } from "@/lib/xp";
 import { XP_RULES } from "@/lib/xp-catalog";
+import { loadHousePathRows } from "@/lib/house-paths";
 
 export default function YouPage() {
   const [name, setName] = useState("");
   const [bests, setBests] = useState<ReturnType<typeof localBests>>([]);
   const [note, setNote] = useState("");
   const [xp, setXp] = useState<XpState>({ xp: 0, level: 1 });
+  const [yogaBadges, setYogaBadges] = useState<string[]>([]);
+  const [paths, setPaths] = useState<ReturnType<typeof loadHousePathRows>>([]);
 
   useEffect(() => {
     setBests(localBests());
+    setYogaBadges(loadYogaBadges());
+    setPaths(loadHousePathRows());
     loadXp().then((state) => {
       setXp({ xp: state.xp, level: state.level });
     });
   }, []);
 
-  const into = xpIntoLevel(xp.xp);
-
   return (
     <StudioShell title="You" hero="/house/lum-aether-house.jpg">
       <p className="mb-6 max-w-xl text-[#b7b0a6]">
-        One login for the house. Every room writes the same XP ledger. Levels
-        are 100 XP each. More earn paths come as the rooms grow.
+        This is the profile. Sign in once. The degree of light is how far the
+        house thinks you have walked — 100 XP a degree, Ember through Crown.
+        Not a prize race. Not a rank over other people.
       </p>
-      <div className="mb-6 rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
-        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#b4aee0]">
-          Experience
-        </p>
-        <h2 className="mt-2 text-2xl font-medium">
-          Level {xp.level}
-          <span className="ml-3 text-base font-normal text-[#b7b0a6]">{xp.xp} XP</span>
-        </h2>
-        <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#2c2a27]">
-          <div
-            className="h-full rounded-full bg-[#8b85d1]"
-            style={{ width: `${Math.min(100, (into / XP_PER_LEVEL) * 100)}%` }}
-          />
+      <LightLadder xp={xp.xp} level={xp.level} />
+      {paths.length > 0 && (
+        <div className="my-6 rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#b4aee0]">
+            Knowledge paths
+          </p>
+          <ul className="mt-4 space-y-2 text-sm">
+            {paths.map((p) => (
+              <li key={p.id} className="flex justify-between gap-4">
+                <Link href={p.href} className="text-[#b4aee0]">
+                  {p.title}
+                </Link>
+                <span className="text-[#b7b0a6]">
+                  {p.passed} / {p.total} gates
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <p className="mt-2 text-sm text-[#b7b0a6]">
-          {XP_PER_LEVEL - into} XP to level {xp.level + 1}.
+      )}
+      <div className="my-6 rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
+        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#b4aee0]">
+          How light is earned
         </p>
         <ul className="mt-4 space-y-1 text-sm text-[#b7b0a6]">
           {XP_RULES.map((rule) => (
@@ -52,6 +66,29 @@ export default function YouPage() {
             </li>
           ))}
         </ul>
+        <div className="mt-4 flex flex-wrap gap-2 text-sm">
+          <Link href="/psychic" className="rounded-full border border-[#524e48] px-3 py-1.5 hover:border-[#8b85d1]">
+            Psychic path
+          </Link>
+          <Link href="/mediumship" className="rounded-full border border-[#524e48] px-3 py-1.5 hover:border-[#8b85d1]">
+            Mediumship
+          </Link>
+          <Link href="/puzzles" className="rounded-full border border-[#524e48] px-3 py-1.5 hover:border-[#8b85d1]">
+            Puzzles
+          </Link>
+          <Link href="/law" className="rounded-full border border-[#524e48] px-3 py-1.5 hover:border-[#8b85d1]">
+            Law
+          </Link>
+          <Link href="/yoga" className="rounded-full border border-[#524e48] px-3 py-1.5 hover:border-[#8b85d1]">
+            Yoga holds
+          </Link>
+          <Link href="/christos" className="rounded-full border border-[#524e48] px-3 py-1.5 hover:border-[#8b85d1]">
+            Christos
+          </Link>
+          <Link href="/dreams" className="rounded-full border border-[#524e48] px-3 py-1.5 hover:border-[#8b85d1]">
+            Dreams
+          </Link>
+        </div>
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <AuthPanel />
@@ -79,10 +116,22 @@ export default function YouPage() {
             <ul className="space-y-1 text-sm">
               {bests.map((b) => (
                 <li key={b.game}>
-                  {gameLabel(b.game)} — {b.score} {b.unit}
+                  {gameLabel(b.game)} — {b.game === "yoga-hold" ? formatHold(b.score) : `${b.score} ${b.unit}`}
                 </li>
               ))}
             </ul>
+          )}
+          {yogaBadges.length > 0 && (
+            <div className="pt-2">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#b4aee0]">
+                Yoga badges
+              </p>
+              <ul className="mt-2 space-y-1 text-sm text-[#b7b0a6]">
+                {YOGA_BADGES.filter((b) => yogaBadges.includes(b.id)).map((b) => (
+                  <li key={b.id}>{b.name}</li>
+                ))}
+              </ul>
+            </div>
           )}
           <button
             className="rounded-full border border-[#524e48] px-5 py-2 text-sm hover:border-[#6d675f]"

@@ -14,6 +14,11 @@ export const STUDIO_ART: Record<string, string> = {
   "/meditation": "/house/lum-aether-meditation.jpg",
   "/yoga": "/house/lum-aether-yoga.jpg",
   "/persuasion": "/house/lum-aether-talk.jpg",
+  "/psychic": "/house/lum-aether-esp.jpg",
+  "/mediumship": "/house/lum-aether-talk.jpg",
+  "/christos": "/house/lum-aether-meditation.jpg",
+  "/dreams": "/house/lum-aether-meditation.jpg",
+  "/puzzles": "/house/lum-aether-memory.jpg",
   "/you": HOUSE_HERO,
   "/board": HOUSE_HERO,
 };

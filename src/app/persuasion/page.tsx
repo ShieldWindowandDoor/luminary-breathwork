@@ -12,18 +12,27 @@ const DECKS: Record<string, string[]> = {
     "Ask a friend to tell you the last time you were hard to deal with.",
     "Ask for a price in writing. Do not fill the silence after you ask.",
     "Ask to reschedule something you already agreed to, without a speech.",
+    "Ask for the real deadline, not the polite one.",
   ],
   selling: [
     "Name the thing. Name who it is for. Stop. Do not add a second pitch.",
     "A person says “I’ll think about it.” Answer in one sentence, then wait.",
     "Describe the cost of not doing the thing, without threatening them.",
     "Offer a small next step, not the whole deal.",
+    "A person says it is too expensive. Repeat the price. Do not apologize for it.",
   ],
   boundaries: [
     "Say no to a plan you do not want, and offer nothing else.",
     "Someone talks over you. Take the floor back in one line.",
     "A relative asks for money. You will not give it. Say so.",
     "End a conversation that has gone past useful. Leave the room in words.",
+    "Someone wants a yes tonight. You need a night. Say that.",
+  ],
+  listening: [
+    "Repeat back the last thing they said, in their words, then stop.",
+    "Ask one question that is not a trap. Wait through the pause.",
+    "They are angry. Name the anger without defending yourself yet.",
+    "Close by saying what you heard, not what you will do.",
   ],
 };
 
@@ -59,7 +68,7 @@ export default function ConversationPage() {
       </p>
       <HowToPlay
         steps={[
-          "Pick a deck: asking, selling, or boundaries.",
+          "Pick a deck: asking, selling, boundaries, or listening.",
           "Read the prompt. Press Speak. You have one minute.",
           "Do it as speech, not as notes. Then take the next card.",
         ]}

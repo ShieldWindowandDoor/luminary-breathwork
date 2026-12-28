@@ -3,34 +3,20 @@
 import { useEffect, useRef, useState } from "react";
 import StudioShell from "@/components/studio/StudioShell";
 import HowToPlay from "@/components/studio/HowToPlay";
+import Link from "next/link";
 import { grantXp } from "@/lib/xp";
 import { dailyPracticeSource } from "@/lib/xp-catalog";
+import { houseBell } from "@/lib/bell";
 
 const KEY = "lum-meditation-sits-v1";
-
-function bell() {
-  try {
-    const ctx = new AudioContext();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.value = 528;
-    gain.gain.value = 0.08;
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.6);
-    osc.stop(ctx.currentTime + 1.7);
-  } catch {
-    /* no audio */
-  }
-}
+const NOTES = "lum-meditation-notes-v1";
 
 export default function MeditationPage() {
   const [minutes, setMinutes] = useState(10);
   const [left, setLeft] = useState(0);
   const [phase, setPhase] = useState<"idle" | "arrive" | "stay" | "note" | "done">("idle");
   const [sits, setSits] = useState(0);
+  const [note, setNote] = useState("");
   const end = useRef(0);
 
   useEffect(() => {
@@ -51,7 +37,7 @@ export default function MeditationPage() {
           setPhase("note");
           end.current = Date.now() + 30 * 1000;
         } else {
-          bell();
+          houseBell();
           setPhase("done");
           const n = sits + 1;
           setSits(n);
@@ -77,7 +63,12 @@ export default function MeditationPage() {
   return (
     <StudioShell title="Meditation" hero="/house/lum-aether-meditation.jpg">
       <p className="mb-4 max-w-xl text-[#b7b0a6]">
-        Three beats: arrive, stay, note. No course, no voiceover. A bell at the end.
+        Three beats: arrive, stay, note. No course, no voiceover. A bell at the
+        end. A longer watch with a sentence lives in{" "}
+        <Link href="/christos" className="text-[#b4aee0]">
+          Christos
+        </Link>
+        .
       </p>
       <HowToPlay
         steps={[
@@ -88,7 +79,7 @@ export default function MeditationPage() {
         ]}
       />
       <div className="mb-6 flex flex-wrap gap-2">
-        {[5, 10, 20].map((n) => (
+        {[5, 10, 15, 20].map((n) => (
           <button
             key={n}
             disabled={phase !== "idle" && phase !== "done"}
@@ -113,7 +104,7 @@ export default function MeditationPage() {
         {(phase === "idle" || phase === "done") && (
           <button
             onClick={() => {
-              bell();
+              houseBell();
               setPhase("arrive");
               end.current = Date.now() + 60 * 1000;
               setLeft(60);
@@ -135,6 +126,21 @@ export default function MeditationPage() {
           </button>
         )}
       </div>
+      {phase === "done" && (
+        <label className="mt-6 block max-w-xl text-sm">
+          One true thing about the sit
+          <textarea
+            value={note}
+            onChange={(e) => {
+              setNote(e.target.value);
+              localStorage.setItem(NOTES, e.target.value);
+            }}
+            rows={3}
+            className="mt-1 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2 text-[#eee9e1]"
+            placeholder="Restless. Warm hands. The traffic. Or blank."
+          />
+        </label>
+      )}
       <p className="mt-4 text-[#eee9e1]">Sits finished on this device: {sits}</p>
     </StudioShell>
   );

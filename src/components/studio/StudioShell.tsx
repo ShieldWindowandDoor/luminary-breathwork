@@ -36,7 +36,7 @@ export default function StudioShell({
               href="/you"
               className="rounded-full border border-[#524e48] bg-[#2c2a27]/70 px-3 py-2 text-sm hover:border-[#6d675f]"
             >
-              You
+              You · light
             </Link>
             <Link
               href="/board"

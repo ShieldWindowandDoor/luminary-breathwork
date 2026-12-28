@@ -15,7 +15,27 @@ export const XP_RULES = [
   },
   {
     amount: 25,
-    when: "Pass a law gate (once per lesson)",
+    when: "Pass a knowledge gate (law, psychic, mediumship, Christos, or dreams chapter)",
+  },
+  {
+    amount: 15,
+    when: "Finish the puzzle set (once)",
+  },
+  {
+    amount: 25,
+    when: "Mark a lucid night (once)",
+  },
+  {
+    amount: 30,
+    when: "Seven mornings in a row on the dream log (once)",
+  },
+  {
+    amount: 12,
+    when: "Beat a yoga hold mark on a pose (30s through 2, 30, 40, 50, and 60 minutes)",
+  },
+  {
+    amount: 15,
+    when: "Earn a yoga hold badge (15–80 XP, once per badge)",
   },
   {
     amount: 10,

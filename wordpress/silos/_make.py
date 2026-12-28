@@ -164,13 +164,13 @@ PAGES = [
         "kicker": "Body",
         "title": "Yoga",
         "hero": "lum-aether-yoga.jpg",
-        "blurb": "A short hold sequence you can do without a teacher in the room. Stop if anything hurts. Not a studio class.",
+        "blurb": "A short sequence, then a max-hold clock per pose. Personal bests, badges, XP. Stop if anything hurts. Not a studio class.",
         "path": "/yoga",
-        "cta": "Open the sequence",
+        "cta": "Open yoga holds",
         "points": [
-            "Mountain, fold, dog, warrior, rest",
-            "Skip any shape",
-            "Same house login",
+            "Count-up timer for your longest hold",
+            "English and Sanskrit names — including Ananda Balasana, happy baby",
+            "Groupings: stress relief, hamstrings, hips, and more",
         ],
     },
     {
@@ -185,6 +185,76 @@ PAGES = [
             "Three decks of prompts",
             "Speak, then take the next card",
             "No score for charm",
+        ],
+    },
+    {
+        "file": "psychic.html",
+        "kicker": "Inner",
+        "title": "Psychic training",
+        "hero": "lum-aether-esp.jpg",
+        "blurb": "Esoteric chapters — hygiene, clairvoyance, correspondence, ethics — then drills scored against chance. Not a diploma of powers. Light is raised on You.",
+        "path": "/psychic",
+        "cta": "Open psychic training",
+        "points": [
+            "Gated chapters, same style as Law",
+            "Hidden color and shape, first flash only",
+            "ESP room next door for the machine guess",
+        ],
+    },
+    {
+        "file": "mediumship.html",
+        "kicker": "Inner",
+        "title": "Mediumship training",
+        "hero": "lum-aether-talk.jpg",
+        "blurb": "Evidence sittings. You do not have to believe in spirits. You do have to keep a protocol. Grief is in the room. Not a show.",
+        "path": "/mediumship",
+        "cta": "Open mediumship",
+        "points": [
+            "Chapters on evidence, grief, controls, aftercare",
+            "Eight-minute sitting sheet: name, object, one specific",
+            "Empty boxes are honest",
+        ],
+    },
+    {
+        "file": "christos.html",
+        "kicker": "Inner",
+        "title": "Christos",
+        "hero": "lum-aether-meditation.jpg",
+        "blurb": "Chrism oil and Christos activation as study: the church’s anointing and the pamphlet’s spine. A twelve-minute watch. Not a parish, not a clinic, not a bottle.",
+        "path": "/christos",
+        "cta": "Open Christos",
+        "points": [
+            "Gated chapters on two chrisms, the map, hygiene, ethics",
+            "A watch: I am not making oil. I am keeping watch.",
+            "Light is raised on You",
+        ],
+    },
+    {
+        "file": "dreams.html",
+        "kicker": "Inner",
+        "title": "Dreams",
+        "hero": "lum-aether-meditation.jpg",
+        "blurb": "A nightly staircase. Gates in order. The last mark is lucid dreaming — noticing, while asleep, that you are dreaming. Sleep first. Not a clinic.",
+        "path": "/dreams",
+        "cta": "Open the dream path",
+        "points": [
+            "Eight gated chapters, recall before lucidity",
+            "Every night: evening sentence, morning line",
+            "Reality checks you actually mean",
+        ],
+    },
+    {
+        "file": "puzzles.html",
+        "kicker": "Mind",
+        "title": "Puzzles",
+        "hero": "lum-aether-memory.jpg",
+        "blurb": "Twelve pattern items in the family of an IQ test. Not a licensed exam, not a diagnosis. Finishing it writes XP toward your degree of light.",
+        "path": "/puzzles",
+        "cta": "Open the puzzle set",
+        "points": [
+            "Number, letter, analogy, space, logic",
+            "Score is hits out of twelve",
+            "The ladder itself is on You",
         ],
     },
 ]
@@ -266,11 +336,36 @@ ARTICLES = {
     "yoga.html": """
     <h2>Holds, not a class</h2>
     <p>A sequence you can finish in a few minutes: mountain, fold, down dog, warrior both sides, rest. Each shape has a cue and a clock. Skip anything that is not for your body today.</p>
-    <p>This is not yoga therapy and not an asana exam. Inner work can grow as lessons on this slug; the holds live in the house so XP sits with the rest of the rooms.</p>
+    <p>Max holds is a second clock: it counts up until you come down. English names sit next to Sanskrit — Mountain · Tadasana, Happy baby · Ananda Balasana. Filter by purpose (stress relief, restore, strength, balance) or by muscle (hamstrings, hips, core, legs, shoulders, spine). XP at the long marks. Stop if anything hurts. This is not yoga therapy and not an asana exam.</p>
 """,
     "conversation.html": """
     <h2>Out loud</h2>
     <p>Reading a script in your head is not practice. Sixty seconds of speech is. Asking, selling, and boundaries are three decks. The room does not grade warmth. It only gives you the next card.</p>
+""",
+    "psychic.html": """
+    <h2>Chapters, then a target</h2>
+    <p>Most “psychic courses” sell a gift. This silo sells a protocol. Hygiene, clairvoyance as first-flash, the other clairs, correspondence as a memory palace (not physics), and ethics: no medical or money advice, no reading people who did not ask.</p>
+    <p>The drills hide a color or a shape. You write the flash, then look. Chance is the judge. ESP in the house is the machine version of the same idea. Degrees of light are on You, Ember through Crown, 100 XP each.</p>
+""",
+    "mediumship.html": """
+    <h2>Evidence, not a show</h2>
+    <p>Spiritualist sitting means checkable statements — names, objects, private facts — that a sitter can confirm or deny. “A father figure with love” is performance. This page is the argument. The sitting sheet is in the house.</p>
+    <p>You do not have to believe in spirits. You do have to close the sitting, keep a log, and refuse to guess a death. Grief is the floor. The house board is honor, not a prize for fake hits.</p>
+""",
+    "christos.html": """
+    <h2>Anointed, as a word</h2>
+    <p>Christos means anointed. Chrism is oil a church consecrates. A later esoteric stream used the same words for a story about oil in the spine. This silo teaches both languages, then sends you to sit. It does not manufacture oil, override a doctor, or replace a parish.</p>
+    <p>The house path has gates and a twelve-minute watch. Yoga’s restore grouping — child, legs-up, happy baby — is the body of not hunting a vision. Degrees of light live on You.</p>
+""",
+    "dreams.html": """
+    <h2>Every night</h2>
+    <p>Lucid dreaming here means you notice, while asleep, that you are dreaming. The house treats that as a skill of memory and attention: recall first, then reality checks, then a single evening sentence, then — if you want it — a gentle return to bed. Flying is not the first job. Staying is.</p>
+    <p>Gates open in order. The practice is nightly. Nightmares that will not land belong with a living professional, not this slug. Degrees of light live on You.</p>
+""",
+    "puzzles.html": """
+    <h2>A pattern test, named honestly</h2>
+    <p>Number series, letter series, analogies, a cube, a turn, a syllogism. That is the family of items used in IQ tests. We do not print an IQ number. We print hits out of twelve. Chance is about three.</p>
+    <p>Finishing the set writes XP. The degree of light — Ember, Wick, Lamp, through Crown — is the profile ladder on You, not a certificate from this puzzle.</p>
 """,
     "breathwork.html": """
     <h2>Rhythm, hold, test, log</h2>

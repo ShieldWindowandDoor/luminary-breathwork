@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/client";
 import { loadMemoryBests } from "@/lib/memory/scores";
 import { loadBests as loadChessBests } from "@/lib/chess/scores";
+import { loadYogaHolds, longestHold } from "@/lib/yoga/holds";
 import { grantXp } from "@/lib/xp";
 import { boardPostSource } from "@/lib/xp-catalog";
 
@@ -18,6 +19,7 @@ export function localBests(): { game: string; score: number; unit: string; lower
   const reaction = Number(localStorage.getItem("lum-reaction-v1"));
   const memory = loadMemoryBests();
   const chess = loadChessBests();
+  const yogaLong = longestHold(loadYogaHolds());
   const rows = [
     Number.isFinite(reaction) && reaction >= 90 && reaction <= 1500
       ? { game: "reaction", score: reaction, unit: "ms", lower: true }
@@ -29,6 +31,15 @@ export function localBests(): { game: string; score: number; unit: string; lower
     chess.color ? { game: "chess-color", score: chess.color, unit: "hits", lower: false } : null,
     chess.knight ? { game: "chess-knight", score: chess.knight, unit: "hits", lower: false } : null,
     chess.rebuild ? { game: "chess-rebuild", score: chess.rebuild, unit: "hits", lower: false } : null,
+    Number(localStorage.getItem("lum-puzzle-best-v1"))
+      ? {
+          game: "puzzles",
+          score: Number(localStorage.getItem("lum-puzzle-best-v1")),
+          unit: "/12",
+          lower: false,
+        }
+      : null,
+    yogaLong ? { game: "yoga-hold", score: yogaLong, unit: "s", lower: false } : null,
   ];
   return rows.filter(Boolean) as { game: string; score: number; unit: string; lower: boolean }[];
 }
@@ -43,6 +54,8 @@ export function gameLabel(game: string) {
     "chess-color": "Square color",
     "chess-knight": "Knight rays",
     "chess-rebuild": "Hear a game",
+    puzzles: "Puzzles",
+    "yoga-hold": "Yoga longest hold",
   };
   return map[game] || game;
 }
