@@ -21,7 +21,15 @@ export const XP_RULES = [
     amount: 10,
     when: "Post scores to the house board (once per day, 10 XP per score)",
   },
+  {
+    amount: 8,
+    when: "Practice a room (once per room per day)",
+  },
 ] as const;
+
+export function dailyPracticeSource(room: string, day = new Date()) {
+  return `practice:${room}:${day.toISOString().slice(0, 10)}`;
+}
 
 export function chessLiveXp(result: "win" | "draw" | "loss") {
   if (result === "win") return 50;

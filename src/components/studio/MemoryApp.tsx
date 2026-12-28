@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { digits, FACES, letters, people, pick, WORDS, type Person } from "@/lib/memory/banks";
 import { loadMemoryBests, saveMemoryBest, type MemoryId } from "@/lib/memory/scores";
 import HowToPlay from "@/components/studio/HowToPlay";
+import { grantXp } from "@/lib/xp";
+import { dailyPracticeSource } from "@/lib/xp-catalog";
 
 const pill =
   "rounded-full border border-[#524e48] px-3 py-1.5 text-sm hover:border-[#6d675f]";
@@ -55,7 +57,10 @@ export default function MemoryApp() {
   const [mode, setMode] = useState<Mode>("span");
   const [bests, setBests] = useState(loadMemoryBests);
 
-  const mark = (id: MemoryId, score: number) => setBests(saveMemoryBest(id, score));
+  const mark = (id: MemoryId, score: number) => {
+    setBests(saveMemoryBest(id, score));
+    void grantXp(dailyPracticeSource("memory"), 8);
+  };
 
   return (
     <div>

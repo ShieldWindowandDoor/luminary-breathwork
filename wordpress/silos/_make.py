@@ -145,6 +145,48 @@ PAGES = [
             "Same login as Memory, chess, and You",
         ],
     },
+    {
+        "file": "meditation.html",
+        "kicker": "Mind",
+        "title": "Meditation",
+        "hero": "lum-aether-meditation.jpg",
+        "blurb": "Arrive, stay, note. A timer with a bell — not a course, not a voice in your ear. The sit is in the house.",
+        "path": "/meditation",
+        "cta": "Open a sit",
+        "points": [
+            "Five, ten, or twenty minutes",
+            "First minute to arrive, last half-minute to note",
+            "XP once a day when you finish",
+        ],
+    },
+    {
+        "file": "yoga.html",
+        "kicker": "Body",
+        "title": "Yoga",
+        "hero": "lum-aether-yoga.jpg",
+        "blurb": "A short hold sequence you can do without a teacher in the room. Stop if anything hurts. Not a studio class.",
+        "path": "/yoga",
+        "cta": "Open the sequence",
+        "points": [
+            "Mountain, fold, dog, warrior, rest",
+            "Skip any shape",
+            "Same house login",
+        ],
+    },
+    {
+        "file": "conversation.html",
+        "kicker": "Speech",
+        "title": "Conversation",
+        "hero": "lum-aether-talk.jpg",
+        "blurb": "Sixty seconds out loud. Asking, selling, boundaries. Rehearsal, not a personality test.",
+        "path": "/persuasion",
+        "cta": "Open conversation",
+        "points": [
+            "Three decks of prompts",
+            "Speak, then take the next card",
+            "No score for charm",
+        ],
+    },
 ]
 
 
@@ -215,6 +257,20 @@ ARTICLES = {
     <h2>Wider than trusts</h2>
     <p>Equity grew as the chancellor’s conscience next to the rigid common-law writs. Merged courts still do equity: they can order a person to do or not do a thing when damages are a poor fit. Trusts live here. So do laches, clean hands, specific performance, and the injunction.</p>
     <p>Calling equity “trusts” flattens the parent into the child. This page is the parent. Trust law is next door. Not legal advice.</p>
+""",
+    "meditation.html": """
+    <h2>Arrive, stay, note</h2>
+    <p>Most apps talk through the whole sit. That trains listening to a host, not sitting. This room is a timer with three labels. The first minute is arrive. The middle is stay. Thirty seconds at the end are for naming one true thing about the sit. Then a bell.</p>
+    <p>It is not a lineage, not medical advice, and not a replacement for a teacher if you want one. It is a door you can walk through tonight, on the same login as breath and chess.</p>
+""",
+    "yoga.html": """
+    <h2>Holds, not a class</h2>
+    <p>A sequence you can finish in a few minutes: mountain, fold, down dog, warrior both sides, rest. Each shape has a cue and a clock. Skip anything that is not for your body today.</p>
+    <p>This is not yoga therapy and not an asana exam. Inner work can grow as lessons on this slug; the holds live in the house so XP sits with the rest of the rooms.</p>
+""",
+    "conversation.html": """
+    <h2>Out loud</h2>
+    <p>Reading a script in your head is not practice. Sixty seconds of speech is. Asking, selling, and boundaries are three decks. The room does not grade warmth. It only gives you the next card.</p>
 """,
     "breathwork.html": """
     <h2>Rhythm, hold, test, log</h2>

@@ -26,6 +26,9 @@ export function localBests(): { game: string; score: number; unit: string; lower
     memory.names ? { game: "memory-names", score: memory.names, unit: "/5", lower: false } : null,
     memory.grid ? { game: "memory-grid", score: memory.grid, unit: "size", lower: false } : null,
     chess.find ? { game: "chess-find", score: chess.find, unit: "hits", lower: false } : null,
+    chess.color ? { game: "chess-color", score: chess.color, unit: "hits", lower: false } : null,
+    chess.knight ? { game: "chess-knight", score: chess.knight, unit: "hits", lower: false } : null,
+    chess.rebuild ? { game: "chess-rebuild", score: chess.rebuild, unit: "hits", lower: false } : null,
   ];
   return rows.filter(Boolean) as { game: string; score: number; unit: string; lower: boolean }[];
 }
@@ -37,6 +40,9 @@ export function gameLabel(game: string) {
     "memory-names": "Names",
     "memory-grid": "Grid",
     "chess-find": "Find square",
+    "chess-color": "Square color",
+    "chess-knight": "Knight rays",
+    "chess-rebuild": "Hear a game",
   };
   return map[game] || game;
 }

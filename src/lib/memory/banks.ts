@@ -47,11 +47,7 @@ export const FACES_MEN = [
   "37", "39", "45",
 ].map(face);
 
-export const FACES = [
-  ...FACES_WOMEN,
-  ...FACES_MEN,
-  ...Array.from({ length: 89 }, (_, i) => face(String(i + 20).padStart(2, "0"))),
-].filter((src, i, all) => all.indexOf(src) === i);
+export const FACES = [...FACES_WOMEN, ...FACES_MEN];
 
 export function pick<T>(list: T[], n: number): T[] {
   const copy = [...list];

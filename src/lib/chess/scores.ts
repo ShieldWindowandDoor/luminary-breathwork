@@ -9,6 +9,7 @@ export type DrillId =
   | "rook"
   | "queen"
   | "king"
+  | "pawn"
   | "recall"
   | "rebuild";
 
@@ -23,6 +24,7 @@ export const EMPTY_BESTS: Bests = {
   rook: 0,
   queen: 0,
   king: 0,
+  pawn: 0,
   recall: 0,
   rebuild: 0,
 };

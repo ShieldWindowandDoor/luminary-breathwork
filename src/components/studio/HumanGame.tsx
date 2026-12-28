@@ -53,6 +53,8 @@ export default function HumanGame({ initialCode }: { initialCode?: string }) {
   const [now, setNow] = useState(Date.now());
   const [themeId] = useState<ThemeId>(() => (typeof window === "undefined" ? "olive" : loadTheme()));
   const [selected, setSelected] = useState<string | null>(null);
+  const [blind, setBlind] = useState(false);
+  const EMPTY = "8/8/8/8/8/8/8/8 w - - 0 1";
   const tapLock = useRef(false);
   const awarded = useRef<string | null>(null);
   const theme = BOARD_THEMES.find((t) => t.id === themeId) ?? BOARD_THEMES[0];
@@ -164,13 +166,14 @@ export default function HumanGame({ initialCode }: { initialCode?: string }) {
     const piece = game.get(square as Square);
     if (!selected) {
       if (piece && piece.color === color) setSelected(square);
+      else if (blind) setSelected(square);
       return;
     }
     if (selected === square) {
       setSelected(null);
       return;
     }
-    if (piece && piece.color === color) {
+    if (piece && piece.color === color && !blind) {
       setSelected(square);
       return;
     }
@@ -180,7 +183,7 @@ export default function HumanGame({ initialCode }: { initialCode?: string }) {
   const options = useMemo(
     () => ({
       id: "lum-vs-human",
-      position: game.fen(),
+      position: blind ? EMPTY : game.fen(),
       boardOrientation: (color === "b" ? "black" : "white") as "white" | "black",
       onPieceDrop: ({
         sourceSquare,
@@ -216,10 +219,10 @@ export default function HumanGame({ initialCode }: { initialCode?: string }) {
         overflow: "hidden" as const,
         boxShadow: "0 12px 40px rgba(0,0,0,.35)",
       },
-      allowDragging: Boolean(color) && row?.status === "playing" && game.turn() === color,
+      allowDragging: Boolean(color) && row?.status === "playing" && game.turn() === color && !blind,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [game.fen(), color, selected, row?.status, themeId]
+    [game.fen(), color, selected, row?.status, themeId, blind]
   );
 
   const share =
@@ -363,6 +366,10 @@ export default function HumanGame({ initialCode }: { initialCode?: string }) {
       <div className="space-y-4">
         <p className="font-mono text-2xl tracking-[0.3em] text-[#eee9e1]">{row.code}</p>
         <p className="text-[#b7b0a6]">{statusText(row)}</p>
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" checked={blind} onChange={(e) => setBlind(e.target.checked)} />
+          Blind board — tap from, then to. Pieces stay off the picture.
+        </label>
         <div className="grid grid-cols-2 gap-3 text-sm">
           <div className={`rounded-2xl border border-[#524e48] p-3 ${row.turn === "w" && row.status === "playing" ? "bg-[#3a3733]" : ""}`}>
             <p className="text-[#b7b0a6]">White</p>

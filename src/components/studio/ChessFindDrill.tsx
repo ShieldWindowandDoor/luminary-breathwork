@@ -113,7 +113,7 @@ export default function ChessFindDrill({ best }: { best: number }) {
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(280px,420px)_1fr]">
       <div className="w-full max-w-[420px]">
-        <p className="mb-3 text-2xl font-light tracking-widest text-indigo-100">
+        <p className="mb-3 text-2xl font-light tracking-widest text-[#eee9e1]">
           {running ? target.toUpperCase() : "—"}
         </p>
         <Chessboard
@@ -142,7 +142,7 @@ export default function ChessFindDrill({ best }: { best: number }) {
         />
       </div>
       <div className="space-y-5">
-        <p className="text-indigo-200">
+        <p className="text-[#eee9e1]">
           {running
             ? limitKind === "time"
               ? `${left}s · ${score} hits`
@@ -154,7 +154,7 @@ export default function ChessFindDrill({ best }: { best: number }) {
           <select
             value={side}
             onChange={(e) => setSide(e.target.value as "white" | "black")}
-            className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2"
             disabled={running}
           >
             <option value="white">White (rank 1 near you)</option>
@@ -198,7 +198,7 @@ export default function ChessFindDrill({ best }: { best: number }) {
           <select
             value={limitKind}
             onChange={(e) => setLimitKind(e.target.value as "time" | "count")}
-            className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2"
             disabled={running}
           >
             <option value="count">A number of squares</option>
@@ -214,7 +214,7 @@ export default function ChessFindDrill({ best }: { best: number }) {
               max={500}
               value={maxN}
               onChange={(e) => setMaxN(Number(e.target.value) || 100)}
-              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2"
+              className="mt-1 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2"
               disabled={running}
             />
           </label>
@@ -227,7 +227,7 @@ export default function ChessFindDrill({ best }: { best: number }) {
               max={600}
               value={seconds}
               onChange={(e) => setSeconds(Number(e.target.value) || 60)}
-              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2"
+              className="mt-1 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2"
               disabled={running}
             />
           </label>
@@ -235,11 +235,11 @@ export default function ChessFindDrill({ best }: { best: number }) {
         <button
           onClick={start}
           disabled={running}
-          className="rounded-full bg-indigo-500 px-5 py-2 text-sm font-bold uppercase disabled:opacity-40"
+          className="rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white disabled:opacity-40"
         >
           Start
         </button>
-        {msg && <p className="text-indigo-200">{msg}</p>}
+        {msg && <p className="text-[#eee9e1]">{msg}</p>}
       </div>
     </div>
   );

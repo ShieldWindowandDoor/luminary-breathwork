@@ -74,15 +74,15 @@ export default function HomePage() {
   };
 
   return (
-    <div className="flex h-screen bg-slate-950 text-slate-100 font-sans overflow-hidden">
-      <aside className="hidden md:flex w-56 flex-col border-r border-slate-800 bg-slate-900/60 p-4 gap-1 overflow-y-auto">
+    <div className="flex h-screen bg-[#2c2a27] text-[#eee9e1] font-sans overflow-hidden">
+      <aside className="hidden md:flex w-56 flex-col border-r border-[#524e48] bg-[#3a3733]/80 p-4 gap-1 overflow-y-auto">
         <div className="flex items-center gap-3 px-2 py-4 mb-2">
           <HouseMark size={32} />
           <h1 className="text-lg font-semibold tracking-tight">Breathwork</h1>
         </div>
         <Link
           href="/"
-          className="mb-2 flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-indigo-300 hover:bg-slate-800"
+          className="mb-2 flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-[#b4aee0] hover:bg-[#524e48]/40"
         >
           <LayoutDashboard className="w-4 h-4" />
           All studios
@@ -104,14 +104,14 @@ export default function HomePage() {
         ))}
         <button
           onClick={() => setSafetyModalOpen(true)}
-          className="mt-auto flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-slate-500 hover:text-indigo-300"
+          className="mt-auto flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-[#b7b0a6] hover:text-[#b4aee0]"
         >
           <Info className="w-4 h-4" /> Safety
         </button>
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <nav className="md:hidden flex items-center justify-between px-4 py-4 border-b border-slate-800 bg-slate-900/50">
+        <nav className="md:hidden flex items-center justify-between px-4 py-4 border-b border-[#524e48] bg-[#3a3733]/80">
           <div className="flex items-center gap-3">
             <HouseMark size={32} />
             <h1 className="text-xl font-semibold">Luminaries</h1>
@@ -120,13 +120,13 @@ export default function HomePage() {
             <ThemeToggle compact />
             <button
               onClick={() => setSafetyModalOpen(true)}
-              className="p-2 bg-slate-800 rounded-lg border border-slate-700"
+              className="p-2 bg-[#2c2a27] rounded-lg border border-[#524e48]"
             >
               <Info className="w-5 h-5" />
             </button>
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2 bg-slate-800 rounded-lg border border-slate-700"
+              className="p-2 bg-[#2c2a27] rounded-lg border border-[#524e48]"
             >
               {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -134,7 +134,7 @@ export default function HomePage() {
         </nav>
 
         {isMenuOpen && (
-          <div className="md:hidden absolute top-[72px] left-4 right-4 bg-slate-900 border border-slate-800 shadow-2xl rounded-2xl z-50 p-2 max-h-[70vh] overflow-y-auto">
+          <div className="md:hidden absolute top-[72px] left-4 right-4 bg-[#3a3733] border border-[#524e48] shadow-2xl rounded-2xl z-50 p-2 max-h-[70vh] overflow-y-auto">
             {NAV.map((item) => (
               <button
                 key={item.id}

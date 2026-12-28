@@ -21,14 +21,14 @@ export const STUDIOS: Studio[] = [
     title: "Meditation",
     kicker: "Mind",
     blurb: "Timed sits with a simple path: arrive, stay, note.",
-    status: "alpha",
+    status: "live",
   },
   {
     href: "/yoga",
     title: "Yoga",
     kicker: "Body",
     blurb: "Hold sequences for asana. Inner work lives in the lessons.",
-    status: "alpha",
+    status: "live",
   },
   {
     href: "/reaction",
@@ -55,7 +55,7 @@ export const STUDIOS: Studio[] = [
     href: "/chess",
     title: "Chess",
     kicker: "Mind",
-    blurb: "Play a person who is signed in, or the computer. Blind drills still live here.",
+    blurb: "A path from coordinates to a real game with the board gone. Then play a person.",
     status: "live",
   },
   {
@@ -77,6 +77,6 @@ export const STUDIOS: Studio[] = [
     title: "Conversation",
     kicker: "Speech",
     blurb: "Rehearse asking, selling, and boundaries with a partner you chose.",
-    status: "alpha",
+    status: "live",
   },
 ];

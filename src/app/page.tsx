@@ -3,7 +3,18 @@ import HouseMark from "@/components/HouseMark";
 import { STUDIOS } from "@/lib/studios";
 import { HOUSE_HERO, studioArt } from "@/lib/house-art";
 
-const LIVE = ["/breathwork", "/memory", "/chess", "/esp", "/reaction", "/law", "/law/trusts"];
+const LIVE = [
+  "/breathwork",
+  "/memory",
+  "/chess",
+  "/esp",
+  "/reaction",
+  "/law",
+  "/law/trusts",
+  "/meditation",
+  "/yoga",
+  "/persuasion",
+];
 
 export default function StudioHubPage() {
   return (

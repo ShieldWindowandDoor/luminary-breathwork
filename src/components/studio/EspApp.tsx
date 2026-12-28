@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { SCENES, ZENER, type ZenerId } from "@/lib/esp/scenes";
 import HowToPlay from "@/components/studio/HowToPlay";
+import { grantXp } from "@/lib/xp";
+import { dailyPracticeSource } from "@/lib/xp-catalog";
 
 const pill =
   "rounded-full border border-[#524e48] px-3 py-1.5 text-sm hover:border-[#6d675f]";
@@ -84,6 +86,7 @@ function ZenerDrill() {
         : `Miss. You said ${id}; it was ${target}.`
     );
     setTrial((t) => t + 1);
+    void grantXp(dailyPracticeSource("esp"), 8);
   };
 
   return (
@@ -118,6 +121,7 @@ function BoxesDrill() {
     const prize = Math.floor(Math.random() * 4);
     const ok = i === prize;
     setHits((h) => h + (ok ? 1 : 0));
+    void grantXp(dailyPracticeSource("esp"), 8);
     setFlash(prize);
     window.setTimeout(() => {
       setFlash(null);

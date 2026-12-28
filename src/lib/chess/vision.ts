@@ -101,6 +101,18 @@ export const START: Record<string, string> = {
   h8: "black rook",
 };
 
+export function pawnFrom(sq: string, color: "w" | "b") {
+  const { f, r } = parseSq(sq);
+  const dr = color === "w" ? 1 : -1;
+  const out: string[] = [];
+  for (const df of [-1, 1]) {
+    const nf = f + df;
+    const nr = r + dr;
+    if (nf >= 0 && nf <= 7 && nr >= 1 && nr <= 8) out.push(squareName(nf, nr));
+  }
+  return out.sort();
+}
+
 export function pieceFrom(kind: "knight" | "bishop" | "rook" | "queen" | "king", sq: string) {
   if (kind === "knight") return knightFrom(sq);
   if (kind === "bishop") return bishopFrom(sq);

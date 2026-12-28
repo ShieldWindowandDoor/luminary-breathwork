@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { loadBests, saveBest, type DrillId } from "@/lib/chess/scores";
-import { START, isLight, pieceFrom, randomSquare } from "@/lib/chess/vision";
+import { START, isLight, pawnFrom, pieceFrom, randomSquare, squareName } from "@/lib/chess/vision";
 import ChessFindDrill from "@/components/studio/ChessFindDrill";
 import ChessTapVision from "@/components/studio/ChessTapVision";
 import ChessRebuild from "@/components/studio/ChessRebuild";
 import ComputerGame from "@/components/studio/ComputerGame";
+import HowToPlay from "@/components/studio/HowToPlay";
+import { grantXp } from "@/lib/xp";
+import { dailyPracticeSource } from "@/lib/xp-catalog";
 
 const ROUND = 60;
 
@@ -19,12 +22,18 @@ const PATH: { id: DrillId | "blindplay"; label: string; why: string }[] = [
   { id: "rook", label: "6. Rook", why: "Files and ranks as rays." },
   { id: "queen", label: "7. Queen", why: "Bishop plus rook in one picture." },
   { id: "king", label: "8. King", why: "The one-step halo." },
-  { id: "recall", label: "9. Flash list", why: "Hold four squares after they vanish." },
-  { id: "rebuild", label: "10. Hear a game", why: "Moves are spoken. You name what is left on a square." },
-  { id: "blindplay", label: "11. Play blind", why: "Computer game with the pieces gone. Speak or type. This is the point." },
+  { id: "pawn", label: "9. Pawn", why: "Only the capture squares. White and black face different ways." },
+  { id: "recall", label: "10. Flash list", why: "Hold four squares after they vanish." },
+  { id: "rebuild", label: "11. Hear a game", why: "Moves are spoken. You name what is left on a square." },
+  { id: "blindplay", label: "12. Play blind", why: "Computer game with the pieces gone. Speak or type. This is the point." },
 ];
 
 const TAP: DrillId[] = ["knight", "bishop", "rook", "queen", "king"];
+
+function randomPawnSq(color: "w" | "b") {
+  const rank = color === "w" ? 2 + Math.floor(Math.random() * 6) : 2 + Math.floor(Math.random() * 6);
+  return squareName(Math.floor(Math.random() * 8), rank);
+}
 
 export default function ChessDrills() {
   const [mode, setMode] = useState<DrillId | "blindplay">("color");
@@ -35,6 +44,7 @@ export default function ChessDrills() {
   const [sq, setSq] = useState(randomSquare);
   const [homeSq, setHomeSq] = useState("e1");
   const [origin, setOrigin] = useState("d4");
+  const [pawnColor, setPawnColor] = useState<"w" | "b">("w");
   const [seen, setSeen] = useState<string[]>([]);
   const [hidden, setHidden] = useState(false);
   const [pick, setPick] = useState("");
@@ -49,6 +59,7 @@ export default function ChessDrills() {
     if (left <= 0) {
       setRunning(false);
       if (mode !== "blindplay") setBests(saveBest(mode, score));
+      void grantXp(dailyPracticeSource("chess"), 8);
       setMsg(`Time. ${score} this round.`);
       return;
     }
@@ -63,7 +74,7 @@ export default function ChessDrills() {
     setMsg("");
     setSq(randomSquare());
     setHomeSq(Object.keys(START)[Math.floor(Math.random() * 16)]);
-    setOrigin(randomSquare());
+    setOrigin(mode === "pawn" ? randomPawnSq(pawnColor) : randomSquare());
   };
 
   const hit = (right: boolean, text: string) => {
@@ -106,7 +117,8 @@ export default function ChessDrills() {
               setRunning(false);
               setLeft(ROUND);
               setScore(0);
-              setOrigin(randomSquare());
+              setPawnColor(Math.random() < 0.5 ? "w" : "b");
+              setOrigin(step.id === "pawn" ? randomPawnSq(Math.random() < 0.5 ? "w" : "b") : randomSquare());
             }}
             className={`rounded-full px-3 py-1.5 text-sm ${
               mode === step.id ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"
@@ -121,6 +133,13 @@ export default function ChessDrills() {
       </div>
 
       <p className="text-[#b7b0a6]">{PATH.find((s) => s.id === mode)?.why}</p>
+      <HowToPlay
+        steps={[
+          PATH.find((s) => s.id === mode)?.why || "",
+          "Start the 60s clock on timed steps. How to play is this list.",
+          "The last step is a real game with the pieces gone.",
+        ].filter(Boolean)}
+      />
 
       {timed && (
         <div className="flex flex-wrap items-center gap-3">
@@ -195,6 +214,21 @@ export default function ChessDrills() {
           onDone={(ok, want) => {
             hit(ok, ok ? "Clean." : `From ${origin}: ${want.join(" ")}`);
             setOrigin(randomSquare());
+          }}
+        />
+      )}
+
+      {mode === "pawn" && (
+        <ChessTapVision
+          key={`pawn-${pawnColor}-${origin}-${score}`}
+          origin={origin}
+          want={pawnFrom(origin, pawnColor)}
+          prompt={`Tap the capture squares of a ${pawnColor === "w" ? "white" : "black"} pawn on ${origin}. Not the push. Empty board.`}
+          onDone={(ok, want) => {
+            hit(ok, ok ? "Clean." : `Captures from ${origin}: ${want.join(" ") || "none"}`);
+            const next = Math.random() < 0.5 ? "w" : "b";
+            setPawnColor(next);
+            setOrigin(randomPawnSq(next));
           }}
         />
       )}

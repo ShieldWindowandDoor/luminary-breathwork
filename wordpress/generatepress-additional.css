@@ -83,3 +83,15 @@ body.both-sidebars #primary,
   padding-left: 0 !important;
   padding-right: 0 !important;
 }
+
+/* Kill leftover GeneratePress primary menu (Sample Page, auto page list). */
+.main-navigation,
+#site-navigation,
+.menu-toggle,
+.gen-sidebar-nav,
+.site-header .main-navigation,
+nav.main-navigation {
+  display: none !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
