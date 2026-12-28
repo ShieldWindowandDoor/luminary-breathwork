@@ -28,7 +28,7 @@ export default function YogaPage() {
   const [tab, setTab] = useState<"holds" | "sequence">("holds");
 
   return (
-    <StudioShell title="Yoga" hero="/house/lum-aether-yoga.jpg">
+    <StudioShell title="Yoga" hero="/house/lum-hero-yoga.jpg">
       <p className="mb-4 max-w-xl text-[#b7b0a6]">
         Holds, not a class. Filter by what a shape is for — stress, hamstrings,
         hips — then time the longest you can stay. Stop if anything hurts.

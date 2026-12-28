@@ -15,7 +15,7 @@ export default function AttentionPage() {
   const [tab, setTab] = useState<"look" | "chapters" | "log">("look");
 
   return (
-    <StudioShell title="Attention" hero="/house/lum-aether-meditation.jpg">
+    <StudioShell title="Attention" hero="/house/lum-hero-meditation.jpg">
       <p className="mb-4 max-w-2xl text-[#b7b0a6]">
         One ordinary thing. Sixty seconds. Write what is there. The seat-only
         sit lives in{" "}

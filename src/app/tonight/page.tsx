@@ -45,7 +45,7 @@ export default function TonightPage() {
   ];
 
   return (
-    <StudioShell title="Tonight" hero="/house/lum-aether-house.jpg">
+    <StudioShell title="Tonight" hero="/house/lum-hero-house.jpg">
       <p className="mb-6 max-w-xl text-[#b7b0a6]">
         Do not tour the hub. Pick a few. The primer is the map (
         {card.primer} / {PRIMER_CHAPTERS.length} gates). Degrees of light still

@@ -34,7 +34,7 @@ export default function DreamsPage() {
   const [tab, setTab] = useState<"chapters" | "night" | "checks" | "signs">("chapters");
 
   return (
-    <StudioShell title="Dreams" hero="/house/lum-aether-meditation.jpg">
+    <StudioShell title="Dreams" hero="/house/lum-hero-meditation.jpg">
       <p className="mb-4 max-w-2xl text-[#b7b0a6]">
         A staircase you walk every night. Gates in order. The last mark is
         lucid dreaming — noticing, while asleep, that you are dreaming. Sleep

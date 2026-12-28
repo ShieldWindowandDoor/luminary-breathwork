@@ -18,7 +18,7 @@ export default function PuzzlesPage() {
   const pack = SETS.find((s) => s.id === setId) ?? SETS[0];
 
   return (
-    <StudioShell title="Puzzles" hero="/house/lum-aether-memory.jpg">
+    <StudioShell title="Puzzles" hero="/house/lum-hero-memory.jpg">
       <p className="mb-4 max-w-xl text-[#b7b0a6]">
         Pattern tests: number, letter, analogy, space, logic. They are in the
         family of IQ items. They are not a licensed IQ exam, not a diagnosis,

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import StudioShell from "@/components/studio/StudioShell";
 import PathGates from "@/components/studio/PathGates";
 import HowToPlay from "@/components/studio/HowToPlay";
@@ -16,19 +15,10 @@ export default function ChristosPage() {
   const [tab, setTab] = useState<"chapters" | "watch">("chapters");
 
   return (
-    <StudioShell title="Christos" hero="/house/lum-aether-meditation.jpg">
-      <p className="mb-4 max-w-2xl text-[#b7b0a6]">
-        Chrism oil, Christos, the anointed. A knowledge path: two languages
-        (the church’s oil and the pamphlet’s spine), a map, hygiene, a watch.
-        Not a parish. Not a clinic. Not a bottle. Degrees of light live on{" "}
-        <Link href="/you" className="text-[#b4aee0]">
-          You
-        </Link>
-        . The body of restore is in{" "}
-        <Link href="/yoga" className="text-[#b4aee0]">
-          yoga
-        </Link>
-        .
+    <StudioShell title="Christos" hero="/house/lum-hero-meditation.jpg">
+      <p className="mb-4 max-w-2xl text-[#eee9e1]">
+        What “anointed” meant in Greek and Hebrew, what churches actually do
+        with chrism, and the later spine story — then a twelve-minute watch.
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
         <button
@@ -48,7 +38,7 @@ export default function ChristosPage() {
         <PathGates
           pathId="christos"
           chapters={CHRISTOS_CHAPTERS}
-          disclaimer="Not medicine, not a church, not a recipe for oil, not a claim that fluid in the spine is the Christ. Gates measure study. If you want a rite, go to a parish. If you want a doctor, go to a doctor."
+          disclaimer="Not a parish, a clinic, or a recipe."
         />
       ) : (
         <Watch />

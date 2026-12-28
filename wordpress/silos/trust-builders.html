@@ -6,38 +6,40 @@ body.right-sidebar #primary, body.left-sidebar #primary, #primary.content-area, 
 }
 .lum-silo, .lum-silo * { box-sizing: border-box; }
 .lum-silo {
-  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-  color: #eee9e1; background: #2c2a27;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #161410; background: #f6f1e8;
   width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
 }
-.lum-silo a { text-decoration: none; }
-.lum-silo a[href] { color: #b4aee0; }
+.lum-silo a { text-decoration: underline; text-underline-offset: 3px; }
+.lum-silo a[href] { color: #3d36a8; }
 .lum-silo-hero {
-  min-height: min(62vh, 560px);
+  min-height: min(52vh, 480px);
   display: flex; align-items: flex-end;
-  background-color: #2c2a27;
-  background-image: linear-gradient(180deg, rgba(44,42,39,.28) 0%, rgba(44,42,39,.55) 42%, #2c2a27 100%), url("https://raw.githubusercontent.com/ShieldWindowandDoor/luminary-breathwork/main/public/house/lum-aether-trust.jpg");
+  background-color: #161410;
+  background-image: linear-gradient(180deg, rgba(22,20,16,.2) 0%, rgba(22,20,16,.82) 100%), url("https://raw.githubusercontent.com/ShieldWindowandDoor/luminary-breathwork/main/public/house/lum-hero-trust.jpg");
   background-size: cover;
   background-position: center;
 }
-.lum-silo-wrap { width: min(760px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 80px; }
-.lum-silo-hero .lum-silo-wrap { padding: 72px 0 40px; }
-.lum-silo h1 { font-weight: 500; letter-spacing: -.03em; font-size: clamp(32px,5vw,48px); margin: 8px 0 14px; color: #eee9e1; }
-.lum-silo h2 { font-weight: 500; font-size: 22px; margin: 36px 0 12px; color: #eee9e1; }
-.lum-silo h3 { font-weight: 500; font-size: 18px; margin: 24px 0 8px; color: #eee9e1; }
-.lum-silo p, .lum-silo li { color: #b7b0a6; line-height: 1.65; font-size: 17px; }
+.lum-silo-wrap { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 80px; }
+.lum-silo-hero .lum-silo-wrap { padding: 80px 0 44px; }
+.lum-silo h1 { font-weight: 600; letter-spacing: -.03em; font-size: clamp(36px,5.5vw,52px); margin: 8px 0 14px; color: #fff; font-family: ui-sans-serif, system-ui, sans-serif; }
+.lum-silo h2 { font-weight: 650; font-size: 22px; margin: 36px 0 12px; color: #161410; font-family: ui-sans-serif, system-ui, sans-serif; }
+.lum-silo h3 { font-weight: 650; font-size: 18px; margin: 24px 0 8px; color: #161410; font-family: ui-sans-serif, system-ui, sans-serif; }
+.lum-silo p, .lum-silo li { color: #2a261f; line-height: 1.7; font-size: 18px; }
 .lum-silo ul, .lum-silo ol { padding-left: 1.2em; }
+.lum-silo-hero p { color: #f6f1e8 !important; font-family: ui-sans-serif, system-ui, sans-serif; }
 .lum-go {
-  display: inline-flex; background: #8b85d1; color: #fff !important; font-weight: 600;
-  letter-spacing: .04em; text-transform: uppercase; font-size: 13px; border-radius: 999px; padding: 14px 22px; margin-top: 8px;
+  display: inline-flex; background: #3d36a8; color: #fff !important; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase; font-size: 13px; border-radius: 8px; padding: 14px 22px; margin-top: 8px;
+  text-decoration: none !important; font-family: ui-sans-serif, system-ui, sans-serif;
 }
 </style>
 <div class="lum-silo">
   <div class="lum-silo-hero">
     <div class="lum-silo-wrap">
-      <p style="letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:700;color:#b4aee0;margin:0;">True Law</p>
+      <p style="letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:700;color:#fff;margin:0;font-family:ui-sans-serif,system-ui,sans-serif;">True Law</p>
       <h1>Trust law</h1>
-      <p style="color:#eee9e1;max-width:36em;">Trusts sit under equity, not as a separate universe. Parties, funding, and a document desk. Not legal advice.</p>
+      <p style="color:#f6f1e8;max-width:36em;font-size:19px;">Trusts sit under equity, not as a separate universe. Parties, funding, and a document desk. Not legal advice.</p>
       <p><a class="lum-go" href="https://app.luminaries.love/law/trusts?from=/trust-builders">Open Trust law in the house</a></p>
     </div>
   </div>
@@ -50,7 +52,7 @@ body.right-sidebar #primary, body.left-sidebar #primary, #primary.content-area, 
     <p>A trust is a relationship equity enforces: a settlor transfers property, a trustee holds it for a beneficiary. Parties have names. Funding is a real transfer of a real thing — a deed, an account retitled, a certificate assigned. Writing “I have a trust” on a page does not move the house.</p>
     <p>This is not a kit for hiding from courts or taxes. It is the shape of the device, in public language, with a desk in the house after you pass the funding gate. Not legal advice.</p>
 
-    <p style="margin-top:28px;">Sign in at <a href="https://app.luminaries.love/you">You</a> to keep XP and levels across every studio.</p>
+    <p style="margin-top:28px;"><a class="lum-go" href="https://app.luminaries.love/law/trusts?from=/trust-builders">Open Trust law in the house</a></p>
   </div>
 </div>
 <!-- /wp:html -->

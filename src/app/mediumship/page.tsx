@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import StudioShell from "@/components/studio/StudioShell";
 import PathGates from "@/components/studio/PathGates";
 import HowToPlay from "@/components/studio/HowToPlay";
@@ -15,15 +14,10 @@ export default function MediumshipPage() {
   const [tab, setTab] = useState<"chapters" | "sitting">("chapters");
 
   return (
-    <StudioShell title="Mediumship training" hero="/house/lum-aether-talk.jpg">
-      <p className="mb-4 max-w-2xl text-[#b7b0a6]">
-        Evidence sitting, not a show. You do not have to believe in spirits.
-        You do have to keep a protocol. Grief is in the room. Degrees of light
-        live on{" "}
-        <Link href="/you" className="text-[#b4aee0]">
-          You
-        </Link>
-        .
+    <StudioShell title="Mediumship training" hero="/house/lum-hero-conversation.jpg">
+      <p className="mb-4 max-w-2xl text-[#eee9e1]">
+        Evidence sitting: names and objects a person can confirm or deny. Then
+        an eight-minute sheet.
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
         <button

@@ -7,7 +7,7 @@ import HumanGame from "@/components/studio/HumanGame";
 export default function LiveChessPage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = use(params);
   return (
-    <StudioShell title="Live chess" hero="/house/lum-aether-chess.jpg">
+    <StudioShell title="Live chess" hero="/house/lum-hero-chess.jpg">
       <HumanGame initialCode={code} />
     </StudioShell>
   );

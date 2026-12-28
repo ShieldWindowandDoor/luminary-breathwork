@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import StudioShell from "@/components/studio/StudioShell";
 import PathGates from "@/components/studio/PathGates";
 import HowToPlay from "@/components/studio/HowToPlay";
@@ -17,22 +16,10 @@ export default function PsychicPage() {
   const [tab, setTab] = useState<"chapters" | "skills">("chapters");
 
   return (
-    <StudioShell title="Psychic training" hero="/house/lum-aether-esp.jpg">
-      <p className="mb-4 max-w-2xl text-[#b7b0a6]">
-        Esoteric chapters, then clairvoyant drills with a reveal. Not a diploma
-        of powers. Hits are scored against chance. Degrees of light live on{" "}
-        <Link href="/you" className="text-[#b4aee0]">
-          You
-        </Link>
-        . Machine guesses are in{" "}
-        <Link href="/esp" className="text-[#b4aee0]">
-          ESP
-        </Link>
-        . The nightly lucid path is{" "}
-        <Link href="/dreams" className="text-[#b4aee0]">
-          Dreams
-        </Link>
-        .
+    <StudioShell title="Psychic training" hero="/house/lum-hero-esp.jpg">
+      <p className="mb-4 max-w-2xl text-[#eee9e1]">
+        Short lessons, then guess color, shape, or number. Hits against chance.
+        Machine-style cards live in ESP.
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
         <button

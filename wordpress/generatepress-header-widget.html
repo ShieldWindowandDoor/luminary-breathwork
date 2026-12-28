@@ -18,8 +18,8 @@
 
 <style>
 .site-header {
-  background: #2c2a27 !important;
-  border-bottom: 1px solid #524e48 !important;
+  background: #f6f1e8 !important;
+  border-bottom: 1px solid #d9d0c0 !important;
   position: sticky;
   top: 0;
   z-index: 200;
@@ -60,7 +60,7 @@
 .lum-head, .lum-head * { box-sizing: border-box; }
 .lum-head {
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-  color: #eee9e1;
+  color: #161410;
 }
 .lum-head a { text-decoration: none; }
 .lum-head-inner {
@@ -74,13 +74,13 @@
 }
 .lum-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  background: #8b85d1; color: #fff !important;
-  font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 13px;
-  border-radius: 999px; padding: 12px 18px;
+  background: #3d36a8; color: #fff !important;
+  font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: 13px;
+  border-radius: 8px; padding: 12px 18px;
 }
-.lum-btn:hover { background: #7a74c4; color: #fff !important; }
+.lum-btn:hover { background: #322c8f; color: #fff !important; }
 .lum-brand {
-  display: flex; align-items: center; gap: 10px; color: #eee9e1 !important; flex-shrink: 0;
+  display: flex; align-items: center; gap: 10px; color: #161410 !important; flex-shrink: 0;
 }
 .lum-brand strong { font-size: 16px; font-weight: 650; letter-spacing: .01em; }
 .lum-mark {
@@ -91,9 +91,9 @@
 .lum-burger {
   margin-left: auto;
   width: 42px; height: 42px; border-radius: 10px;
-  border: 1px solid #524e48;
+  border: 1px solid #d9d0c0;
   display: inline-flex; align-items: center; justify-content: center; flex-direction: column; gap: 5px;
-  cursor: pointer; color: #eee9e1; background: #3a3733;
+  cursor: pointer; color: #161410; background: #fff;
 }
 .lum-burger span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
 .lum-nav { display: none; flex: 1; align-items: stretch; }
@@ -104,23 +104,23 @@
 .lum-nav-list > li, .lum-drop { position: relative; }
 .lum-top {
   display: inline-flex; align-items: center; gap: 6px;
-  color: #d6d0c6 !important; font-weight: 600; font-size: 14px;
+  color: #3a342c !important; font-weight: 600; font-size: 14px;
   padding: 8px 12px; border-radius: 999px; background: transparent; border: 0; cursor: pointer;
   font-family: inherit; list-style: none;
 }
 .lum-top::-webkit-details-marker { display: none; }
 .lum-top:hover, .lum-drop:hover > .lum-top, .lum-drop:focus-within > .lum-top {
-  background: #3a3733; color: #eee9e1 !important;
+  background: #fff; color: #161410 !important;
 }
 .lum-mega {
   display: none;
   position: absolute; top: calc(100% + 8px); left: 0;
   min-width: min(680px, 86vw);
-  background: #3a3733;
-  border: 1px solid #524e48;
-  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #d9d0c0;
+  border-radius: 12px;
   padding: 20px;
-  box-shadow: 0 16px 40px rgba(0,0,0,.28);
+  box-shadow: 0 16px 40px rgba(22,20,16,.12);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px 24px;
   z-index: 90;
@@ -130,15 +130,15 @@
 .lum-drop:hover > .lum-mega,
 .lum-drop:focus-within > .lum-mega { display: grid; }
 .lum-mega a {
-  display: block; color: #eee9e1 !important; font-size: 14px; padding: 7px 0; line-height: 1.35;
+  display: block; color: #161410 !important; font-size: 14px; padding: 7px 0; line-height: 1.35;
 }
-.lum-mega a:hover { color: #b4aee0 !important; }
+.lum-mega a:hover { color: #3d36a8 !important; }
 .lum-mega small {
-  display: block; color: #b7b0a6; font-size: 12px; font-weight: 400; margin-top: 2px;
+  display: block; color: #5c564c; font-size: 12px; font-weight: 400; margin-top: 2px;
 }
 .lum-mega-label {
   grid-column: 1 / -1;
-  letter-spacing: .18em; text-transform: uppercase; font-size: 11px; font-weight: 700; color: #b4aee0;
+  letter-spacing: .18em; text-transform: uppercase; font-size: 11px; font-weight: 700; color: #3d36a8;
   margin: 4px 0 2px;
 }
 .lum-head-cta { flex-shrink: 0; padding: 10px 16px; font-size: 12px; }
@@ -147,7 +147,7 @@
   .lum-nav-toggle:checked ~ .lum-nav { display: block; }
   .lum-nav {
     position: absolute; left: 0; right: 0; top: 100%;
-    background: #2c2a27; border-bottom: 1px solid #524e48;
+    background: #f6f1e8; border-bottom: 1px solid #d9d0c0;
     padding: 8px 20px 24px; max-height: min(78vh, 720px); overflow: auto;
   }
   .lum-nav-list { flex-direction: column; align-items: stretch; }
@@ -172,7 +172,7 @@
   <div class="lum-head-inner">
     <a class="lum-brand" href="https://luminaries.love/">
       <span class="lum-mark">
-        <img src="https://raw.githubusercontent.com/ShieldWindowandDoor/luminary-breathwork/main/public/house/lum-aether-mark.jpg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:999px;object-fit:cover;display:block;">
+        <img src="https://raw.githubusercontent.com/ShieldWindowandDoor/luminary-breathwork/main/public/house/lum-mark-lantern.jpg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:999px;object-fit:cover;display:block;">
       </span>
       <strong>Luminaries</strong>
     </a>
@@ -184,29 +184,35 @@
           <details class="lum-drop">
             <summary class="lum-top">Rooms</summary>
             <div class="lum-mega">
-              <p class="lum-mega-label">Open now</p>
-              <a href="https://luminaries.love/breathwork/">Breathwork<small>Read, then open the house</small></a>
-              <a href="https://luminaries.love/memory/">Memory<small>Read, then open the house</small></a>
-              <a href="https://luminaries.love/chess/">Chess<small>Read, then open the house</small></a>
-              <a href="https://luminaries.love/esp/">ESP practice<small>Read, then open the house</small></a>
-              <a href="https://luminaries.love/reaction/">Reaction<small>Read, then open the house</small></a>
-              <a href="https://luminaries.love/meditation/">Meditation<small>Arrive, stay, note</small></a>
-              <a href="https://luminaries.love/yoga/">Yoga<small>Max holds, sequence, badges</small></a>
-              <a href="https://luminaries.love/conversation/">Conversation<small>Ask, sell, boundaries</small></a>
-              <p class="lum-mega-label">Inner</p>
-              <a href="https://luminaries.love/psychic/">Psychic training<small>Chapters and clairvoyant drills</small></a>
-              <a href="https://luminaries.love/mediumship/">Mediumship<small>Evidence sitting, not a show</small></a>
-              <a href="https://luminaries.love/christos/">Christos<small>Chrism oil, a watch, not a bottle</small></a>
-              <a href="https://luminaries.love/dreams/">Dreams<small>Nightly path to lucid</small></a>
-              <a href="https://luminaries.love/puzzles/">Puzzles<small>Pattern test, not a licensed IQ</small></a>
-              <a href="https://luminaries.love/primer/">House primer<small>How the house works</small></a>
+              <p class="lum-mega-label">Body</p>
+              <a href="https://luminaries.love/breathwork/">Breathwork<small>Rhythm, holds, tests</small></a>
+              <a href="https://luminaries.love/yoga/">Yoga<small>Holds, sequences, Sanskrit</small></a>
+              <p class="lum-mega-label">Mind</p>
+              <a href="https://luminaries.love/primer/">Start here<small>How the rooms fit</small></a>
+              <a href="https://luminaries.love/meditation/">Meditation<small>A timer and a sit log</small></a>
               <a href="https://luminaries.love/attention/">Attention<small>One object, five facts</small></a>
-              <a href="https://luminaries.love/tonight/">Tonight<small>The short list</small></a>
-              <p class="lum-mega-label">Will</p>
-              <a href="https://luminaries.love/law/">Law<small>Common law, equity, trusts</small></a>
-              <a href="https://luminaries.love/trust-builders/">Trust law<small>A branch of equity</small></a>
+              <a href="https://luminaries.love/memory/">Memory<small>Numbers, names, grids</small></a>
+              <a href="https://luminaries.love/loci/">Memory palace<small>A place as a shelf</small></a>
+              <a href="https://luminaries.love/puzzles/">Puzzles<small>Two pattern sets</small></a>
+              <a href="https://luminaries.love/reaction/">Reaction<small>Wait, tap, milliseconds</small></a>
+              <a href="https://luminaries.love/chess/">Chess<small>Then a game with the board gone</small></a>
+              <a href="https://luminaries.love/esp/">ESP practice<small>Guess vs chance</small></a>
+              <p class="lum-mega-label">Inner</p>
+              <a href="https://luminaries.love/psychic/">Psychic training<small>Chapters, then drills</small></a>
+              <a href="https://luminaries.love/mediumship/">Mediumship<small>Evidence, not a show</small></a>
+              <a href="https://luminaries.love/christos/">Christos<small>The word, the church, the map</small></a>
+              <a href="https://luminaries.love/dreams/">Dreams<small>Nightly path to lucid</small></a>
+              <p class="lum-mega-label">True Law</p>
+              <a href="https://luminaries.love/law/">Law<small>Gates, not a lawyer</small></a>
+              <a href="https://luminaries.love/common-law/">Common law<small>Holdings, not slogans</small></a>
+              <a href="https://luminaries.love/equity/">Equity<small>Wider than trusts</small></a>
+              <a href="https://luminaries.love/trust-builders/">Trust law<small>Parties and funding</small></a>
+              <p class="lum-mega-label">Speech</p>
+              <a href="https://luminaries.love/conversation/">Conversation<small>Ask, listen, repair</small></a>
               <p class="lum-mega-label">Play</p>
-              <a href="https://app.luminaries.love/">Enter the house<small>Login, XP, every trainer</small></a>
+              <a href="https://app.luminaries.love/">Enter the house<small>Login, XP, every room</small></a>
+              <a href="https://app.luminaries.love/you">You<small>Degrees of light</small></a>
+              <a href="https://app.luminaries.love/board">Board<small>Honor scores</small></a>
             </div>
           </details>
         </li>

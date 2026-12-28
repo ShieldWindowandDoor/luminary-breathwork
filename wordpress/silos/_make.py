@@ -9,7 +9,7 @@ PAGES = [
         "file": "memory.html",
         "kicker": "Mind",
         "title": "Memory training",
-        "hero": "lum-aether-memory.jpg",
+        "hero": "lum-hero-memory.jpg",
         "blurb": "Numbers, names with photos, word lists, and a growing grid. Read here. Practice in the house so your scores and XP stay on one account.",
         "path": "/memory",
         "cta": "Open Memory in the house",
@@ -23,7 +23,7 @@ PAGES = [
         "file": "chess.html",
         "kicker": "Mind",
         "title": "Chess",
-        "hero": "lum-aether-chess.jpg",
+        "hero": "lum-hero-chess.jpg",
         "blurb": "Most blind-chess apps leave the pieces on the board. You get faster at clicking, not at seeing. This silo is the map. The path lives in the house: coordinates, piece rays, a spoken game, then a real game with the board gone.",
         "path": "/chess",
         "cta": "Open the blind path",
@@ -37,7 +37,7 @@ PAGES = [
         "file": "esp.html",
         "kicker": "Mind",
         "title": "ESP practice",
-        "hero": "lum-aether-esp.jpg",
+        "hero": "lum-hero-esp.jpg",
         "blurb": "Zener cards, four boxes, sealed impressions. Scored against chance. Articles and notes can grow here; the drill is in the house.",
         "path": "/esp",
         "cta": "Open ESP in the house",
@@ -51,7 +51,7 @@ PAGES = [
         "file": "reaction.html",
         "kicker": "Mind",
         "title": "Reaction time",
-        "hero": "lum-aether-reaction.jpg",
+        "hero": "lum-hero-reaction.jpg",
         "blurb": "Wait for the flash. Tap. See milliseconds. Guides and science notes belong on this site; the pad is in the house.",
         "path": "/reaction",
         "cta": "Open Reaction in the house",
@@ -65,7 +65,7 @@ PAGES = [
         "file": "law.html",
         "kicker": "True Law",
         "title": "Law",
-        "hero": "lum-aether-law.jpg",
+        "hero": "lum-hero-law.jpg",
         "blurb": "Public rules you can cite. Common law, equity, trust law, procedure, contracts, and property. Equity is not another word for trusts — trusts are equity’s most famous child. Not legal advice.",
         "path": "/law",
         "cta": "Open Law in the house",
@@ -79,7 +79,7 @@ PAGES = [
         "file": "free-law.html",
         "kicker": "True Law",
         "title": "Law",
-        "hero": "lum-aether-law.jpg",
+        "hero": "lum-hero-law.jpg",
         "blurb": "This slug used to be called Free Law. The room is Law now. Same literacy path. Not legal advice.",
         "path": "/law",
         "cta": "Open Law in the house",
@@ -93,7 +93,7 @@ PAGES = [
         "file": "trust-builders.html",
         "kicker": "True Law",
         "title": "Trust law",
-        "hero": "lum-aether-trust.jpg",
+        "hero": "lum-hero-trust.jpg",
         "blurb": "Trusts sit under equity, not as a separate universe. Parties, funding, and a document desk. Not legal advice.",
         "path": "/law/trusts",
         "cta": "Open Trust law in the house",
@@ -107,7 +107,7 @@ PAGES = [
         "file": "common-law.html",
         "kicker": "True Law",
         "title": "Common law",
-        "hero": "lum-aether-law.jpg",
+        "hero": "lum-hero-law.jpg",
         "blurb": "Judge-made principle, precedent, holdings tied to facts. Public and written. Not a membership that opts you out of statutes.",
         "path": "/law/common",
         "cta": "Open common law in the house",
@@ -121,7 +121,7 @@ PAGES = [
         "file": "equity.html",
         "kicker": "True Law",
         "title": "Equity",
-        "hero": "lum-aether-trust.jpg",
+        "hero": "lum-hero-trust.jpg",
         "blurb": "Conscience courts: injunctions, specific performance, and the home of the trust. Wider than trust law.",
         "path": "/law/equity",
         "cta": "Open equity in the house",
@@ -135,7 +135,7 @@ PAGES = [
         "file": "breathwork.html",
         "kicker": "Body",
         "title": "Breathwork",
-        "hero": "lum-aether-breath.jpg",
+        "hero": "lum-hero-breathwork.jpg",
         "blurb": "Rhythm, holds, tests, and the record of your practice. This page ranks and explains. The studio itself is in the house.",
         "path": "/breathwork",
         "cta": "Open breathwork in the house",
@@ -149,7 +149,7 @@ PAGES = [
         "file": "meditation.html",
         "kicker": "Mind",
         "title": "Meditation",
-        "hero": "lum-aether-meditation.jpg",
+        "hero": "lum-hero-meditation.jpg",
         "blurb": "Arrive, stay, note. A timer with a bell — not a course, not a voice in your ear. The sit is in the house.",
         "path": "/meditation",
         "cta": "Open a sit",
@@ -163,7 +163,7 @@ PAGES = [
         "file": "yoga.html",
         "kicker": "Body",
         "title": "Yoga",
-        "hero": "lum-aether-yoga.jpg",
+        "hero": "lum-hero-yoga.jpg",
         "blurb": "A short sequence, then a max-hold clock per pose. Personal bests, badges, XP. Stop if anything hurts. Not a studio class.",
         "path": "/yoga",
         "cta": "Open yoga holds",
@@ -177,7 +177,7 @@ PAGES = [
         "file": "conversation.html",
         "kicker": "Speech",
         "title": "Conversation",
-        "hero": "lum-aether-talk.jpg",
+        "hero": "lum-hero-conversation.jpg",
         "blurb": "Sixty seconds out loud. Asking, selling, boundaries, listening, repair. A path of speech. Not a personality test.",
         "path": "/persuasion",
         "cta": "Open conversation",
@@ -191,7 +191,7 @@ PAGES = [
         "file": "psychic.html",
         "kicker": "Inner",
         "title": "Psychic training",
-        "hero": "lum-aether-esp.jpg",
+        "hero": "lum-hero-esp.jpg",
         "blurb": "Esoteric chapters — hygiene, clairvoyance, correspondence, ethics — then drills scored against chance. Not a diploma of powers. Light is raised on You.",
         "path": "/psychic",
         "cta": "Open psychic training",
@@ -205,7 +205,7 @@ PAGES = [
         "file": "mediumship.html",
         "kicker": "Inner",
         "title": "Mediumship training",
-        "hero": "lum-aether-talk.jpg",
+        "hero": "lum-hero-conversation.jpg",
         "blurb": "Evidence sittings. You do not have to believe in spirits. You do have to keep a protocol. Grief is in the room. Not a show.",
         "path": "/mediumship",
         "cta": "Open mediumship",
@@ -219,21 +219,21 @@ PAGES = [
         "file": "christos.html",
         "kicker": "Inner",
         "title": "Christos",
-        "hero": "lum-aether-meditation.jpg",
-        "blurb": "Chrism oil and Christos activation as study: the church’s anointing and the pamphlet’s spine. A twelve-minute watch. Not a parish, not a clinic, not a bottle.",
+        "hero": "lum-hero-meditation.jpg",
+        "blurb": "What “anointed” meant in Greek and Hebrew, how churches use chrism, and the later spine story — then a twelve-minute watch.",
         "path": "/christos",
         "cta": "Open Christos",
         "points": [
-            "Gated chapters on two chrisms, the map, hygiene, ethics",
-            "A watch: I am not making oil. I am keeping watch.",
-            "Light is raised on You",
+            "The word, the temple and the churches, Gospel of Philip",
+            "Indian channel map vs modern overlay",
+            "A watch you can log",
         ],
     },
     {
         "file": "dreams.html",
         "kicker": "Inner",
         "title": "Dreams",
-        "hero": "lum-aether-meditation.jpg",
+        "hero": "lum-hero-meditation.jpg",
         "blurb": "A nightly staircase. Gates in order. The last mark is lucid dreaming — noticing, while asleep, that you are dreaming. Sleep first. Not a clinic.",
         "path": "/dreams",
         "cta": "Open the dream path",
@@ -247,7 +247,7 @@ PAGES = [
         "file": "puzzles.html",
         "kicker": "Mind",
         "title": "Puzzles",
-        "hero": "lum-aether-memory.jpg",
+        "hero": "lum-hero-memory.jpg",
         "blurb": "Two pattern sets in the family of IQ items. Not a licensed exam, not a diagnosis. Finishing a set writes XP toward your degree of light.",
         "path": "/puzzles",
         "cta": "Open the puzzle sets",
@@ -261,7 +261,7 @@ PAGES = [
         "file": "primer.html",
         "kicker": "Mind",
         "title": "House primer",
-        "hero": "lum-aether-house.jpg",
+        "hero": "lum-hero-house.jpg",
         "blurb": "How the house works, in order. One login. Rooms for body, mind, inner work, law, and speech. Then go practice.",
         "path": "/primer",
         "cta": "Open the primer",
@@ -275,7 +275,7 @@ PAGES = [
         "file": "attention.html",
         "kicker": "Mind",
         "title": "Attention",
-        "hero": "lum-aether-meditation.jpg",
+        "hero": "lum-hero-meditation.jpg",
         "blurb": "Look at one ordinary thing for a minute. Write five facts a stranger could check. Not a vision school. Not surveillance.",
         "path": "/attention",
         "cta": "Open Attention",
@@ -289,7 +289,7 @@ PAGES = [
         "file": "loci.html",
         "kicker": "Mind",
         "title": "Memory palace",
-        "hero": "lum-aether-memory.jpg",
+        "hero": "lum-hero-memory.jpg",
         "blurb": "A place you know, used as a shelf. Walk ten stops, hide the images, recall. Not a cosmic map.",
         "path": "/loci",
         "cta": "Open the palace",
@@ -303,7 +303,7 @@ PAGES = [
         "file": "tonight.html",
         "kicker": "Mind",
         "title": "Tonight",
-        "hero": "lum-aether-house.jpg",
+        "hero": "lum-hero-house.jpg",
         "blurb": "The short list. Evening sentence, morning line, a sit, one object, one spoken minute. Do not tour the hub.",
         "path": "/tonight",
         "cta": "Open Tonight",
@@ -410,9 +410,8 @@ ARTICLES = {
     <p>You do not have to believe in spirits. You do have to close the sitting, keep a log, and refuse to guess a death. Grief is the floor. The house board is honor, not a prize for fake hits.</p>
 """,
     "christos.html": """
-    <h2>Anointed, as a word</h2>
-    <p>Christos means anointed. Chrism is oil a church consecrates. A later esoteric stream used the same words for a story about oil in the spine. This silo teaches both languages, then sends you to sit. It does not manufacture oil, override a doctor, or replace a parish.</p>
-    <p>The house path has gates and a twelve-minute watch. Yoga’s restore grouping — child, legs-up, happy baby — is the body of not hunting a vision. Degrees of light live on You.</p>
+    <h2>The word, then the rite, then the map</h2>
+    <p>Christos is Greek for anointed. Mashiach is the Hebrew title the Septuagint rendered that way. Churches still put consecrated oil on skin. A later English pamphlet literature laid yoga channels onto that vocabulary until “oil” meant a rise in the spine. The house course keeps those three things separate, then offers a sit.</p>
 """,
     "dreams.html": """
     <h2>Every night</h2>
@@ -475,38 +474,40 @@ body.right-sidebar #primary, body.left-sidebar #primary, #primary.content-area, 
 }}
 .lum-silo, .lum-silo * {{ box-sizing: border-box; }}
 .lum-silo {{
-  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-  color: #eee9e1; background: #2c2a27;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #161410; background: #f6f1e8;
   width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
 }}
-.lum-silo a {{ text-decoration: none; }}
-.lum-silo a[href] {{ color: #b4aee0; }}
+.lum-silo a {{ text-decoration: underline; text-underline-offset: 3px; }}
+.lum-silo a[href] {{ color: #3d36a8; }}
 .lum-silo-hero {{
-  min-height: min(62vh, 560px);
+  min-height: min(52vh, 480px);
   display: flex; align-items: flex-end;
-  background-color: #2c2a27;
-  background-image: linear-gradient(180deg, rgba(44,42,39,.28) 0%, rgba(44,42,39,.55) 42%, #2c2a27 100%), url("{hero}");
+  background-color: #161410;
+  background-image: linear-gradient(180deg, rgba(22,20,16,.2) 0%, rgba(22,20,16,.82) 100%), url("{hero}");
   background-size: cover;
   background-position: center;
 }}
-.lum-silo-wrap {{ width: min(760px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 80px; }}
-.lum-silo-hero .lum-silo-wrap {{ padding: 72px 0 40px; }}
-.lum-silo h1 {{ font-weight: 500; letter-spacing: -.03em; font-size: clamp(32px,5vw,48px); margin: 8px 0 14px; color: #eee9e1; }}
-.lum-silo h2 {{ font-weight: 500; font-size: 22px; margin: 36px 0 12px; color: #eee9e1; }}
-.lum-silo h3 {{ font-weight: 500; font-size: 18px; margin: 24px 0 8px; color: #eee9e1; }}
-.lum-silo p, .lum-silo li {{ color: #b7b0a6; line-height: 1.65; font-size: 17px; }}
+.lum-silo-wrap {{ width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 80px; }}
+.lum-silo-hero .lum-silo-wrap {{ padding: 80px 0 44px; }}
+.lum-silo h1 {{ font-weight: 600; letter-spacing: -.03em; font-size: clamp(36px,5.5vw,52px); margin: 8px 0 14px; color: #fff; font-family: ui-sans-serif, system-ui, sans-serif; }}
+.lum-silo h2 {{ font-weight: 650; font-size: 22px; margin: 36px 0 12px; color: #161410; font-family: ui-sans-serif, system-ui, sans-serif; }}
+.lum-silo h3 {{ font-weight: 650; font-size: 18px; margin: 24px 0 8px; color: #161410; font-family: ui-sans-serif, system-ui, sans-serif; }}
+.lum-silo p, .lum-silo li {{ color: #2a261f; line-height: 1.7; font-size: 18px; }}
 .lum-silo ul, .lum-silo ol {{ padding-left: 1.2em; }}
+.lum-silo-hero p {{ color: #f6f1e8 !important; font-family: ui-sans-serif, system-ui, sans-serif; }}
 .lum-go {{
-  display: inline-flex; background: #8b85d1; color: #fff !important; font-weight: 600;
-  letter-spacing: .04em; text-transform: uppercase; font-size: 13px; border-radius: 999px; padding: 14px 22px; margin-top: 8px;
+  display: inline-flex; background: #3d36a8; color: #fff !important; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase; font-size: 13px; border-radius: 8px; padding: 14px 22px; margin-top: 8px;
+  text-decoration: none !important; font-family: ui-sans-serif, system-ui, sans-serif;
 }}
 </style>
 <div class="lum-silo">
   <div class="lum-silo-hero">
     <div class="lum-silo-wrap">
-      <p style="letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:700;color:#b4aee0;margin:0;">{p["kicker"]}</p>
+      <p style="letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:700;color:#fff;margin:0;font-family:ui-sans-serif,system-ui,sans-serif;">{p["kicker"]}</p>
       <h1>{p["title"]}</h1>
-      <p style="color:#eee9e1;max-width:36em;">{p["blurb"]}</p>
+      <p style="color:#f6f1e8;max-width:36em;font-size:19px;">{p["blurb"]}</p>
       <p><a class="lum-go" href="{href}">{p["cta"]}</a></p>
     </div>
   </div>
@@ -515,7 +516,7 @@ body.right-sidebar #primary, body.left-sidebar #primary, #primary.content-area, 
     <ul>{items}</ul>
     {extra}
     {article}
-    <p style="margin-top:28px;">Sign in at <a href="{APP}/you">You</a> to keep XP and levels across every studio.</p>
+    <p style="margin-top:28px;"><a class="lum-go" href="{href}">{p["cta"]}</a></p>
   </div>
 </div>
 <!-- /wp:html -->

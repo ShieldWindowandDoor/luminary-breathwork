@@ -40,7 +40,7 @@ export default function YouPage() {
   }, []);
 
   return (
-    <StudioShell title="You" hero="/house/lum-aether-house.jpg">
+    <StudioShell title="You" hero="/house/lum-hero-house.jpg">
       <p className="mb-6 max-w-xl text-[#b7b0a6]">
         This is the profile. Sign in once. The degree of light is how far the
         house thinks you have walked — 100 XP a degree, Ember through Crown.

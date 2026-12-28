@@ -11,9 +11,9 @@ export type Studio = {
 export const STUDIOS: Studio[] = [
   {
     href: "/primer",
-    title: "House primer",
+    title: "Start here",
     kicker: "Mind",
-    blurb: "How the house works. Gates, then go practice.",
+    blurb: "One login. Rooms. How light is counted. Then go practice.",
     status: "live",
   },
   {
@@ -21,13 +21,6 @@ export const STUDIOS: Studio[] = [
     title: "Breathwork",
     kicker: "Body",
     blurb: "Rhythm, holds, tests, and the record of your practice.",
-    status: "live",
-  },
-  {
-    href: "/tonight",
-    title: "Tonight",
-    kicker: "Mind",
-    blurb: "The short list: sentence, sit, one object, one spoken minute.",
     status: "live",
   },
   {
@@ -140,6 +133,13 @@ export const STUDIOS: Studio[] = [
     title: "Conversation",
     kicker: "Speech",
     blurb: "Ask, sell, boundaries, listen, repair. Out loud. Sixty seconds. A path of speech.",
+    status: "live",
+  },
+  {
+    href: "/library",
+    title: "Stacks",
+    kicker: "Library",
+    blurb: "Public-domain PDFs: psychic, mediumship, telepathy, chi, plasma, esoteric, and law.",
     status: "live",
   },
 ];

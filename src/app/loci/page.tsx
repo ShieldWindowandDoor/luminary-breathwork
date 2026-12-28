@@ -14,7 +14,7 @@ export default function LociPage() {
   const [tab, setTab] = useState<"walk" | "chapters">("walk");
 
   return (
-    <StudioShell title="Memory palace" hero="/house/lum-aether-memory.jpg">
+    <StudioShell title="Memory palace" hero="/house/lum-hero-memory.jpg">
       <p className="mb-4 max-w-2xl text-[#b7b0a6]">
         A place you know, used as a shelf. Span and names live in{" "}
         <Link href="/memory" className="text-[#b4aee0]">

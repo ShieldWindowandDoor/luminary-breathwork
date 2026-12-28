@@ -18,7 +18,7 @@ export default function ConversationPage() {
   const [tab, setTab] = useState<"speak" | "chapters" | "log">("speak");
 
   return (
-    <StudioShell title="Conversation" hero="/house/lum-aether-talk.jpg">
+    <StudioShell title="Conversation" hero="/house/lum-hero-conversation.jpg">
       <p className="mb-4 max-w-xl text-[#b7b0a6]">
         Out loud, to an empty room or a person who agreed to hear you. Sixty
         seconds. No scoring of charm. Asking, selling, boundaries, listening,

@@ -74,7 +74,7 @@ export default function MeditationPage() {
             : "Sit";
 
   return (
-    <StudioShell title="Meditation" hero="/house/lum-aether-meditation.jpg">
+    <StudioShell title="Meditation" hero="/house/lum-hero-meditation.jpg">
       <p className="mb-4 max-w-xl text-[#b7b0a6]">
         Three beats: arrive, stay, note. No course, no voiceover. A bell at the
         end. A longer watch with a sentence lives in{" "}

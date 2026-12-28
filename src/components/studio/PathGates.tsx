@@ -12,7 +12,7 @@ export default function PathGates({
 }: {
   pathId: string;
   chapters: Chapter[];
-  disclaimer: string;
+  disclaimer?: string;
 }) {
   const [tick, setTick] = useState(0);
   const progress = useMemo(() => {
@@ -70,24 +70,25 @@ export default function PathGates({
         })}
       </aside>
       <section className="space-y-6">
-        <p className="rounded-2xl border border-[#8a6230] bg-[#3a3733] px-4 py-3 text-sm">
-          {disclaimer}
-        </p>
+        {disclaimer ? (
+          <p className="text-xs leading-relaxed text-[#8a847c]">{disclaimer}</p>
+        ) : null}
         {chapter && unlocked ? (
           <>
-            <article className="space-y-3 rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
+            <article className="space-y-4 rounded-3xl border border-[#524e48] bg-[#3a3733] p-6 md:p-8">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#b4aee0]">
                 {chapter.minutes} min
               </p>
-              <h2 className="text-3xl font-medium">{chapter.title}</h2>
+              <h2 className="text-3xl font-medium text-[#eee9e1]">{chapter.title}</h2>
               {chapter.lesson.map((p) => (
-                <p key={p.slice(0, 48)} className="leading-relaxed text-[#b7b0a6]">
+                <p key={p.slice(0, 48)} className="text-base leading-7 text-[#eee9e1]">
                   {p}
                 </p>
               ))}
             </article>
             <article className="space-y-4 rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
-              <h3 className="text-xl font-medium">Gate</h3>
+              <h3 className="text-xl font-medium">Check</h3>
+              <p className="text-sm text-[#b7b0a6]">Two questions on what you just read.</p>
               {chapter.quiz.map((q) => (
                 <fieldset key={q.id} className="space-y-2">
                   <legend className="font-medium">{q.prompt}</legend>

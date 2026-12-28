@@ -1,11 +1,11 @@
 /* GENERATEPRESS — Appearance → Customize → Additional CSS
-   Dusk (warm charcoal, cream type). Hides the “Home” title and GP footer.
+   Paper catalog: cream page, ink type. Hide Home title and GP footer.
 */
 
 html,
 body {
-  background-color: #2c2a27;
-  color: #eee9e1;
+  background-color: #f6f1e8 !important;
+  color: #161410 !important;
 }
 
 .entry-header,
@@ -27,15 +27,13 @@ h1.entry-title {
 }
 
 .inside-article,
-.separate-containers .inside-article {
-  background-color: #2c2a27 !important;
-  box-shadow: none !important;
-}
-
+.separate-containers .inside-article,
 .site-main,
 #primary,
 .content-area {
-  background-color: #2c2a27 !important;
+  background-color: #f6f1e8 !important;
+  box-shadow: none !important;
+  color: #161410 !important;
 }
 
 .site-footer,
@@ -46,7 +44,6 @@ h1.entry-title {
   display: none !important;
 }
 
-/* Full-width pages: drop the GeneratePress sidebar. */
 #right-sidebar,
 #left-sidebar,
 #secondary,
@@ -84,7 +81,6 @@ body.both-sidebars #primary,
   padding-right: 0 !important;
 }
 
-/* Kill leftover GeneratePress primary menu (Sample Page, auto page list). */
 .main-navigation,
 #site-navigation,
 .menu-toggle,

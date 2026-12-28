@@ -74,7 +74,7 @@ export default function ReactionPage() {
     : null;
 
   return (
-    <StudioShell title="Reaction" hero="/house/lum-aether-reaction.jpg">
+    <StudioShell title="Reaction" hero="/house/lum-hero-reaction.jpg">
       <p className="mb-4 text-[#b7b0a6]">
         Wait for green. Click or tap. Early clicks count as a false start.
       </p>

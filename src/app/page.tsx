@@ -20,9 +20,9 @@ const LIVE = [
   "/dreams",
   "/puzzles",
   "/primer",
-  "/tonight",
   "/attention",
   "/loci",
+  "/library",
 ];
 
 export default function StudioHubPage() {
@@ -32,9 +32,9 @@ export default function StudioHubPage() {
         <img
           src={HOUSE_HERO}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover contrast-125 brightness-110"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#2c2a27]/35 via-[#2c2a27]/72 to-[#2c2a27]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-[#1a1816]/70 to-[#2c2a27]" />
         <div className="relative mx-auto max-w-5xl px-4 pb-12 pt-16 md:pt-24">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b4aee0]">
             Luminaries
@@ -46,8 +46,7 @@ export default function StudioHubPage() {
             </h1>
           </div>
           <p className="mt-4 max-w-xl text-lg text-[#eee9e1]">
-            Sign in once. Practice in the rooms. Degrees of light live on You —
-            Ember through Crown. The public site is for reading and search.
+            Sign in. Pick a room. Practice.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             <Link
@@ -66,7 +65,7 @@ export default function StudioHubPage() {
         </div>
       </section>
       <div className="mx-auto max-w-5xl px-4 pb-16">
-        {["Body", "Mind", "Inner", "True Law", "Speech"].map((wing) => {
+        {["Body", "Mind", "Inner", "True Law", "Speech", "Library"].map((wing) => {
           const rooms = STUDIOS.filter(
             (studio) => LIVE.includes(studio.href) && studio.kicker === wing
           );
@@ -86,7 +85,7 @@ export default function StudioHubPage() {
                     <img
                       src={studioArt(studio.href)}
                       alt=""
-                      className="h-36 w-full object-cover"
+                      className="h-40 w-full object-cover contrast-125 brightness-110"
                     />
                     <div className="p-5">
                       <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#b4aee0]">

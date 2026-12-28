@@ -17,8 +17,12 @@ export default function StudioShell({
       <header className="relative overflow-hidden border-b border-[#524e48] bg-[#2c2a27]">
         {hero && (
           <div className="pointer-events-none absolute inset-0">
-            <img src={hero} alt="" className="h-full w-full object-cover opacity-45" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#2c2a27] via-[#2c2a27]/80 to-[#2c2a27]/55" />
+            <img
+              src={hero}
+              alt=""
+              className="h-full w-full object-cover contrast-125 brightness-110"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#1a1816] via-[#1a1816]/85 to-[#1a1816]/40" />
           </div>
         )}
         <div className="relative mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">

@@ -5,7 +5,7 @@ import EspApp from "@/components/studio/EspApp";
 
 export default function EspPage() {
   return (
-    <StudioShell title="ESP practice" hero="/house/lum-aether-esp.jpg">
+    <StudioShell title="ESP practice" hero="/house/lum-hero-esp.jpg">
       <EspApp />
     </StudioShell>
   );

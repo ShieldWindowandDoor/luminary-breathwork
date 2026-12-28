@@ -20,8 +20,8 @@ export default async function LawBranchPage({
       title={meta.title}
       hero={
         meta.id === "trusts" || meta.id === "equity"
-          ? "/house/lum-aether-trust.jpg"
-          : "/house/lum-aether-law.jpg"
+          ? "/house/lum-hero-trust.jpg"
+          : "/house/lum-hero-law.jpg"
       }
     >
       <p className="mb-6 max-w-2xl text-[#b7b0a6]">{meta.blurb}</p>
