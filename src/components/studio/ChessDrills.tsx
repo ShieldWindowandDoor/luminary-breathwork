@@ -275,7 +275,7 @@ export default function ChessDrills() {
         </div>
       )}
 
-      {mode === "find" && <ChessFindDrill best={bests.find} />}
+      {mode === "find" && <ChessFindDrill best={(bests ?? loadBests()).find} />}
       {mode === "rebuild" && (
         <ChessRebuild
           onScored={(ok) => {
