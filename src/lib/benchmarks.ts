@@ -5,27 +5,27 @@ export interface Band {
 }
 
 export const BOLT_BANDS: Band[] = [
-  { label: "Developing", min: 0, rank: 1 },
-  { label: "Functional", min: 20, rank: 2 },
+  { label: "Starting out", min: 0, rank: 1 },
+  { label: "Steady", min: 20, rank: 2 },
   { label: "Trained", min: 30, rank: 3 },
   { label: "Advanced", min: 40, rank: 4 },
-  { label: "Elite", min: 50, rank: 5 },
+  { label: "Exceptional", min: 50, rank: 5 },
 ];
 
 export const HOLD_BANDS: Band[] = [
-  { label: "Developing", min: 0, rank: 1 },
-  { label: "Functional", min: 30, rank: 2 },
+  { label: "Starting out", min: 0, rank: 1 },
+  { label: "Steady", min: 30, rank: 2 },
   { label: "Trained", min: 60, rank: 3 },
   { label: "Advanced", min: 90, rank: 4 },
-  { label: "Elite", min: 120, rank: 5 },
+  { label: "Exceptional", min: 120, rank: 5 },
 ];
 
 export const CO2_BANDS: Band[] = [
-  { label: "Developing", min: 0, rank: 1 },
-  { label: "Functional", min: 15, rank: 2 },
+  { label: "Starting out", min: 0, rank: 1 },
+  { label: "Steady", min: 15, rank: 2 },
   { label: "Trained", min: 25, rank: 3 },
   { label: "Advanced", min: 35, rank: 4 },
-  { label: "Elite", min: 45, rank: 5 },
+  { label: "Exceptional", min: 45, rank: 5 },
 ];
 
 export const WEEKLY_MIN_BANDS: Band[] = [
@@ -33,7 +33,7 @@ export const WEEKLY_MIN_BANDS: Band[] = [
   { label: "Habit", min: 30, rank: 2 },
   { label: "Dedicated", min: 60, rank: 3 },
   { label: "Devoted", min: 120, rank: 4 },
-  { label: "Monastic", min: 240, rank: 5 },
+  { label: "Every day", min: 240, rank: 5 },
 ];
 
 export function bandFor(value: number, bands: Band[]) {

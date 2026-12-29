@@ -52,31 +52,31 @@ export default function Co2Test() {
 
   const getScoreDetails = (score: number) => {
       if (score < 20) {
-          return { label: 'Poor Recovery', colorClass: 'text-yellow-400', bgClass: 'bg-yellow-400/10 border-yellow-400/20' };
+          return { label: 'Short. Try again when you are rested.' };
       } else if (score < 40) {
-          return { label: 'Moderate', colorClass: 'text-green-400', bgClass: 'bg-green-400/10 border-green-400/20' };
+          return { label: 'About average.' };
       } else if (score < 60) {
-          return { label: 'Good/Strong', colorClass: 'text-teal-400', bgClass: 'bg-teal-400/10 border-teal-400/20' };
+          return { label: 'Good control.' };
       } else {
-          return { label: 'Elite/Calm', colorClass: 'text-blue-400', bgClass: 'bg-blue-400/10 border-blue-400/20' };
+          return { label: 'Excellent control.' };
       }
   };
 
   return (
     <div className="flex-1 flex flex-col items-center justify-center relative p-4">
       <div className="w-full max-w-sm mb-8 text-center space-y-2">
-         <h3 className="text-2xl font-light text-slate-100">CO2 Discard Test</h3>
-         <p className="text-slate-400 text-sm leading-relaxed">
-            Take a deep inhale, then start the timer and exhale <strong>as slowly as possible</strong>. 
-            Stop the timer when you completely run out of air.
+         <h3 className="text-2xl font-medium text-white">Long breath out test</h3>
+         <p className="text-[#e8dfcd] text-sm leading-relaxed">
+            Take a full breath in, then start the timer and breathe out <strong>as slowly as possible</strong>. 
+            Stop the timer when you run out of air.
          </p>
       </div>
 
       <div className="relative w-full aspect-square max-w-[280px] sm:max-w-sm flex items-center justify-center mb-8">
-         <div className={`absolute w-full h-full rounded-full border-4 transition-all duration-300 ${isActive ? 'border-emerald-500 scale-100 opacity-100 drop-shadow-[0_0_20px_rgba(16,185,129,0.5)]' : 'border-slate-800 scale-95 opacity-50'}`}></div>
+         <div className={`absolute w-full h-full rounded-full border-4 transition-all duration-300 ${isActive ? 'border-gold scale-100 opacity-100' : 'border-[#5b5142] scale-95 opacity-50'}`}></div>
          
          <div className="relative z-10 flex flex-col items-center justify-center">
-            <span className="text-6xl sm:text-7xl font-mono tracking-tighter text-white">
+            <span className="text-6xl sm:text-7xl text-white">
                {formatTime(time)}
             </span>
          </div>
@@ -86,8 +86,8 @@ export default function Co2Test() {
          const details = getScoreDetails(lastScore);
          return (
              <div className="mb-8 text-center animate-in fade-in slide-in-from-bottom-4 duration-500">
-                <div className={`text-2xl font-bold mb-2 ${details.colorClass}`}>{formatTime(lastScore)}</div>
-                <div className={`text-sm px-6 py-2 rounded-xl border ${details.colorClass} ${details.bgClass} font-bold tracking-wider uppercase`}>
+                <div className="text-3xl font-bold mb-2 text-gold">{formatTime(lastScore)}</div>
+                <div className="font-medium">
                    {details.label}
                 </div>
              </div>
@@ -97,13 +97,13 @@ export default function Co2Test() {
       {(previousScore !== null && !isActive && lastScore === null) && (
          <div className="mb-8 flex gap-6 text-center animate-in fade-in duration-500">
              <div className="flex flex-col items-center">
-                 <span className="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Last Score</span>
-                 <span className="text-lg font-mono text-slate-300">{formatTime(previousScore)}</span>
+                 <span className="text-sm text-[#e8dfcd] font-bold">Last time</span>
+                 <span className="text-lg text-white">{formatTime(previousScore)}</span>
              </div>
-             <div className="w-px h-8 bg-slate-800"></div>
+             <div className="w-px h-8 bg-[#2a251d]"></div>
              <div className="flex flex-col items-center">
-                 <span className="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Best Score</span>
-                 <span className="text-lg font-mono text-emerald-400">{formatTime(bestScore)}</span>
+                 <span className="text-sm text-[#e8dfcd] font-bold">Best</span>
+                 <span className="text-lg text-gold">{formatTime(bestScore)}</span>
              </div>
          </div>
       )}
@@ -113,16 +113,16 @@ export default function Co2Test() {
          {!isActive ? (
             <button 
                onClick={startTest}
-               className="w-full max-w-xs px-10 py-5 rounded-full bg-emerald-600 font-bold hover:bg-emerald-500 shadow-xl shadow-emerald-500/20 tracking-wider flex items-center justify-center gap-2 transition-transform active:scale-95 text-white"
+               className="w-full max-w-xs px-10 py-5 rounded-[10px] bg-gold font-bold hover:bg-[#ffcf70] flex items-center justify-center gap-2 transition-transform active:scale-95 text-ink"
             >
-               <Play className="w-5 h-5 fill-current" /> START TIMER
+               <Play className="w-5 h-5 fill-current" /> Start
             </button>
          ) : (
             <button 
                onClick={stopTest}
-               className="w-full max-w-xs px-10 py-5 rounded-full bg-slate-800 border-2 border-slate-700 hover:bg-slate-700 font-bold shadow-xl tracking-wider flex items-center justify-center gap-2 transition-colors text-slate-300"
+               className="w-full max-w-xs px-10 py-5 rounded-[10px] bg-[#2a251d] border-2 border-[#5b5142] hover:bg-[#4a4235] font-bold flex items-center justify-center gap-2 transition-colors text-white"
             >
-               <Square className="w-5 h-5 fill-current opacity-50" /> OUT OF AIR
+               <Square className="w-5 h-5 fill-current opacity-50" /> Out of air
             </button>
          )}
       </div>

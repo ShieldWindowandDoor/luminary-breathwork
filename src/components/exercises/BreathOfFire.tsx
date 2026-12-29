@@ -77,8 +77,8 @@ export default function BreathOfFire({ onBack }: { onBack?: () => void }) {
 
   const getPhaseText = () => {
     switch(currentPhase) {
-      case 'inhale': return 'IN';
-      case 'exhale': return 'OUT';
+      case 'inhale': return 'In';
+      case 'exhale': return 'Out';
     }
   };
 
@@ -90,19 +90,19 @@ export default function BreathOfFire({ onBack }: { onBack?: () => void }) {
   };
 
   return (
-    <div className="flex flex-col h-full items-center p-4 overflow-y-auto" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+    <div className="flex flex-col h-full items-center p-4 overflow-y-auto">
       {!showSettings && onBack && (
          <div className="absolute top-4 left-4 z-20">
-             <button onClick={onBack} className="p-3 bg-slate-800 rounded-full hover:bg-slate-700 border border-slate-700 transition flex items-center justify-center">
-                 <ArrowLeft className="w-5 h-5 text-slate-300" />
+             <button onClick={onBack} className="p-3 bg-[#2a251d] rounded-full hover:bg-[#4a4235] border border-[#5b5142] transition flex items-center justify-center">
+                 <ArrowLeft className="w-5 h-5 text-white" />
              </button>
          </div>
       )}
 
       {!isActive && (
          <div className="absolute top-4 right-4 z-20">
-            <button onClick={() => setShowSettings(!showSettings)} className="p-3 bg-slate-800 rounded-full hover:bg-slate-700 border border-slate-700 transition">
-               <Settings className="w-5 h-5 text-slate-300" />
+            <button onClick={() => setShowSettings(!showSettings)} className="p-3 bg-[#2a251d] rounded-full hover:bg-[#4a4235] border border-[#5b5142] transition">
+               <Settings className="w-5 h-5 text-white" />
             </button>
          </div>
       )}
@@ -113,33 +113,33 @@ export default function BreathOfFire({ onBack }: { onBack?: () => void }) {
                initial={{ opacity: 0, y: 20 }}
                animate={{ opacity: 1, y: 0 }}
                exit={{ opacity: 0, y: 20 }}
-               className="absolute inset-0 z-30 bg-slate-900/95 backdrop-blur-md rounded-3xl border border-slate-800 overflow-y-auto p-4 sm:p-8 pt-8 shadow-2xl flex flex-col gap-6"
+               className="absolute inset-0 z-30 bg-ink rounded-3xl border border-[#5b5142] overflow-y-auto p-4 sm:p-8 pt-8 flex flex-col gap-6"
             >
                 <div className="flex justify-between items-center mb-2">
-                   <h2 className="text-xl font-light text-slate-100">Breath of Fire Settings</h2>
-                   <button onClick={() => setShowSettings(false)} className="p-2 bg-slate-800 rounded-full text-slate-400 hover:text-white transition">
+                   <h2 className="text-xl font-medium text-white">Breath of Fire settings</h2>
+                   <button onClick={() => setShowSettings(false)} className="p-2 bg-[#2a251d] rounded-full text-[#e8dfcd] hover:text-white transition">
                       <X className="w-5 h-5" />
                    </button>
                 </div>
                 
-                <div className="p-6 rounded-3xl bg-slate-800/50 border border-slate-700/50 shadow-xl">
-                   <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-6">Pace Tuning</h3>
+                <div className="p-6 rounded-3xl bg-[#2a251d] border border-[#5b5142]">
+                   <h3 className="text-sm font-bold text-[#e8dfcd] mb-6">Pace Tuning</h3>
                    <div className="space-y-6">
                       <SettingSlider label="Inhale Time (s)" value={inhaleTime} min={0.25} max={2.0} step={0.25} onChange={setInhaleTime} />
                       <SettingSlider label="Exhale Time (s)" value={exhaleTime} min={0.25} max={2.0} step={0.25} onChange={setExhaleTime} />
                    </div>
-                   <p className="text-xs text-orange-500/80 mt-4 font-medium uppercase tracking-wider">
+                   <p className="text-sm text-gold mt-4 font-medium">
                        Warning: Can cause lightheadedness. Go at your own pace.
                    </p>
                 </div>
 
-                <div className="p-6 rounded-3xl bg-slate-800/50 border border-slate-700/50 shadow-xl">
-                   <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-6">Duration</h3>
-                   <SettingSlider label="Session Length (min)" value={sessionLengthMin} min={1} max={15} step={1} onChange={setSessionLengthMin} />
+                <div className="p-6 rounded-3xl bg-[#2a251d] border border-[#5b5142]">
+                   <h3 className="text-sm font-bold text-[#e8dfcd] mb-6">Duration</h3>
+                   <SettingSlider label="Minutes" value={sessionLengthMin} min={1} max={15} step={1} onChange={setSessionLengthMin} />
                 </div>
 
-                <div className="sticky bottom-0 pb-4 pt-4 bg-slate-900/95 md:bg-transparent md:pt-0 md:pb-0 z-10 w-full mt-auto">
-                    <button onClick={() => setShowSettings(false)} className="w-full py-4 bg-orange-600 text-white rounded-full font-bold shadow-xl shadow-orange-500/20 hover:bg-orange-500 tracking-wider transition-colors">DONE</button>
+                <div className="sticky bottom-0 pb-4 pt-4 bg-ink md:bg-transparent md:pt-0 md:pb-0 z-10 w-full mt-auto">
+                    <button onClick={() => setShowSettings(false)} className="w-full py-4 bg-gold text-ink rounded-[10px] font-bold hover:bg-[#ffcf70] transition-colors">Done</button>
                 </div>
             </motion.div>
          )}
@@ -148,25 +148,25 @@ export default function BreathOfFire({ onBack }: { onBack?: () => void }) {
       <div className="flex flex-col items-center justify-center w-full max-w-sm mt-auto mb-auto min-h-max pt-16">
          <div className="relative w-full aspect-square flex items-center justify-center pointer-events-none mb-8">
             <div className="absolute inset-0 flex items-center justify-center opacity-30">
-                <Zap className={`w-3/4 h-3/4 text-orange-500 transition-transform duration-100 ease-out ${currentPhase === 'inhale' ? 'scale-110 opacity-100' : 'scale-90 opacity-20'}`} />
+                <Zap className={`w-3/4 h-3/4 text-gold transition-transform duration-100 ease-out ${currentPhase === 'inhale' ? 'scale-110 opacity-100' : 'scale-90 opacity-20'}`} />
             </div>
             
             <div className="relative z-10 flex flex-col items-center justify-center text-center">
-               <span className="text-6xl sm:text-8xl font-black tracking-tighter text-white italic mb-2">{getPhaseText()}</span>
+               <span className="text-6xl sm:text-8xl font-black text-white italic mb-2">{getPhaseText()}</span>
             </div>
          </div>
 
          <div className="text-center z-10 space-y-4 mb-4">
             <div>
-                <div className="text-4xl font-mono tracking-widest text-white">{formatTime(isActive ? sessionTimeLeft : sessionLengthMin * 60)}</div>
-                <div className="text-xs text-slate-500 uppercase font-bold tracking-widest mt-2">
-                   {isActive ? 'Time Remaining' : 'Session Duration'}
+                <div className="text-4xl text-white">{formatTime(isActive ? sessionTimeLeft : sessionLengthMin * 60)}</div>
+                <div className="text-sm text-[#e8dfcd] font-bold mt-2">
+                   {isActive ? 'Time left' : 'Session length'}
                 </div>
             </div>
             
             <div className={`transition-opacity duration-500 ${isActive ? 'opacity-100' : 'opacity-0'}`}>
-                <div className="text-2xl font-mono tracking-widest text-orange-400">{breathsCompleted}</div>
-                <div className="text-[10px] text-orange-500/60 uppercase font-bold tracking-widest mt-1">Breaths Pumped</div>
+                <div className="text-2xl text-gold">{breathsCompleted}</div>
+                <div className="text-sm text-gold font-bold mt-1">breaths</div>
             </div>
          </div>
 
@@ -175,16 +175,16 @@ export default function BreathOfFire({ onBack }: { onBack?: () => void }) {
             {!isActive ? (
                <button 
                   onClick={() => setIsActive(true)}
-                  className="w-full max-w-xs px-10 py-5 rounded-full bg-orange-600 font-bold hover:bg-orange-500 shadow-xl shadow-orange-500/20 tracking-wider flex items-center justify-center gap-2 transition-transform active:scale-95 text-white"
+                  className="w-full max-w-xs px-10 py-5 rounded-[10px] bg-gold font-bold hover:bg-[#ffcf70] flex items-center justify-center gap-2 transition-transform active:scale-95 text-ink"
                >
-                  <Play className="w-5 h-5 fill-current text-white" /> START FIRE
+                  <Play className="w-5 h-5 fill-current" /> Start
                </button>
             ) : (
                <button 
                   onClick={() => endSession()}
-                  className="p-5 rounded-full bg-slate-800 border border-slate-700 hover:bg-slate-700 shadow-xl text-slate-300 transition-colors"
+                  className="p-5 rounded-full bg-[#2a251d] border border-[#5b5142] hover:bg-[#4a4235] text-white transition-colors"
                >
-                  <Square className="w-6 h-6 fill-current text-white text-opacity-50" />
+                  <Square className="w-6 h-6 fill-current text-white" />
                </button>
             )}
          </div>
@@ -197,8 +197,8 @@ function SettingSlider({ label, value, min, max, step, onChange }: { label: stri
    return (
       <div className="space-y-3">
          <div className="flex justify-between text-sm">
-            <span className="text-slate-400">{label}</span>
-            <span className="font-mono text-slate-200">{value.toFixed(step % 1 !== 0 ? 2 : 0)}</span>
+            <span className="text-[#e8dfcd]">{label}</span>
+            <span className="text-white">{value.toFixed(step % 1 !== 0 ? 2 : 0)}</span>
          </div>
          <input 
             type="range" 
@@ -207,7 +207,7 @@ function SettingSlider({ label, value, min, max, step, onChange }: { label: stri
             step={step}
             value={value} 
             onChange={(e) => onChange(parseFloat(e.target.value))} 
-            className="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-orange-500"
+            className="w-full h-7 cursor-pointer accent-gold"
          />
       </div>
    );

@@ -1,27 +1,9 @@
 "use client";
 
-import Link from "next/link";
-import {
-  Wind,
-  Menu,
-  X,
-  Info,
-  Home,
-  Timer,
-  Library as LibraryIcon,
-  Activity,
-  BarChart3,
-  Trophy,
-  Flag,
-  BookOpen,
-  NotebookPen,
-  Settings,
-  LayoutGrid,
-  Sparkles,
-  Medal,
-  LayoutDashboard,
-} from "lucide-react";
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { useAppContext, type Tab } from "@/lib/store";
+import { TopBar } from "@/components/studio/StudioShell";
 import RhythmicBreathing from "@/components/RhythmicBreathing";
 import BreathHold from "@/components/BreathHold";
 import Progress from "@/components/Progress";
@@ -37,149 +19,138 @@ import Programs from "@/components/Programs";
 import Learn from "@/components/Learn";
 import SettingsPanel from "@/components/SettingsPanel";
 import ProtocolBuilder from "@/components/ProtocolBuilder";
-import ThemeToggle from "@/components/ThemeToggle";
-import HouseMark from "@/components/HouseMark";
-import { useState } from "react";
 
-const NAV: { id: Tab; label: string; icon: typeof Home }[] = [
-  { id: "today", label: "Today", icon: Home },
-  { id: "rhythmic", label: "Rhythm", icon: Wind },
-  { id: "hold", label: "Holds", icon: Timer },
-  { id: "builder", label: "Builder", icon: Sparkles },
-  { id: "library", label: "Library", icon: LibraryIcon },
-  { id: "programs", label: "Programs", icon: LayoutGrid },
-  { id: "tests", label: "Tests", icon: Activity },
-  { id: "progress", label: "Insights", icon: BarChart3 },
-  { id: "records", label: "Records", icon: Medal },
-  { id: "trophies", label: "Trophies", icon: Trophy },
-  { id: "challenges", label: "Challenges", icon: Flag },
-  { id: "journal", label: "Journal", icon: NotebookPen },
-  { id: "learn", label: "Learn", icon: BookOpen },
-  { id: "settings", label: "Settings", icon: Settings },
+const GROUPS: { title: string; items: { id: Tab; label: string }[] }[] = [
+  {
+    title: "Practice",
+    items: [
+      { id: "today", label: "Today" },
+      { id: "rhythmic", label: "Rhythm" },
+      { id: "hold", label: "Breath holds" },
+      { id: "library", label: "Exercises" },
+      { id: "programs", label: "Programs" },
+      { id: "builder", label: "Make your own" },
+      { id: "tests", label: "Tests" },
+    ],
+  },
+  {
+    title: "Your record",
+    items: [
+      { id: "progress", label: "Progress" },
+      { id: "records", label: "Bests" },
+      { id: "challenges", label: "This week" },
+      { id: "trophies", label: "Trophies" },
+      { id: "journal", label: "Journal" },
+    ],
+  },
+  {
+    title: "More",
+    items: [
+      { id: "learn", label: "Learn" },
+      { id: "settings", label: "Settings" },
+    ],
+  },
 ];
 
-export default function HomePage() {
-  const {
-    activeTab,
-    setActiveTab,
-    setSafetyModalOpen,
-    trophyToast,
-    dismissTrophyToast,
-  } = useAppContext();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+const LABELS = Object.fromEntries(
+  GROUPS.flatMap((g) => g.items.map((i) => [i.id, i.label])),
+) as Record<Tab, string>;
+
+export default function BreathworkPage() {
+  const { activeTab, setActiveTab, setSafetyModalOpen, trophyToast, dismissTrophyToast } =
+    useAppContext();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const go = (tab: Tab) => {
     setActiveTab(tab);
-    setIsMenuOpen(false);
+    setMenuOpen(false);
+    window.scrollTo({ top: 0 });
   };
 
+  const menu = (
+    <nav aria-label="Breathwork" className="grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-1">
+      {GROUPS.map((group) => (
+        <div key={group.title}>
+          <p className="mb-1 px-3 text-sm font-semibold text-soft">{group.title}</p>
+          {group.items.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => go(item.id)}
+              aria-current={activeTab === item.id ? "page" : undefined}
+              className={`block w-full rounded-[10px] px-3 py-2 text-left font-medium ${
+                activeTab === item.id ? "bg-iris text-white" : "text-ink hover:bg-sand"
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+          {group.title === "More" && (
+            <button
+              onClick={() => {
+                setMenuOpen(false);
+                setSafetyModalOpen(true);
+              }}
+              className="block w-full rounded-[10px] px-3 py-2 text-left font-medium text-ink hover:bg-sand"
+            >
+              Safety
+            </button>
+          )}
+        </div>
+      ))}
+    </nav>
+  );
+
   return (
-    <div className="flex h-screen bg-[#2c2a27] text-[#eee9e1] font-sans overflow-hidden">
-      <aside className="hidden md:flex w-56 flex-col border-r border-[#524e48] bg-[#3a3733]/80 p-4 gap-1 overflow-y-auto">
-        <div className="flex items-center gap-3 px-2 py-4 mb-2">
-          <HouseMark size={32} />
-          <h1 className="text-lg font-semibold tracking-tight">Breathwork</h1>
+    <div className="lum min-h-screen bg-paper text-ink">
+      <TopBar />
+      <header className="bg-sand">
+        <div className="mx-auto max-w-6xl px-4 py-5 lg:py-7">
+          <h1 className="text-3xl leading-tight md:text-5xl">Breathwork</h1>
         </div>
-        <Link
-          href="/"
-          className="mb-2 flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-[#b4aee0] hover:bg-[#524e48]/40"
-        >
-          <LayoutDashboard className="w-4 h-4" />
-          All studios
-        </Link>
-        <div className="mb-3">
-          <ThemeToggle />
-        </div>
-        {NAV.map((item) => (
+      </header>
+
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 py-5 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-8 lg:py-8">
+        <div className="lg:hidden">
           <button
-            key={item.id}
-            onClick={() => go(item.id)}
-            className={`nav-pill flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium ${
-              activeTab === item.id ? "nav-pill-active" : ""
-            }`}
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            className="flex w-full items-center justify-between rounded-[10px] border border-edge bg-white px-4 py-3 font-semibold"
           >
-            <item.icon className="w-4 h-4" />
-            {item.label}
+            {LABELS[activeTab]}
+            <ChevronDown className={`h-5 w-5 ${menuOpen ? "rotate-180" : ""}`} />
           </button>
-        ))}
-        <button
-          onClick={() => setSafetyModalOpen(true)}
-          className="mt-auto flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-[#b7b0a6] hover:text-[#b4aee0]"
-        >
-          <Info className="w-4 h-4" /> Safety
-        </button>
-      </aside>
+          {menuOpen && (
+            <div className="mt-2 rounded-2xl border border-line bg-white p-3">{menu}</div>
+          )}
+        </div>
+        <aside className="hidden lg:block">
+          <div className="sticky top-6">{menu}</div>
+        </aside>
 
-      <div className="flex-1 flex flex-col min-w-0">
-        <nav className="md:hidden flex items-center justify-between px-4 py-4 border-b border-[#524e48] bg-[#3a3733]/80">
-          <div className="flex items-center gap-3">
-            <HouseMark size={32} />
-            <h1 className="text-xl font-semibold">Luminaries</h1>
-          </div>
-          <div className="flex gap-2">
-            <ThemeToggle compact />
-            <button
-              onClick={() => setSafetyModalOpen(true)}
-              className="p-2 bg-[#2c2a27] rounded-lg border border-[#524e48]"
-            >
-              <Info className="w-5 h-5" />
-            </button>
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2 bg-[#2c2a27] rounded-lg border border-[#524e48]"
-            >
-              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </nav>
-
-        {isMenuOpen && (
-          <div className="md:hidden absolute top-[72px] left-4 right-4 bg-[#3a3733] border border-[#524e48] shadow-2xl rounded-2xl z-50 p-2 max-h-[70vh] overflow-y-auto">
-            {NAV.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => go(item.id)}
-                className={`nav-pill w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left ${
-                  activeTab === item.id ? "nav-pill-active" : ""
-                }`}
-              >
-                <item.icon className="w-4 h-4" />
-                {item.label}
-              </button>
-            ))}
-          </div>
-        )}
-
-        <main className="flex-1 relative overflow-hidden">
-          <div
-            className={`absolute inset-0 mx-auto w-full h-full p-2 md:p-6 ${
-              activeTab === "progress" ? "max-w-6xl" : "max-w-5xl"
-            }`}
-          >
-            {activeTab === "today" && <Today />}
-            {activeTab === "rhythmic" && <RhythmicBreathing />}
-            {activeTab === "hold" && <BreathHold />}
-            {activeTab === "builder" && <ProtocolBuilder />}
-            {activeTab === "library" && <Library />}
-            {activeTab === "programs" && <Programs />}
-            {activeTab === "tests" && <Tests />}
-            {activeTab === "progress" && <Progress />}
-            {activeTab === "records" && <Records />}
-            {activeTab === "trophies" && <Trophies />}
-            {activeTab === "challenges" && <Challenges />}
-            {activeTab === "journal" && <Journal />}
-            {activeTab === "learn" && <Learn />}
-            {activeTab === "settings" && <SettingsPanel />}
-          </div>
+        <main className="min-w-0 pb-10">
+          {activeTab === "today" && <Today />}
+          {activeTab === "rhythmic" && <RhythmicBreathing />}
+          {activeTab === "hold" && <BreathHold />}
+          {activeTab === "builder" && <ProtocolBuilder />}
+          {activeTab === "library" && <Library />}
+          {activeTab === "programs" && <Programs />}
+          {activeTab === "tests" && <Tests />}
+          {activeTab === "progress" && <Progress />}
+          {activeTab === "records" && <Records />}
+          {activeTab === "trophies" && <Trophies />}
+          {activeTab === "challenges" && <Challenges />}
+          {activeTab === "journal" && <Journal />}
+          {activeTab === "learn" && <Learn />}
+          {activeTab === "settings" && <SettingsPanel />}
         </main>
       </div>
 
       {trophyToast && (
         <button
           onClick={dismissTrophyToast}
-          className="fixed bottom-6 right-6 z-[80] px-5 py-3 rounded-2xl bg-amber-400 text-slate-950 font-bold shadow-xl"
+          className="fixed bottom-6 right-6 z-[80] rounded-2xl bg-gold px-5 py-3 font-semibold text-ink shadow-lg"
         >
-          Trophy: {trophyToast}
+          New trophy: {trophyToast}
         </button>
       )}
       <SafetyModal />

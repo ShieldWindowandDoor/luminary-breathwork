@@ -175,13 +175,12 @@ export default function GuidedPattern({
   return (
     <div
       className="flex flex-col h-full relative p-4 overflow-y-auto"
-      style={{ scrollbarWidth: "none" }}
     >
       <div className="absolute top-4 left-4 right-4 z-20 flex justify-between">
         {onBack && !showSettings && (
           <button
             onClick={onBack}
-            className="p-3 bg-slate-800 rounded-full border border-slate-700"
+            className="p-3 bg-[#2a251d] rounded-full border border-[#5b5142]"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -189,16 +188,16 @@ export default function GuidedPattern({
         <div className="ml-auto flex gap-2">
           <button
             onClick={() => toggleFavorite(exercise.id)}
-            className="p-3 bg-slate-800 rounded-full border border-slate-700"
+            className="p-3 bg-[#2a251d] rounded-full border border-[#5b5142]"
           >
               <Star
-                className={`w-5 h-5 ${favs.includes(exercise.id) ? "fill-amber-400 text-amber-400" : "text-slate-300"}`}
+                className={`w-5 h-5 ${favs.includes(exercise.id) ? "fill-gold text-gold" : "text-white"}`}
               />
           </button>
           {!isActive && (
             <button
               onClick={() => setShowSettings(true)}
-              className="p-3 bg-slate-800 rounded-full border border-slate-700"
+              className="p-3 bg-[#2a251d] rounded-full border border-[#5b5142]"
             >
               <Settings className="w-5 h-5" />
             </button>
@@ -212,26 +211,26 @@ export default function GuidedPattern({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 z-30 bg-slate-900/95 p-6 overflow-y-auto flex flex-col gap-6"
+            className="absolute inset-0 z-30 bg-ink p-6 overflow-y-auto flex flex-col gap-6"
           >
             <div className="flex justify-between items-center">
-              <h2 className="text-xl font-light">Session controls</h2>
-              <button onClick={() => setShowSettings(false)} className="p-2 bg-slate-800 rounded-full">
+              <h2 className="text-xl font-medium">Session controls</h2>
+              <button onClick={() => setShowSettings(false)} className="p-2 bg-[#2a251d] rounded-full">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <p className="text-sm text-slate-400">{exercise.cue}</p>
-            <div className="p-6 rounded-3xl bg-slate-800/50 border border-slate-700/50 space-y-4">
+            <p className="text-sm text-[#e8dfcd]">{exercise.cue}</p>
+            <div className="p-6 rounded-3xl bg-[#2a251d] border border-[#5b5142] space-y-4">
               <div className="flex gap-2">
                 <button
                   onClick={() => setDurationType("time")}
-                  className={`flex-1 py-2 rounded-lg text-sm ${durationType === "time" ? "bg-indigo-600" : "bg-slate-900"}`}
+                  className={`flex-1 py-2 rounded-lg text-sm ${durationType === "time" ? "bg-gold text-ink" : "bg-ink"}`}
                 >
                   Time
                 </button>
                 <button
                   onClick={() => setDurationType("breaths")}
-                  className={`flex-1 py-2 rounded-lg text-sm ${durationType === "breaths" ? "bg-indigo-600" : "bg-slate-900"}`}
+                  className={`flex-1 py-2 rounded-lg text-sm ${durationType === "breaths" ? "bg-gold text-ink" : "bg-ink"}`}
                 >
                   Breaths
                 </button>
@@ -257,8 +256,8 @@ export default function GuidedPattern({
               )}
             </div>
             {!locked && (
-              <div className="p-6 rounded-3xl bg-slate-800/50 border border-slate-700/50 space-y-5">
-                <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest">
+              <div className="p-6 rounded-3xl bg-[#2a251d] border border-[#5b5142] space-y-5">
+                <h3 className="text-sm font-bold text-[#e8dfcd]">
                   Phase timings
                 </h3>
                 <SettingSlider label="Inhale" value={inhaleTime} min={1} max={20} step={0.5} onChange={setInhaleTime} />
@@ -269,56 +268,56 @@ export default function GuidedPattern({
             )}
             <button
               onClick={() => setShowSettings(false)}
-              className="w-full py-4 bg-indigo-600 rounded-full font-bold"
+              className="w-full py-4 bg-gold rounded-[10px] font-bold text-ink"
             >
-              DONE
+              Done
             </button>
           </motion.div>
         )}
       </AnimatePresence>
 
       <div className="flex-1 flex flex-col items-center justify-center pt-16">
-        <p className="text-indigo-400 text-sm font-medium mb-1">
+        <p className="text-gold text-sm font-medium mb-1">
           {protocolOverride?.title || exercise.subtitle}
         </p>
-        <h2 className="text-2xl font-light mb-8">{protocolOverride?.title || exercise.title}</h2>
+        <h2 className="text-2xl font-medium mb-8">{protocolOverride?.title || exercise.title}</h2>
         <motion.div
-          className={`w-40 h-40 sm:w-56 sm:h-56 rounded-full bg-gradient-to-br ${exercise.color} flex flex-col items-center justify-center shadow-[0_0_60px_-15px_rgba(99,102,241,0.5)]`}
+          className={`w-40 h-40 sm:w-56 sm:h-56 rounded-full bg-iris flex flex-col items-center justify-center`}
           animate={{ scale: isActive ? scale : 1 }}
           transition={{ duration: Math.max(0.2, currentPhase === "inhale" ? inhaleTime : currentPhase === "exhale" ? exhaleTime : 0.2), ease: "linear" as const }}
         >
-          <span className="text-3xl font-light">{isActive ? labelFor(currentPhase) : "Ready"}</span>
+          <span className="text-3xl font-medium">{isActive ? labelFor(currentPhase) : "Ready"}</span>
           {isActive && (
-            <span className="text-xs uppercase tracking-widest opacity-70 mt-1">
+            <span className="text-sm opacity-70 mt-1">
               {phaseTimeLeft.toFixed(1)}s
             </span>
           )}
         </motion.div>
         <div className="mt-8 text-center">
-          <div className="text-4xl font-mono">
+          <div className="text-4xl">
             {durationType === "time"
               ? formatClock(isActive ? sessionTimeLeft : sessionLengthMin * 60)
               : isActive
                 ? sessionBreathsLeft
                 : sessionBreaths}
           </div>
-          <div className="text-[10px] uppercase tracking-widest text-slate-500 mt-2 font-bold">
+          <div className="text-sm text-[#e8dfcd] mt-2 font-bold">
             {durationType === "time" ? "Time" : "Breaths"}
           </div>
         </div>
-        <p className="text-xs text-slate-500 max-w-sm text-center mt-6">{exercise.cue}</p>
+        <p className="text-sm text-[#e8dfcd] max-w-sm text-center mt-6">{exercise.cue}</p>
         <div className="mt-10 w-full max-w-xs">
           {!isActive ? (
             <button
               onClick={() => setIsActive(true)}
-              className="w-full py-5 rounded-full bg-indigo-600 font-bold flex items-center justify-center gap-2"
+              className="w-full py-5 rounded-[10px] bg-gold font-bold flex items-center justify-center gap-2 text-ink"
             >
-              <Play className="w-5 h-5 fill-current" /> START
+              <Play className="w-5 h-5 fill-current" /> Start
             </button>
           ) : (
             <button
               onClick={() => finish(false)}
-              className="mx-auto p-5 rounded-full bg-slate-800 border border-slate-700 block"
+              className="mx-auto p-5 rounded-full bg-[#2a251d] border border-[#5b5142] block"
             >
               <Square className="w-6 h-6 fill-current" />
             </button>

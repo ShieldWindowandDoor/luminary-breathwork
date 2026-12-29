@@ -497,11 +497,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setSettings((prev) => ({ ...prev, ...patch }));
   };
 
-  useEffect(() => {
-    const theme = settings.theme === "day" ? "day" : "night";
-    document.documentElement.setAttribute("data-theme", theme);
-  }, [settings.theme]);
-
   const exportStats = useCallback(
     (): StatsPayload => ({
       rhythmicSessions,

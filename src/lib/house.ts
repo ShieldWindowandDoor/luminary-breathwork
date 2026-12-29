@@ -29,7 +29,7 @@ export function localBests(): { game: string; score: number; unit: string; lower
       ? { game: "reaction", score: reaction, unit: "ms", lower: true }
       : null,
     memory.span ? { game: "memory-numbers", score: memory.span, unit: "digits", lower: false } : null,
-    memory.names ? { game: "memory-names", score: memory.names, unit: "/5", lower: false } : null,
+    memory.names ? { game: "memory-names", score: memory.names, unit: "names", lower: false } : null,
     memory.grid ? { game: "memory-grid", score: memory.grid, unit: "squares", lower: false } : null,
     chess.find ? { game: "chess-find", score: chess.find, unit: "hits", lower: false } : null,
     chess.color ? { game: "chess-color", score: chess.color, unit: "hits", lower: false } : null,

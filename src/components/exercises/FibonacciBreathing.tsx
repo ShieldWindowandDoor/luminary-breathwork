@@ -16,11 +16,11 @@ interface StageDef {
 }
 
 const FIBONACCI_STAGES: StageDef[] = [
-    { in: 2, ex: 1, name: "The Seed", inCue: "Draw in the light...", exCue: "Release the tension..." },
-    { in: 3, ex: 2, name: "The Root", inCue: "Anchor to the earth...", exCue: "Soften the edges..." },
-    { in: 5, ex: 3, name: "The Growth", inCue: "Expand your awareness...", exCue: "Surrender completely..." },
-    { in: 8, ex: 5, name: "The Bloom", inCue: "Embrace the infinite...", exCue: "Dissolve into space..." },
-    { in: 13, ex: 8, name: "The Horizon", inCue: "Merge with the cosmos...", exCue: "Return to center..." }
+    { in: 2, ex: 1, name: "2 in, 1 out", inCue: "", exCue: "" },
+    { in: 3, ex: 2, name: "3 in, 2 out", inCue: "", exCue: "" },
+    { in: 5, ex: 3, name: "5 in, 3 out", inCue: "", exCue: "" },
+    { in: 8, ex: 5, name: "8 in, 5 out", inCue: "", exCue: "" },
+    { in: 13, ex: 8, name: "13 in, 8 out", inCue: "", exCue: "" }
 ];
 
 export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) {
@@ -30,7 +30,7 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
   
   // Settings
   const [direction, setDirection] = useState<Direction>('pyramid');
-  const [maxStageIndex, setMaxStageIndex] = useState(3); // Default to The Bloom (8 in / 5 out)
+  const [maxStageIndex, setMaxStageIndex] = useState(3); // Default to 8 in, 5 out (8 in / 5 out)
   const [targetRounds, setTargetRounds] = useState(3);
   const [toneEnabled, setToneEnabled] = useState(true);
   
@@ -54,7 +54,7 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
           gainRef.current = audioCtxRef.current.createGain();
 
           oscRef.current.type = 'sine';
-          oscRef.current.frequency.value = 528; // 528Hz Solfeggio Frequency
+          oscRef.current.frequency.value = 528;
 
           oscRef.current.connect(gainRef.current);
           gainRef.current.connect(audioCtxRef.current.destination);
@@ -86,6 +86,7 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
      return () => {
          if (audioCtxRef.current) {
              audioCtxRef.current.close().catch(() => {});
+             audioCtxRef.current = null;
          }
      };
   }, []);
@@ -201,12 +202,12 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
   const globalScale = 1 + (sequencePlan.length > 0 ? (sequencePlan[planIndex] * 0.2) : 0);
   
   return (
-    <div className="absolute inset-0 flex flex-col p-4 overflow-y-auto bg-[#1A1513]" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+    <div className="absolute inset-0 flex flex-col p-4 overflow-y-auto bg-ink">
       
       {!showSettings && onBack && (
          <div className="absolute top-4 left-4 z-20">
-             <button onClick={() => { endSession(); onBack(); }} className="p-3 bg-[#2A2320] rounded-full hover:bg-amber-900/50 border border-amber-900/40 transition flex items-center justify-center">
-                 <ArrowLeft className="w-5 h-5 text-amber-500/80" />
+             <button onClick={() => { endSession(); onBack(); }} className="p-3 bg-[#2a251d] rounded-full hover:bg-[#4a4235] border border-[#5b5142] transition flex items-center justify-center">
+                 <ArrowLeft className="w-5 h-5 text-gold" />
              </button>
          </div>
       )}
@@ -214,8 +215,8 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
       {/* Info Toggle */}
       {!isActive && (
          <div className="absolute top-4 right-16 z-20">
-            <button onClick={() => setShowInfo(!showInfo)} className="p-3 bg-[#2A2320] rounded-full hover:bg-amber-900/50 border border-amber-900/40 transition">
-               <Info className="w-5 h-5 text-amber-500/80" />
+            <button onClick={() => setShowInfo(!showInfo)} className="p-3 bg-[#2a251d] rounded-full hover:bg-[#4a4235] border border-[#5b5142] transition">
+               <Info className="w-5 h-5 text-gold" />
             </button>
          </div>
       )}
@@ -223,8 +224,8 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
       {/* Settings Toggle */}
       {!isActive && (
          <div className="absolute top-4 right-4 z-20">
-            <button onClick={() => setShowSettings(!showSettings)} className="p-3 bg-[#2A2320] rounded-full hover:bg-amber-900/50 border border-amber-900/40 transition">
-               <Settings className="w-5 h-5 text-amber-500/80" />
+            <button onClick={() => setShowSettings(!showSettings)} className="p-3 bg-[#2a251d] rounded-full hover:bg-[#4a4235] border border-[#5b5142] transition">
+               <Settings className="w-5 h-5 text-gold" />
             </button>
          </div>
       )}
@@ -235,34 +236,26 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
                initial={{ opacity: 0, scale: 0.95 }}
                animate={{ opacity: 1, scale: 1 }}
                exit={{ opacity: 0, scale: 0.95 }}
-               className="absolute inset-0 z-30 bg-[#1A1513]/95 backdrop-blur-md overflow-y-auto p-4 sm:p-8 flex flex-col pt-24"
+               className="absolute inset-0 z-30 bg-ink overflow-y-auto p-4 sm:p-8 flex flex-col pt-24"
             >
                 <div className="max-w-md mx-auto w-full flex flex-col">
                     <div className="flex justify-between items-center mb-6">
-                       <h2 className="text-2xl font-light text-amber-100">About Fibonacci Rhythm</h2>
-                       <button onClick={() => setShowInfo(false)} className="p-2 bg-[#2A2320] rounded-full text-amber-500 hover:text-amber-300 transition">
+                       <h2 className="text-2xl font-medium text-gold">About Fibonacci Rhythm</h2>
+                       <button onClick={() => setShowInfo(false)} className="p-2 bg-[#2a251d] rounded-full text-gold hover:text-gold transition">
                           <X className="w-5 h-5" />
                        </button>
                     </div>
 
-                    <div className="p-6 rounded-3xl bg-amber-900/20 border border-amber-700/30 shadow-xl mb-6 text-amber-100/70 space-y-4">
+                    <div className="p-6 rounded-3xl bg-[#2a251d] border border-[#5b5142] mb-6 text-gold space-y-4">
                        <p className="leading-relaxed">
-                          A precise breathing protocol structured around the Fibonacci sequence ($1, 1, 2, 3, 5, 8, 13$).
-                       </p>
-                       <p className="leading-relaxed font-bold text-amber-400">
-                          Sacred Geometry & 528Hz Carrier Tone
+                          In the Fibonacci sequence each number is the sum of the two before it: 1, 2, 3, 5, 8, 13. Here each breath uses two neighbors, so you go from 2 in and 1 out up to 8 in and 5 out, or 13 and 8 if you choose.
                        </p>
                        <p className="leading-relaxed">
-                          By maintaining the exact inhalation and exhalation durations aligned perfectly with the Golden Ratio, this pattern naturally mimics universal growth patterns. It induces an ethereal, highly grounded state. Haptics and a 528Hz core tone are embedded to facilitate frequency coherence.
+                          The breath in is always the longer half, so it leaves you more alert than the sleep patterns do. Stop at a shorter count if the long ones feel tight.
                        </p>
-                       <ul className="list-disc pl-5 space-y-2 mt-4 text-amber-200/60">
-                           <li>Enhances deep, geometric awareness</li>
-                           <li>Cultivates progressive expansion of lung capacity</li>
-                           <li>Harmonizes nervous system to nature's rhythm</li>
-                       </ul>
                     </div>
                     
-                    <button onClick={() => setShowInfo(false)} className="mt-8 py-4 bg-amber-700 text-amber-50 rounded-full font-bold hover:bg-amber-600 tracking-wider transition-colors">CLOSE</button>
+                    <button onClick={() => setShowInfo(false)} className="mt-8 py-4 bg-gold text-ink rounded-[10px] font-bold hover:bg-[#ffcf70] transition-colors">Close</button>
                 </div>
             </motion.div>
          )}
@@ -272,31 +265,31 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
                initial={{ opacity: 0, scale: 0.95 }}
                animate={{ opacity: 1, scale: 1 }}
                exit={{ opacity: 0, scale: 0.95 }}
-               className="absolute inset-0 z-30 bg-[#1A1513]/95 backdrop-blur-md overflow-y-auto p-4 sm:p-8 flex flex-col"
+               className="absolute inset-0 z-30 bg-ink overflow-y-auto p-4 sm:p-8 flex flex-col"
             >
                 <div className="max-w-md mx-auto w-full flex flex-col min-h-full pb-8 pt-4 gap-6">
                     <div className="flex justify-between items-center mb-2">
-                       <h2 className="text-xl font-light text-amber-100">Rhythm Settings</h2>
-                       <button onClick={() => setShowSettings(false)} className="p-2 bg-[#2A2320] rounded-full text-amber-500 hover:text-amber-300 transition">
+                       <h2 className="text-xl font-medium text-gold">Rhythm settings</h2>
+                       <button onClick={() => setShowSettings(false)} className="p-2 bg-[#2a251d] rounded-full text-gold hover:text-gold transition">
                           <X className="w-5 h-5" />
                        </button>
                     </div>
 
-                    <div className="p-6 rounded-3xl bg-amber-900/20 border border-amber-700/30 shadow-xl space-y-6">
+                    <div className="p-6 rounded-3xl bg-[#2a251d] border border-[#5b5142] space-y-6">
                        <div>
-                          <h3 className="text-xs font-bold text-amber-500/50 uppercase tracking-widest mb-3">Direction Pattern</h3>
+                          <h3 className="text-sm font-bold text-gold mb-3">Direction Pattern</h3>
                           <div className="flex gap-2">
                               {['ascending', 'descending', 'pyramid'].map((dir) => (
                                   <button 
                                      key={dir}
                                      onClick={() => setDirection(dir as Direction)}
-                                     className={`flex-1 text-[10px] sm:text-xs px-2 py-2 rounded-xl font-bold uppercase tracking-wider transition-colors ${direction === dir ? 'bg-amber-600 text-amber-50' : 'bg-[#2A2320] text-amber-500/60 hover:bg-[#3A3330]'}`}
+                                     className={`flex-1 text-sm sm:text-sm px-2 py-2 rounded-xl font-bold transition-colors ${direction === dir ? 'bg-gold text-ink' : 'bg-[#2a251d] text-gold hover:bg-[#4a4235]'}`}
                                   >
                                      {dir}
                                   </button>
                               ))}
                           </div>
-                          <p className="text-[10px] text-amber-400/40 mt-2">
+                          <p className="text-sm text-gold mt-2">
                               {direction === 'ascending' && 'Starts small, continuously builds capacity.'}
                               {direction === 'descending' && 'Starts with deep capacity, tapers to stillness.'}
                               {direction === 'pyramid' && 'Expands naturally, then completely grounds and centers.'}
@@ -305,8 +298,8 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
 
                        <div>
                           <div className="flex justify-between text-sm mb-3 mt-4">
-                             <span className="text-amber-500/50 font-bold tracking-widest text-xs uppercase">Peak Stage</span>
-                             <span className="font-mono text-amber-200">
+                             <span className="text-gold font-bold text-sm">Peak Stage</span>
+                             <span className="text-gold">
                                 {FIBONACCI_STAGES[maxStageIndex].in}s In / {FIBONACCI_STAGES[maxStageIndex].ex}s Out
                              </span>
                           </div>
@@ -317,20 +310,20 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
                              step={1}
                              value={maxStageIndex} 
                              onChange={(e) => setMaxStageIndex(parseInt(e.target.value))} 
-                             className="w-full h-1 bg-[#2A2320] rounded-lg appearance-none cursor-pointer accent-amber-500"
+                             className="w-full h-7 cursor-pointer accent-gold"
                           />
-                          <p className="text-[10px] text-amber-400/40 mt-2 text-center uppercase tracking-widest">{FIBONACCI_STAGES[maxStageIndex].name}</p>
+                          <p className="text-sm text-gold mt-2 text-center">{FIBONACCI_STAGES[maxStageIndex].name}</p>
                        </div>
 
                        <div className="pt-2">
                           <SettingSlider label="Total Rounds" value={targetRounds} min={1} max={10} step={1} onChange={setTargetRounds} color="amber" />
                        </div>
 
-                       <div className="flex items-center justify-between pt-4 border-t border-amber-900/30">
-                           <span className="text-sm text-amber-500/80 font-bold uppercase tracking-widest">528Hz Carrier Tone</span>
+                       <div className="flex items-center justify-between pt-4 border-t border-[#5b5142]">
+                           <span className="text-sm text-gold font-bold">Soft tone</span>
                            <button 
                                onClick={() => setToneEnabled(!toneEnabled)}
-                               className={`w-12 h-6 rounded-full transition-colors relative ${toneEnabled ? 'bg-amber-600' : 'bg-[#2A2320]'}`}
+                               className={`w-12 h-6 rounded-full transition-colors relative ${toneEnabled ? 'bg-gold text-ink' : 'bg-[#2a251d]'}`}
                            >
                                <span className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-all duration-300 ${toneEnabled ? 'left-7' : 'left-1'}`} />
                            </button>
@@ -338,7 +331,7 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
                     </div>
 
                     <div className="mt-auto pt-8 z-10 w-full mb-10">
-                        <button onClick={() => setShowSettings(false)} className="w-full py-4 bg-amber-600 text-amber-50 rounded-full font-bold shadow-xl shadow-amber-900/40 hover:bg-amber-500 tracking-wider">DONE</button>
+                        <button onClick={() => setShowSettings(false)} className="w-full py-4 bg-gold text-ink rounded-[10px] font-bold hover:bg-[#ffcf70]">Done</button>
                     </div>
                 </div>
             </motion.div>
@@ -351,17 +344,17 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
          <div className="relative w-64 h-64 sm:w-80 sm:h-80 mb-16 flex items-center justify-center flex-shrink-0">
             {/* Dark sacred geometry background layer */}
             <div className="absolute inset-0 flex items-center justify-center opacity-10">
-                <Aperture className="w-full h-full text-amber-500" strokeWidth={0.5} />
+                <Aperture className="w-full h-full text-gold" strokeWidth={0.5} />
             </div>
 
             {/* Pulsing layers inspired by fibonacci */}
             {isActive && (
                 <div 
-                    className="absolute rounded-full transition-all duration-[50ms] ease-linear border-2 border-amber-400/30 mix-blend-screen"
+                    className="absolute rounded-full transition-all duration-[50ms] ease-linear border-2 border-[#5b5142] mix-blend-screen"
                     style={{
                         width: '100%',
                         height: '100%',
-                        background: currentPhase === 'inhale' ? 'radial-gradient(circle, rgba(251,191,36,0.15) 0%, rgba(251,191,36,0) 70%)' : 'rgba(251,191,36,0)',
+                        background: currentPhase === 'inhale' ? 'radial-gradient(circle, rgba(242,184,75,0.15) 0%, rgba(242,184,75,0) 70%)' : 'rgba(242,184,75,0)',
                         transform: currentPhase === 'inhale' ? `scale(${0.3 * globalScale + (1 - progressRatio) * 0.7 * globalScale})` : `scale(${1 * globalScale - (1 - progressRatio) * 0.7 * globalScale})`,
                         opacity: currentPhase === 'inhale' ? 1 - progressRatio * 0.3 : 0.7 + progressRatio * 0.3
                     }}
@@ -379,11 +372,11 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
                {Array.from({length: 6}).map((_, i) => (
                    <div
                        key={i}
-                       className="absolute inset-0 border border-amber-500/20 rounded-full m-auto transition-all duration-1000 ease-in-out"
+                       className="absolute inset-0 border border-[#5b5142] rounded-full m-auto transition-all duration-1000 ease-in-out"
                        style={{
                            width: `${100 / Math.pow(1.618, i)}%`,
                            height: `${100 / Math.pow(1.618, i)}%`,
-                           borderTopColor: isActive ? 'rgba(251,191,36,0.6)' : 'rgba(251,191,36,0.2)',
+                           borderTopColor: isActive ? 'rgba(242,184,75,0.6)' : 'rgba(242,184,75,0.2)',
                            borderRightColor: 'transparent',
                            transform: `rotate(${i * 45}deg) scale(${isActive ? globalScale : 1})`,
                        }}
@@ -391,16 +384,16 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
                ))}
             </div>
             
-            <div className="relative z-10 flex flex-col items-center justify-center text-center backdrop-blur-md rounded-full w-40 h-40 border border-amber-500/20 shadow-[0_0_50px_rgba(251,191,36,0.1)] bg-[#1A1513]/60">
-               <span className="text-xs font-bold text-amber-500/60 tracking-widest uppercase mb-1">
-                   {isActive ? currentStage.name : 'The Spark'}
+            <div className="relative z-10 flex flex-col items-center justify-center text-center rounded-full w-40 h-40 border border-[#5b5142] bg-ink">
+               <span className="text-sm font-bold text-gold mb-1">
+                   {isActive ? currentStage.name : 'Count'}
                </span>
-               <span className="text-3xl sm:text-4xl font-light tracking-tighter text-amber-50">
-                   {isActive ? (currentPhase === 'inhale' ? 'INHALE' : 'EXHALE') : 'READY'}
+               <span className="text-3xl sm:text-4xl font-medium text-gold">
+                   {isActive ? (currentPhase === 'inhale' ? 'In' : 'Out') : 'Ready'}
                </span>
                
                {isActive && (
-                  <span className="text-xs font-mono opacity-80 mt-2 uppercase tracking-widest text-amber-300 backdrop-blur-md px-3 py-1 rounded-full bg-amber-900/30">
+                  <span className="text-sm opacity-80 mt-2 text-gold px-3 py-1 rounded-full bg-[#2a251d]">
                       {phaseTimeLeft.toFixed(1)}s
                   </span>
                )}
@@ -416,7 +409,7 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
                         transition={{ duration: 0.5 }}
-                        className="text-lg sm:text-xl font-light tracking-wide text-amber-200/80 italic"
+                        className="text-lg sm:text-xl font-medium tracking-wide text-gold italic"
                     >
                         {currentPhase === 'inhale' ? currentStage.inCue : currentStage.exCue}
                     </motion.div>
@@ -425,7 +418,7 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
                     <motion.div 
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="text-sm font-light tracking-widest text-amber-500/50 uppercase"
+                        className="text-sm font-medium text-gold"
                     >
                         Align with the golden ratio
                     </motion.div>
@@ -433,16 +426,16 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
             </AnimatePresence>
          </div>
 
-         {/* Sequence Progress Bar */}
+         {/* Progress Bar */}
          {isActive && (
              <div className="w-full max-w-sm mb-12 px-6">
-                 <div className="flex justify-between text-[10px] font-bold text-amber-500/50 uppercase tracking-widest mb-2">
-                     <span>Sequence Progress</span>
+                 <div className="flex justify-between text-sm font-bold text-gold mb-2">
+                     <span>Progress</span>
                      <span>Step {planIndex + 1} of {sequencePlan.length}</span>
                  </div>
-                 <div className="w-full h-1.5 bg-[#2A2320] rounded-full overflow-hidden">
+                 <div className="w-full h-1.5 bg-[#2a251d] rounded-full overflow-hidden">
                      <div 
-                         className="h-full bg-amber-500 rounded-full transition-all duration-300"
+                         className="h-full bg-gold rounded-full transition-all duration-300 text-ink"
                          style={{ width: `${((planIndex + 1) / sequencePlan.length) * 100}%` }}
                      />
                  </div>
@@ -454,14 +447,14 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
             {!isActive ? (
                <button 
                   onClick={startSession}
-                  className="w-full max-w-xs px-10 py-5 rounded-full bg-amber-600 text-amber-50 font-bold hover:bg-amber-500 shadow-[0_0_30px_rgba(217,119,6,0.3)] tracking-wider flex items-center justify-center gap-2 transition-transform active:scale-95"
+                  className="w-full max-w-xs px-10 py-5 rounded-[10px] bg-gold text-ink font-bold hover:bg-[#ffcf70] flex items-center justify-center gap-2 transition-transform active:scale-95"
                >
-                  <Play className="w-5 h-5 fill-current" /> BEGIN SEQUENCE
+                  <Play className="w-5 h-5 fill-current" /> Start
                </button>
             ) : (
                <button 
                   onClick={endSession}
-                  className="p-5 rounded-full bg-[#2A2320] border border-amber-900/50 hover:bg-[#3A3330] shadow-xl text-amber-500/80 transition-colors"
+                  className="p-5 rounded-full bg-[#2a251d] border border-[#5b5142] hover:bg-[#4a4235] text-gold transition-colors"
                >
                   <Square className="w-6 h-6 fill-current text-opacity-50" />
                </button>
@@ -478,8 +471,8 @@ function SettingSlider({ label, value, min, max, step, onChange, color = 'teal' 
    return (
       <div className="space-y-3">
          <div className="flex justify-between text-sm">
-            <span className={isAmber ? "text-amber-500/50 font-bold uppercase tracking-widest text-xs" : "text-slate-400"}>{label}</span>
-            <span className={isAmber ? "font-mono text-amber-200" : "font-mono text-slate-200"}>{value.toFixed(step % 1 !== 0 ? 1 : 0)}</span>
+            <span className={isAmber ? "text-gold font-bold text-sm" : "text-[#e8dfcd]"}>{label}</span>
+            <span className={isAmber ? "text-gold" : "text-white"}>{value.toFixed(step % 1 !== 0 ? 1 : 0)}</span>
          </div>
          <input 
             type="range" 
@@ -488,7 +481,7 @@ function SettingSlider({ label, value, min, max, step, onChange, color = 'teal' 
             step={step}
             value={value} 
             onChange={(e) => onChange(parseFloat(e.target.value))} 
-            className={`w-full h-1 ${isAmber ? 'bg-[#2A2320] accent-amber-500' : 'bg-slate-700 accent-teal-500'} rounded-lg appearance-none cursor-pointer`}
+            className={`w-full h-1 ${isAmber ? 'bg-[#2a251d] accent-gold' : 'bg-[#4a4235] accent-gold'} rounded-lg cursor-pointer`}
          />
       </div>
    );

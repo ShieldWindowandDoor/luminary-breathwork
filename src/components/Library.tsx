@@ -13,8 +13,9 @@ import Calming48Breathing from "./exercises/Calming48Breathing";
 import FibonacciBreathing from "./exercises/FibonacciBreathing";
 import GuidedPattern from "./exercises/GuidedPattern";
 import { EXERCISE_CATALOG, GOALS, getExercise, type Goal, type Level } from "@/lib/catalog";
+import Stage from "./ui/Stage";
 import { useAppContext } from "@/lib/store";
-import { Chip } from "./ui/controls";
+import { Chip, ScreenTitle } from "./ui/controls";
 
 const DEDICATED: Record<string, ComponentType<{ onBack?: () => void }>> = {
   alternate_nostril: AlternateNostril,
@@ -67,33 +68,33 @@ export default function Library() {
     const Dedicated = DEDICATED[activeId];
     if (Dedicated) {
       return (
-        <div className="w-full h-full relative">
+        <Stage tall>
+        <div className="absolute inset-0">
           <Dedicated onBack={close} />
         </div>
+        </Stage>
       );
     }
     if (exercise.pattern) {
-      return <GuidedPattern exercise={exercise} onBack={close} />;
+      return (
+        <Stage tall>
+          <GuidedPattern exercise={exercise} onBack={close} />
+        </Stage>
+      );
     }
   }
 
   return (
     <div
-      className="flex flex-col h-full overflow-y-auto p-4 md:p-8"
-      style={{ scrollbarWidth: "none" }}
+      className="flex flex-col"
     >
-      <div className="mb-6">
-        <h2 className="text-3xl font-light tracking-tight">Exercise Library</h2>
-        <p className="text-slate-400 mt-2">
-          {EXERCISE_CATALOG.length} techniques · filter by goal, level, or favorites
-        </p>
-      </div>
+      <ScreenTitle title="Exercises">{EXERCISE_CATALOG.length} ways to breathe. Pick what you want help with.</ScreenTitle>
 
       <input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search techniques..."
-        className="mb-4 w-full bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3 text-sm outline-none focus:border-indigo-500"
+        placeholder="Search"
+        className="mb-4 w-full bg-white border border-line rounded-2xl px-4 py-3 text-sm outline-none focus:border-iris"
       />
 
       <div className="flex flex-wrap gap-2 mb-3">
@@ -116,7 +117,7 @@ export default function Library() {
           </Chip>
         ))}
         <Chip active={onlyFav} onClick={() => setOnlyFav(!onlyFav)}>
-          Favorites
+          Starred
         </Chip>
       </div>
 
@@ -124,33 +125,30 @@ export default function Library() {
         {filtered.map((ex) => (
           <div
             key={ex.id}
-            className="text-left group relative overflow-hidden rounded-3xl bg-slate-900 border border-slate-800 p-6 shadow-xl"
+            className="text-left group relative overflow-hidden rounded-3xl bg-white border border-line p-6"
           >
-            <div
-              className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${ex.color} opacity-10 rounded-bl-full blur-2xl`}
-            />
             <div className="relative z-10 flex flex-col h-full">
               <div className="flex justify-between items-start mb-4">
-                <span className="text-[10px] uppercase tracking-widest font-bold bg-slate-800 text-slate-300 px-3 py-1 rounded-full">
+                <span className="text-sm font-bold bg-sand text-body px-3 py-1 rounded-full">
                   {ex.level}
                 </span>
                 <button
                   onClick={() => toggleFavorite(ex.id)}
-                  className="p-2 rounded-full hover:bg-slate-800"
+                  className="p-2 rounded-full hover:bg-sand"
                 >
                   <Star
-                    className={`w-4 h-4 ${favorites.includes(ex.id) ? "fill-amber-400 text-amber-400" : "text-slate-500"}`}
+                    className={`w-4 h-4 ${favorites.includes(ex.id) ? "fill-gold text-rust" : "text-soft"}`}
                   />
                 </button>
               </div>
-              <h3 className="text-xl font-bold text-white mb-1">{ex.title}</h3>
-              <p className="text-sm font-medium text-indigo-400 mb-3">{ex.subtitle}</p>
-              <p className="text-sm text-slate-400 leading-relaxed mb-4">{ex.description}</p>
+              <h3 className="text-xl font-bold text-ink mb-1">{ex.title}</h3>
+              <p className="text-sm font-medium text-iris mb-3">{ex.subtitle}</p>
+              <p className="text-sm text-body leading-relaxed mb-4">{ex.description}</p>
               <div className="flex flex-wrap gap-1 mb-4">
                 {ex.goals.map((g) => (
                   <span
                     key={g}
-                    className="text-[10px] uppercase tracking-widest text-slate-500 bg-slate-800 px-2 py-1 rounded-full"
+                    className="text-sm text-soft bg-sand px-2 py-1 rounded-full"
                   >
                     {g}
                   </span>
@@ -158,9 +156,9 @@ export default function Library() {
               </div>
               <button
                 onClick={() => setActiveId(ex.id)}
-                className="flex items-center text-sm font-bold text-slate-300 group-hover:text-white"
+                className="flex items-center text-sm font-bold text-body group-hover:text-ink"
               >
-                START PRACTICE <ArrowLeft className="w-4 h-4 ml-2 rotate-180" />
+                Start <ArrowLeft className="w-4 h-4 ml-2 rotate-180" />
               </button>
             </div>
           </div>

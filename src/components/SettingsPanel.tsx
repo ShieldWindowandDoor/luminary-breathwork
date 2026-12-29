@@ -1,52 +1,26 @@
 "use client";
 
 import { useAppContext } from "@/lib/store";
-import { SettingSlider } from "./ui/controls";
+import { SettingSlider, ScreenTitle, Switch } from "./ui/controls";
 import AuthPanel from "./AuthPanel";
 
 export default function SettingsPanel() {
   const { settings, updateSettings, setSafetyModalOpen } = useAppContext();
-  const night = settings.theme !== "day";
 
   return (
-    <div className="h-full overflow-y-auto p-4 md:p-8" style={{ scrollbarWidth: "none" }}>
-      <h2 className="text-3xl font-light mb-2">Settings</h2>
-      <p className="mb-8">
-        Appearance is saved on this device. Sign in to keep stats in the cloud.
-      </p>
+    <div>
+      <ScreenTitle title="Settings">Sign in to keep your record on every device.</ScreenTitle>
 
       <div className="space-y-6 max-w-lg pb-16">
         <AuthPanel />
 
-        <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-4">
-          <h3 className="text-xl font-light">Appearance</h3>
-          <div className="flex gap-2">
-            <button
-              onClick={() => updateSettings({ theme: "night" })}
-              className={`flex-1 py-3 rounded-xl font-bold ${night ? "bg-indigo-600" : "bg-slate-800"}`}
-            >
-              Night
-            </button>
-            <button
-              onClick={() => updateSettings({ theme: "day" })}
-              className={`flex-1 py-3 rounded-xl font-bold ${!night ? "bg-indigo-600" : "bg-slate-800"}`}
-            >
-              Day
-            </button>
-          </div>
-          <p>
-            Night is the default look. Day mode lightens the background. Night
-            mode uses larger, brighter type for contrast.
-          </p>
-        </div>
-
-        <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-4">
+        <div className="p-6 rounded-3xl bg-white border border-line space-y-4">
           <label className="block">
             Display name
             <input
               value={settings.displayName}
               onChange={(e) => updateSettings({ displayName: e.target.value })}
-              className="mt-2 w-full bg-slate-800 rounded-xl px-4 py-3 outline-none"
+              className="mt-2 w-full border border-edge bg-white rounded-xl px-4 py-3 outline-none"
             />
           </label>
           <SettingSlider
@@ -59,14 +33,14 @@ export default function SettingsPanel() {
           />
         </div>
 
-        <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-4">
-          <Toggle
-            label="Phase bells"
+        <div className="p-6 rounded-3xl bg-white border border-line space-y-4">
+          <Switch
+            label="Bell on each change"
             on={settings.bells}
             onToggle={() => updateSettings({ bells: !settings.bells })}
           />
-          <Toggle
-            label="Background tone"
+          <Switch
+            label="Low background tone"
             on={settings.backgroundSound}
             onToggle={() => updateSettings({ backgroundSound: !settings.backgroundSound })}
           />
@@ -74,27 +48,11 @@ export default function SettingsPanel() {
 
         <button
           onClick={() => setSafetyModalOpen(true)}
-          className="w-full py-4 rounded-full bg-slate-800 font-bold"
+          className="w-full py-4 rounded-[10px] bg-sand font-bold"
         >
-          Safety & disclaimer
+          Read the safety notes
         </button>
       </div>
-    </div>
-  );
-}
-
-function Toggle({ label, on, onToggle }: { label: string; on: boolean; onToggle: () => void }) {
-  return (
-    <div className="flex items-center justify-between">
-      <span>{label}</span>
-      <button
-        onClick={onToggle}
-        className={`w-10 h-5 rounded-full relative ${on ? "bg-indigo-600" : "bg-slate-700"}`}
-      >
-        <div
-          className={`absolute top-1 w-3 h-3 bg-white rounded-full ${on ? "right-1" : "left-1"}`}
-        />
-      </button>
     </div>
   );
 }

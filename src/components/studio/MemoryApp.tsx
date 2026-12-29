@@ -5,13 +5,15 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import {
   digits,
   FACES,
+  isWoman,
   nbackStream,
   NBACK_MATCHES,
   people,
   pick,
-  WORDS,
   type Person,
+  type Who,
 } from "@/lib/memory/banks";
+import { drawWords, recalled, type WordKind } from "@/lib/memory/words";
 import { loadMemoryBests, saveMemoryBest, type MemoryId } from "@/lib/memory/scores";
 import { grantXp } from "@/lib/xp";
 import { dailyPracticeSource } from "@/lib/xp-catalog";
@@ -46,18 +48,18 @@ const DRILLS: Drill[] = [
   {
     id: "names",
     name: "Names",
-    best: (n) => `${n} of 5`,
-    how: "Meet six people in fourteen seconds, then pick the right name for five of them.",
+    best: (n) => `${n} names`,
+    how: "Learn the faces and their names, then pick the right name for each one.",
     tip: "Turn the name into a picture and attach it to something you notice on the face.",
-    aim: "Two or three right is a good start. Five means the pictures are working.",
+    aim: "Four or five right is a good start. Try men only or women only when mixed rounds get easy.",
   },
   {
     id: "words",
     name: "Word list",
-    best: (n) => `${n} of 12`,
-    how: "Twelve words show for ten seconds. Type every one you remember, in any order.",
+    best: (n) => `${n} words`,
+    how: "Read the words, then type every one you remember, in any order. Small spelling slips still count.",
     tip: "Link the words into one short, odd story, or place them around your home.",
-    aim: "Six is solid without a method. A story can get you to nine or more.",
+    aim: "Six out of twelve is solid without a method. A story can get you to nine or more.",
   },
   {
     id: "nback",
@@ -276,6 +278,98 @@ function Countdown({ ms }: { ms: number }) {
   );
 }
 
+function Stepper({
+  label,
+  value,
+  text,
+  min,
+  max,
+  onStep,
+}: {
+  label: string;
+  value: number;
+  text: string;
+  min: number;
+  max: number;
+  onStep: (n: number) => void;
+}) {
+  const btn = "h-10 w-10 rounded-[8px] bg-white/15 text-xl font-bold hover:bg-white/25 disabled:opacity-40";
+  return (
+    <OptionRow label={label}>
+      <span className="flex items-center gap-2">
+        <button type="button" aria-label={`${label}: less`} className={btn} disabled={value <= min} onClick={() => onStep(value - 1)}>
+          −
+        </button>
+        <span className="w-24 text-center font-bold tabular-nums">{text}</span>
+        <button type="button" aria-label={`${label}: more`} className={btn} disabled={value >= max} onClick={() => onStep(value + 1)}>
+          +
+        </button>
+      </span>
+    </OptionRow>
+  );
+}
+
+function OptionRow({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <span className="font-semibold">{label}</span>
+      {children}
+    </div>
+  );
+}
+
+function TimeSlider({
+  label,
+  value,
+  text,
+  min,
+  max,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  text: string;
+  min: number;
+  max: number;
+  onChange: (n: number) => void;
+}) {
+  return (
+    <label className="block">
+      <span className="flex justify-between gap-3 font-semibold">
+        {label}
+        <span className="tabular-nums">{text}</span>
+      </span>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={0.5}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="mt-1 h-8 w-full cursor-pointer accent-gold"
+      />
+    </label>
+  );
+}
+
+const optionsBox = "mt-6 space-y-4 border-t border-white/20 pt-5 disabled:opacity-50";
+
+function readOptions<T>(key: string): Partial<T> {
+  try {
+    return (JSON.parse(localStorage.getItem(key) || "{}") ?? {}) as Partial<T>;
+  } catch {
+    return {};
+  }
+}
+
+function writeOptions(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Private browsing: the choice lasts until the page closes.
+  }
+}
+
 type SpanOptions = { start: number; climb: boolean; seconds: number; extra: number };
 const SPAN_KEY = "lum-memory-numbers-v1";
 const SPAN_DEFAULTS: SpanOptions = { start: 4, climb: true, seconds: 2.5, extra: 0.5 };
@@ -284,17 +378,13 @@ const SPAN_MAX = 20;
 const clamp = (n: number, low: number, high: number) => Math.min(high, Math.max(low, n));
 
 function loadSpanOptions(): SpanOptions {
-  try {
-    const s = JSON.parse(localStorage.getItem(SPAN_KEY) || "{}") as Partial<SpanOptions>;
-    return {
-      start: clamp(Math.round(Number(s.start ?? SPAN_DEFAULTS.start)) || SPAN_DEFAULTS.start, SPAN_MIN, SPAN_MAX),
-      climb: s.climb ?? SPAN_DEFAULTS.climb,
-      seconds: clamp(Number(s.seconds ?? SPAN_DEFAULTS.seconds) || SPAN_DEFAULTS.seconds, 0.5, 20),
-      extra: [0, 0.5, 1, 2].includes(Number(s.extra)) ? Number(s.extra) : SPAN_DEFAULTS.extra,
-    };
-  } catch {
-    return SPAN_DEFAULTS;
-  }
+  const s = readOptions<SpanOptions>(SPAN_KEY);
+  return {
+    start: clamp(Math.round(Number(s.start)) || SPAN_DEFAULTS.start, SPAN_MIN, SPAN_MAX),
+    climb: s.climb ?? SPAN_DEFAULTS.climb,
+    seconds: clamp(Number(s.seconds) || SPAN_DEFAULTS.seconds, 0.5, 20),
+    extra: [0, 0.5, 1, 2].includes(Number(s.extra)) ? Number(s.extra) : SPAN_DEFAULTS.extra,
+  };
 }
 
 /** The time you set is for four digits. Each digit after that can add a little more. */
@@ -328,11 +418,7 @@ function SpanDrill({ onBest }: { onBest: (n: number) => void }) {
   const change = (patch: Partial<SpanOptions>) => {
     const next = { ...opts, ...patch };
     setOpts(next);
-    try {
-      localStorage.setItem(SPAN_KEY, JSON.stringify(next));
-    } catch {
-      // Private browsing: the choice lasts until the page closes.
-    }
+    writeOptions(SPAN_KEY, next);
   };
 
   const startAgain = () => {
@@ -385,9 +471,6 @@ function SpanDrill({ onBest }: { onBest: (n: number) => void }) {
       setNote(`You typed ${got}. Try ${len} digits again.`);
     }
   };
-
-  const stepBtn =
-    "h-10 w-10 rounded-[8px] bg-white/15 text-xl font-bold hover:bg-white/25 disabled:opacity-40";
 
   return (
     <>
@@ -456,22 +539,10 @@ function SpanDrill({ onBest }: { onBest: (n: number) => void }) {
         </button>
       </form>
 
-      <fieldset disabled={busy} className="mt-6 space-y-4 border-t border-white/20 pt-5 disabled:opacity-50">
+      <fieldset disabled={busy} className={optionsBox}>
         <legend className="sr-only">Options</legend>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="font-semibold">Number length</span>
-          <span className="flex items-center gap-2">
-            <button type="button" aria-label="Shorter" className={stepBtn} disabled={len <= SPAN_MIN} onClick={() => setLength(len - 1)}>
-              −
-            </button>
-            <span className="w-24 text-center font-bold tabular-nums">{len} digits</span>
-            <button type="button" aria-label="Longer" className={stepBtn} disabled={len >= SPAN_MAX} onClick={() => setLength(len + 1)}>
-              +
-            </button>
-          </span>
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="font-semibold">When you get it right</span>
+        <Stepper label="Number length" value={len} text={`${len} digits`} min={SPAN_MIN} max={SPAN_MAX} onStep={setLength} />
+        <OptionRow label="When you get it right">
           <Segments
             label="When you get it right"
             options={[["up", "Add a digit"], ["stay", "Stay at this length"]]}
@@ -481,31 +552,23 @@ function SpanDrill({ onBest }: { onBest: (n: number) => void }) {
               startAgain();
             }}
           />
-        </div>
-        <label className="block">
-          <span className="flex justify-between gap-3 font-semibold">
-            Time to memorize {opts.extra > 0 ? "4 digits" : ""}
-            <span className="tabular-nums">{secs(opts.seconds)}</span>
-          </span>
-          <input
-            type="range"
-            min={0.5}
-            max={20}
-            step={0.5}
-            value={opts.seconds}
-            onChange={(e) => change({ seconds: Number(e.target.value) })}
-            className="mt-1 h-8 w-full cursor-pointer accent-gold"
-          />
-        </label>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="font-semibold">Extra time per added digit</span>
+        </OptionRow>
+        <TimeSlider
+          label={opts.extra > 0 ? "Time to memorize 4 digits" : "Time to memorize"}
+          value={opts.seconds}
+          text={secs(opts.seconds)}
+          min={0.5}
+          max={20}
+          onChange={(seconds) => change({ seconds })}
+        />
+        <OptionRow label="Extra time per added digit">
           <Segments
             label="Extra time per added digit"
             options={[[0, "None"], [0.5, "½ s"], [1, "1 s"], [2, "2 s"]]}
             value={opts.extra}
             onPick={(v) => change({ extra: v })}
           />
-        </div>
+        </OptionRow>
         <p className="text-white/85">
           {opts.extra > 0
             ? `You get ${[4, 7, 10].map((n) => `${secs(spanSeconds(opts, n))} for ${n} digits`).join(", ")}.`
@@ -614,29 +677,70 @@ function Result({ big, children }: { big: string; children?: ReactNode }) {
   );
 }
 
-const STUDY_MS = 14000;
+type NameOptions = { who: Who; count: number; climb: boolean; seconds: number };
+const NAMES_KEY = "lum-memory-names-v1";
+const NAMES_DEFAULTS: NameOptions = { who: "both", count: 6, climb: true, seconds: 2.5 };
+const NAMES_MIN = 3;
+const NAMES_MAX = 16;
+
+function loadNameOptions(): NameOptions {
+  const s = readOptions<NameOptions>(NAMES_KEY);
+  return {
+    who: s.who === "men" || s.who === "women" ? s.who : "both",
+    count: clamp(Math.round(Number(s.count)) || NAMES_DEFAULTS.count, NAMES_MIN, NAMES_MAX),
+    climb: s.climb ?? NAMES_DEFAULTS.climb,
+    seconds: clamp(Number(s.seconds) || NAMES_DEFAULTS.seconds, 0.5, 10),
+  };
+}
+
 const fullName = (p: Person) => `${p.first} ${p.last}`;
 
+/** Three wrong names. At least one fits the photo, so the answer never stands out on its own. */
+function wrongNames(list: Person[], who: Person): Person[] {
+  const rest = list.filter((p) => p.id !== who.id);
+  const fits = pick(rest.filter((p) => isWoman(p) === isWoman(who)), 1);
+  return [...fits, ...pick(rest.filter((p) => !fits.includes(p)), 3 - fits.length)];
+}
+
 function NamesDrill({ onBest }: { onBest: (n: number) => void }) {
+  const [settings, setSettings] = useState<NameOptions>(NAMES_DEFAULTS);
+  const [count, setCount] = useState(NAMES_DEFAULTS.count);
   const [queue, setQueue] = useState<Person[]>([]);
   const [phase, setPhase] = useState<"idle" | "study" | "quiz" | "done">("idle");
   const [q, setQ] = useState(0);
   const [opts, setOpts] = useState<string[]>([]);
   const [right, setRight] = useState(0);
   const [chosen, setChosen] = useState("");
+  const [note, setNote] = useState("");
   const { after } = useTimer();
+  const startQuiz = useRef<() => void>(() => {});
+  const next = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (phase === "done") next.current?.focus({ preventScroll: true });
+  }, [phase]);
+
+  useEffect(() => {
+    const saved = loadNameOptions();
+    setSettings(saved);
+    setCount(saved.count);
+  }, []);
+
+  const change = (patch: Partial<NameOptions>) => {
+    const next = { ...settings, ...patch };
+    setSettings(next);
+    writeOptions(NAMES_KEY, next);
+  };
 
   const ask = (list: Person[], qi: number) => {
-    const name = fullName(list[qi]);
-    const others = pick(list.map(fullName).filter((x) => x !== name), 3);
-    setOpts(pick([name, ...others], 4));
+    setOpts(pick([list[qi], ...wrongNames(list, list[qi])].map(fullName), 4));
     setChosen("");
     setQ(qi);
     setPhase("quiz");
   };
 
   const begin = () => {
-    const cast = people(6);
+    const cast = people(count, settings.who);
     const order = pick(cast, cast.length);
     setQueue(cast);
     setRight(0);
@@ -646,9 +750,26 @@ function NamesDrill({ onBest }: { onBest: (n: number) => void }) {
       ask(order, 0);
     };
     startQuiz.current = quiz;
-    after(STUDY_MS, quiz);
+    after(settings.seconds * count * 1000, quiz);
   };
-  const startQuiz = useRef<() => void>(() => {});
+
+  const finish = (score: number) => {
+    const total = queue.length;
+    onBest(score);
+    setPhase("done");
+    if (!settings.climb) {
+      setNote(score === total ? "Every one." : "Try a sillier picture for each name next time.");
+    } else if (score === total) {
+      const next = Math.min(NAMES_MAX, total + 1);
+      setCount(next);
+      setNote(`Every one. Next round: ${next} faces.`);
+    } else if (score < total / 2 && total > NAMES_MIN) {
+      setCount(total - 1);
+      setNote(`Next round: ${total - 1} faces.`);
+    } else {
+      setNote(`Get all ${total} right to add another face.`);
+    }
+  };
 
   const answer = (name: string) => {
     if (chosen) return;
@@ -656,10 +777,8 @@ function NamesDrill({ onBest }: { onBest: (n: number) => void }) {
     setChosen(name);
     setRight(score);
     after(1100, () => {
-      if (q + 1 >= 5) {
-        onBest(score);
-        setPhase("done");
-      } else ask(queue, q + 1);
+      if (q + 1 >= queue.length) finish(score);
+      else ask(queue, q + 1);
     });
   };
 
@@ -667,18 +786,18 @@ function NamesDrill({ onBest }: { onBest: (n: number) => void }) {
     return (
       <>
         <StageTop
-          left="Learn these six"
+          left={`Learn these ${queue.length}`}
           right={
             <button className={seg(false)} onClick={() => after(0, startQuiz.current)}>
               I’m ready
             </button>
           }
         />
-        <Countdown ms={STUDY_MS} />
-        <div className="mt-5 grid flex-1 grid-cols-3 content-center gap-3 sm:gap-4">
+        <Countdown ms={settings.seconds * queue.length * 1000} />
+        <div className={`mt-5 grid flex-1 grid-cols-3 content-center gap-3 sm:gap-4 ${queue.length > 6 ? "sm:grid-cols-4" : ""}`}>
           {queue.map((p) => (
             <figure key={p.id} className="text-center">
-              <img src={p.photo} alt="" className="mx-auto h-28 w-full max-w-36 rounded-xl object-cover sm:h-36" />
+              <img src={p.photo} alt="" className="mx-auto aspect-square w-full max-w-36 rounded-xl object-cover object-[50%_20%]" />
               <figcaption className="mt-2 text-sm font-semibold leading-tight sm:text-base">{fullName(p)}</figcaption>
             </figure>
           ))}
@@ -690,7 +809,7 @@ function NamesDrill({ onBest }: { onBest: (n: number) => void }) {
     const correct = fullName(queue[q]);
     return (
       <>
-        <StageTop left="Who is this?" right={`${q + 1} of 5`} />
+        <StageTop left="Who is this?" right={`${q + 1} of ${queue.length}`} />
         <div className="flex flex-1 items-center justify-center py-6">
           <img src={queue[q].photo} alt="Person to name" className="h-52 w-44 rounded-2xl object-cover" />
         </div>
@@ -717,69 +836,166 @@ function NamesDrill({ onBest }: { onBest: (n: number) => void }) {
 
   return (
     <>
-      <StageTop left="Six faces, six names" />
+      <StageTop left={`${count} faces next`} />
       <div className="flex flex-1 items-center justify-center py-8">
         {phase === "done" ? (
-          <Result big={`${right} of 5`}>
-            {right === 5 ? "Every one. The next round has new names." : "Try a sillier picture for each name next time."}
-          </Result>
+          <Result big={`${right} of ${queue.length}`}>{note}</Result>
         ) : (
           <span className="text-5xl font-bold">Ready?</span>
         )}
       </div>
-      <button className={`${goldBtn} w-full py-4`} onClick={begin}>
-        {phase === "done" ? "Play again" : "Start"}
+      <button ref={next} className={`${goldBtn} w-full py-4`} onClick={begin}>
+        {phase === "done" ? "Next round" : "Start"}
       </button>
+
+      <fieldset className={optionsBox}>
+        <legend className="sr-only">Options</legend>
+        <OptionRow label="Faces">
+          <Segments
+            label="Faces"
+            options={[["both", "Both"], ["women", "Women"], ["men", "Men"]]}
+            value={settings.who}
+            onPick={(who) => change({ who })}
+          />
+        </OptionRow>
+        <p className="text-white/85">
+          Women only or men only is harder, because every name could fit every face.
+        </p>
+        <Stepper
+          label="How many"
+          value={count}
+          text={`${count} faces`}
+          min={NAMES_MIN}
+          max={NAMES_MAX}
+          onStep={(n) => {
+            setCount(n);
+            change({ count: n });
+            setPhase("idle");
+          }}
+        />
+        <OptionRow label="When you get them all">
+          <Segments
+            label="When you get them all"
+            options={[["up", "Add a face"], ["stay", "Stay at this number"]]}
+            value={settings.climb ? "up" : "stay"}
+            onPick={(v) => {
+              change({ climb: v === "up", count });
+              setPhase("idle");
+            }}
+          />
+        </OptionRow>
+        <TimeSlider
+          label="Time per face"
+          value={settings.seconds}
+          text={`${secs(settings.seconds)}, ${secs(settings.seconds * count)} in all`}
+          min={0.5}
+          max={10}
+          onChange={(seconds) => change({ seconds })}
+        />
+      </fieldset>
     </>
   );
 }
 
-const WORDS_MS = 10000;
+type WordOptions = { kind: WordKind; count: number; climb: boolean; seconds: number };
+const WORDS_KEY = "lum-memory-words-v1";
+const WORDS_DEFAULTS: WordOptions = { kind: "mixed", count: 12, climb: true, seconds: 1 };
+const WORDS_MIN = 4;
+const WORDS_MAX = 30;
+/** Eight in ten moves you up. */
+const wordsToPass = (n: number) => Math.ceil(n * 0.8);
+
+function loadWordOptions(): WordOptions {
+  const s = readOptions<WordOptions>(WORDS_KEY);
+  return {
+    kind: s.kind === "short" || s.kind === "long" ? s.kind : "mixed",
+    count: clamp(Math.round(Number(s.count)) || WORDS_DEFAULTS.count, WORDS_MIN, WORDS_MAX),
+    climb: s.climb ?? WORDS_DEFAULTS.climb,
+    seconds: clamp(Number(s.seconds) || WORDS_DEFAULTS.seconds, 0.5, 6),
+  };
+}
 
 function WordsDrill({ onBest }: { onBest: (n: number) => void }) {
+  const [settings, setSettings] = useState<WordOptions>(WORDS_DEFAULTS);
+  const [count, setCount] = useState(WORDS_DEFAULTS.count);
   const [list, setList] = useState<string[]>([]);
   const [phase, setPhase] = useState<"idle" | "show" | "type" | "done">("idle");
   const [recall, setRecall] = useState("");
   const [got, setGot] = useState<Set<string>>(new Set());
+  const [note, setNote] = useState("");
   const { after } = useTimer();
   const box = useRef<HTMLTextAreaElement>(null);
+  const next = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const saved = loadWordOptions();
+    setSettings(saved);
+    setCount(saved.count);
+  }, []);
 
   useEffect(() => {
     if (phase === "type") box.current?.focus({ preventScroll: true });
+    if (phase === "done") next.current?.focus({ preventScroll: true });
   }, [phase]);
 
+  const change = (patch: Partial<WordOptions>) => {
+    const updated = { ...settings, ...patch };
+    setSettings(updated);
+    writeOptions(WORDS_KEY, updated);
+  };
+
   const deal = () => {
-    setList(pick(WORDS, 12));
+    setList(drawWords(settings.kind, count));
     setRecall("");
     setPhase("show");
-    after(WORDS_MS, () => setPhase("type"));
+    after(settings.seconds * count * 1000, () => setPhase("type"));
   };
 
   const check = () => {
-    const typed = new Set(recall.toLowerCase().split(/[^a-z]+/).filter(Boolean));
-    const found = new Set(list.filter((w) => typed.has(w)));
+    const found = recalled(list, recall);
+    const total = list.length;
     setGot(found);
     onBest(found.size);
     setPhase("done");
+    if (!settings.climb) {
+      setNote("");
+    } else if (found.size >= wordsToPass(total)) {
+      const up = Math.min(WORDS_MAX, total + 1);
+      setCount(up);
+      setNote(`Well done. Next round: ${up} words.`);
+    } else if (found.size < total / 3 && total > WORDS_MIN) {
+      setCount(total - 1);
+      setNote(`Next round: ${total - 1} words.`);
+    } else {
+      setNote(`Get ${wordsToPass(total)} to add another word.`);
+    }
   };
+
+  const crowded = list.length > 15;
 
   return (
     <>
       <StageTop
         left={
-          phase === "show" ? "Read them all" : phase === "type" ? "What do you remember?" : phase === "done" ? `${got.size} of 12` : "Twelve words, ten seconds"
+          phase === "show"
+            ? "Read them all"
+            : phase === "type"
+              ? "What do you remember?"
+              : phase === "done"
+                ? `${got.size} of ${list.length}`
+                : `${count} words next`
         }
       />
-      {phase === "show" && <Countdown ms={WORDS_MS} />}
+      {phase === "show" && <Countdown ms={settings.seconds * list.length * 1000} />}
       <div className="flex flex-1 flex-col justify-center py-6">
         {phase === "idle" && <span className="text-center text-5xl font-bold">Ready?</span>}
         {(phase === "show" || phase === "done") && (
-          <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          <ul className={`grid grid-cols-2 gap-2 sm:grid-cols-3 ${crowded ? "" : "sm:gap-2.5"}`}>
             {list.map((w) => (
               <li
                 key={w}
-                className={`rounded-[10px] px-3 py-3 text-center text-lg font-semibold ${
-                  phase === "show" ? "bg-white text-ink" : got.has(w) ? "bg-[#2f9e68] text-white" : "bg-white/12 text-white/80"
+                className={`rounded-[10px] px-2 text-center font-semibold ${crowded ? "py-1.5 text-base" : "py-3 text-lg"} ${
+                  phase === "show" ? "bg-white text-ink" : got.has(w) ? "bg-[#1f7a4d] text-white" : "bg-white/12 text-white/80"
                 }`}
               >
                 {w}
@@ -788,24 +1004,86 @@ function WordsDrill({ onBest }: { onBest: (n: number) => void }) {
           </ul>
         )}
         {phase === "type" && (
-          <textarea
-            ref={box}
-            value={recall}
-            onChange={(e) => setRecall(e.target.value)}
-            aria-label="Words you remember"
-            placeholder="river, lamp, coin"
-            className="min-h-48 w-full rounded-xl bg-white p-4 text-lg text-ink outline-none placeholder:text-soft/60 focus:ring-3 focus:ring-gold"
-          />
+          <>
+            <textarea
+              ref={box}
+              value={recall}
+              onChange={(e) => setRecall(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.repeat && recall.trim() && /\n\s*$/.test(recall)) {
+                  e.preventDefault();
+                  check();
+                }
+              }}
+              aria-label="Words you remember"
+              className="min-h-48 w-full rounded-xl bg-white p-4 text-lg text-ink outline-none focus:ring-3 focus:ring-gold"
+            />
+            <p className="mt-2 text-white/85">Put a space or Enter between words. Press Enter twice to check.</p>
+          </>
         )}
+        {phase === "done" && note && <p className="mt-5 text-center text-white/85" role="status">{note}</p>}
       </div>
       {phase !== "show" && (
         <button
+          ref={next}
           className={`${goldBtn} w-full py-4`}
           disabled={phase === "type" && !recall.trim()}
           onClick={phase === "type" ? check : deal}
         >
-          {phase === "type" ? "Check" : phase === "done" ? "Play again" : "Start"}
+          {phase === "type" ? "Check" : phase === "done" ? "Next round" : "Start"}
         </button>
+      )}
+
+      {(phase === "idle" || phase === "done") && (
+        <fieldset className={optionsBox}>
+          <legend className="sr-only">Options</legend>
+          <OptionRow label="Words">
+            <Segments
+              label="Words"
+              options={[["short", "Short"], ["mixed", "Mixed"], ["long", "Long"]]}
+              value={settings.kind}
+              onPick={(kind) => change({ kind })}
+            />
+          </OptionRow>
+          <p className="text-white/85">
+            {settings.kind === "short"
+              ? "One syllable each, like boat and lamp."
+              : settings.kind === "long"
+                ? "Three syllables or more, like harmonica and hypothesis."
+                : "Some short, some long."}
+          </p>
+          <Stepper
+            label="How many"
+            value={count}
+            text={`${count} words`}
+            min={WORDS_MIN}
+            max={WORDS_MAX}
+            onStep={(n) => {
+              setCount(n);
+              change({ count: n });
+              setPhase("idle");
+            }}
+          />
+          <OptionRow label={`When you get ${wordsToPass(count)} or more`}>
+            <Segments
+              label="When you do well"
+              options={[["up", "Add a word"], ["stay", "Stay at this number"]]}
+              value={settings.climb ? "up" : "stay"}
+              onPick={(v) => {
+                change({ climb: v === "up", count });
+                setPhase("idle");
+              }}
+            />
+          </OptionRow>
+          <TimeSlider
+            label="Time per word"
+            value={settings.seconds}
+            text={`${secs(settings.seconds)}, ${secs(settings.seconds * count)} in all`}
+            min={0.5}
+            max={6}
+            onChange={(seconds) => change({ seconds })}
+          />
+        </fieldset>
       )}
     </>
   );

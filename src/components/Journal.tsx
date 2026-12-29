@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useAppContext } from "@/lib/store";
-import { Chip } from "./ui/controls";
+import { Chip, ScreenTitle } from "./ui/controls";
 
 const TAGS = ["calm", "wired", "tired", "sore", "clear", "anxious"];
 
@@ -17,12 +17,11 @@ export default function Journal() {
     setTags((prev) => (prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]));
 
   return (
-    <div className="h-full overflow-y-auto p-4 md:p-8" style={{ scrollbarWidth: "none" }}>
-      <h2 className="text-3xl font-light mb-2">Journal</h2>
-      <p className="text-slate-400 mb-8">Check in after practice. Mood and energy stay on this device.</p>
+    <div>
+      <ScreenTitle title="Journal">Jot down how you felt after a session. Looking back shows you which exercises suit you.</ScreenTitle>
 
-      <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 mb-8 space-y-5">
-        <label className="block text-sm text-slate-400">
+      <div className="p-6 rounded-3xl bg-white border border-line mb-8 space-y-5">
+        <label className="block text-sm text-body">
           Mood {mood}/5
           <input
             type="range"
@@ -30,10 +29,10 @@ export default function Journal() {
             max={5}
             value={mood}
             onChange={(e) => setMood(Number(e.target.value))}
-            className="w-full mt-2 accent-indigo-500"
+            className="w-full mt-2 accent-iris"
           />
         </label>
-        <label className="block text-sm text-slate-400">
+        <label className="block text-sm text-body">
           Energy {energy}/5
           <input
             type="range"
@@ -41,7 +40,7 @@ export default function Journal() {
             max={5}
             value={energy}
             onChange={(e) => setEnergy(Number(e.target.value))}
-            className="w-full mt-2 accent-indigo-500"
+            className="w-full mt-2 accent-iris"
           />
         </label>
         <div className="flex flex-wrap gap-2">
@@ -54,8 +53,8 @@ export default function Journal() {
         <textarea
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          placeholder="What did you notice?"
-          className="w-full h-28 bg-slate-800 rounded-2xl p-4 text-sm outline-none"
+          placeholder="How did it go?"
+          className="w-full h-28 border border-edge bg-white rounded-2xl p-4 text-sm outline-none"
         />
         <button
           onClick={() => {
@@ -64,7 +63,7 @@ export default function Journal() {
             setNote("");
             setTags([]);
           }}
-          className="w-full py-3 rounded-full bg-indigo-600 font-bold"
+          className="w-full py-3 rounded-[10px] bg-iris font-bold text-white"
         >
           Save entry
         </button>
@@ -72,14 +71,14 @@ export default function Journal() {
 
       <div className="space-y-3 pb-16">
         {journal.map((j) => (
-          <div key={j.id} className="p-5 rounded-2xl bg-slate-900 border border-slate-800">
-            <p className="text-xs text-slate-500">
+          <div key={j.id} className="p-5 rounded-2xl bg-white border border-line">
+            <p className="text-sm text-soft">
               {new Date(j.date).toLocaleString()} · mood {j.mood} · energy {j.energy}
             </p>
             <p className="mt-2 text-sm">{j.note}</p>
             <div className="flex gap-1 mt-2">
               {j.tags.map((t) => (
-                <span key={t} className="text-[10px] uppercase text-indigo-300">
+                <span key={t} className="text-sm text-iris">
                   {t}
                 </span>
               ))}

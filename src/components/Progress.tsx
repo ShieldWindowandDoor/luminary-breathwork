@@ -14,6 +14,22 @@ import {
   Wind,
 } from "lucide-react";
 
+/** The records worth a look, in the order they are shown. Empty ones are left out. */
+const RECORDS: Record<string, string> = {
+  "hold-max": "Longest hold",
+  "hold-avg5": "Average of your last 5 holds",
+  "hold-count-set": "Most holds in a set",
+  "session-long": "Longest session",
+  "day-best": "Most in one day",
+  "streak-best": "Most days in a row",
+  "bolt-best": "Best BOLT score",
+  "co2-best": "Longest breath out",
+  "rate-quiet": "Slowest breath rate",
+  "rhythm-breaths": "Breaths in Rhythm",
+  favorite: "Most practiced",
+  "peak-hour": "Your usual time",
+};
+
 export default function Progress() {
   const ctx = useAppContext();
   const derived = useDerivedStats();
@@ -21,6 +37,10 @@ export default function Progress() {
     () => buildInsights(ctx.exportStats(), { level: derived.level, xp: derived.xp }),
     [ctx, derived.level, derived.xp]
   );
+  const records = Object.entries(RECORDS).flatMap(([id, label]) => {
+    const r = insights.records.find((x) => x.id === id);
+    return r && r.value !== "—" && r.value !== "0 days" ? [{ id, label, value: r.value }] : [];
+  });
   const [hover, setHover] = useState<number | null>(null);
   const [range, setRange] = useState<14 | 28 | 42>(42);
 
@@ -31,21 +51,16 @@ export default function Progress() {
 
   return (
     <div
-      className="flex flex-col h-full overflow-y-auto p-3 sm:p-5"
-      style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+     
     >
       <div className="w-full max-w-6xl mx-auto space-y-5 pb-24">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 pt-2">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.28em] text-indigo-300 font-semibold">
-              Insights
-            </p>
-            <h2 className="text-3xl md:text-4xl font-light tracking-tight mt-1">
-              {`${insights.name}'s arc`}
+            <h2 className="text-3xl md:text-4xl font-medium mt-1">
+              Your progress
             </h2>
-            <p className="text-slate-400 mt-1">
-              {insights.sessionCount} sessions · {formatDuration(insights.totalPracticeSeconds)} practiced ·
-              personal bests from everything you log.
+            <p className="text-body mt-1">
+              {insights.sessionCount} sessions · {formatDuration(insights.totalPracticeSeconds)} practiced.
             </p>
           </div>
           <div className="flex gap-2">
@@ -56,10 +71,10 @@ export default function Progress() {
                   setRange(n);
                   setHover(null);
                 }}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold border ${
+                className={`px-3 py-1.5 rounded-full text-sm font-semibold border ${
                   range === n
-                    ? "bg-indigo-500 text-white border-indigo-400"
-                    : "bg-slate-900 border-slate-700 text-slate-300"
+                    ? "bg-iris text-white border-iris"
+                    : "bg-white border-line text-body"
                 }`}
               >
                 {n}d
@@ -68,20 +83,18 @@ export default function Progress() {
           </div>
         </div>
 
-        <section className="relative overflow-hidden rounded-[2rem] border border-indigo-500/25 bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950 p-5 md:p-7 shadow-[0_0_80px_-20px_rgba(99,102,241,0.55)]">
-          <div className="pointer-events-none absolute -top-24 right-0 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-20 left-10 h-48 w-48 rounded-full bg-violet-500/10 blur-3xl" />
+        <section className="relative overflow-hidden rounded-2xl border border-line bg-white p-5 md:p-7">
           <div className="relative flex flex-wrap items-end justify-between gap-4 mb-4">
             <div>
-              <div className="flex items-center gap-2 text-indigo-200">
+              <div className="flex items-center gap-2 text-iris">
                 <TrendingUp className="w-4 h-4" />
-                <span className="text-[11px] uppercase tracking-widest font-bold">Practice trajectory</span>
+                <span className="text-sm font-bold">Minutes a day</span>
               </div>
-              <p className="text-5xl md:text-6xl font-light tracking-tighter mt-2">
+              <p className="text-5xl md:text-6xl font-medium mt-2">
                 {hoverPoint ? Math.round(hoverPoint.minutes) : 0}
-                <span className="text-lg text-slate-400 ml-2">min</span>
+                <span className="text-lg text-body ml-2">min</span>
               </p>
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-body">
                 {hoverPoint ? shortDay(hoverPoint.day) : "—"}
                 {hoverPoint?.sessions ? ` · ${hoverPoint.sessions} session${hoverPoint.sessions === 1 ? "" : "s"}` : ""}
                 {hoverPoint && hoverPoint.holdSeconds > 0
@@ -95,7 +108,7 @@ export default function Progress() {
                 value={`${Math.round(insights.weekMinutes)}m`}
                 delta={insights.weekDelta}
               />
-              <StatChip label="Today vs goal" value={`${insights.goalPct}%`} />
+              <StatChip label="Today’s goal" value={`${insights.goalPct}%`} />
               <StatChip label="Sessions" value={`${insights.sessionCount}`} />
             </div>
           </div>
@@ -107,23 +120,23 @@ export default function Progress() {
               onHover={setHover}
             />
             {insights.sessionCount === 0 && (
-              <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-slate-400">
-                Finish a session and this curve fills in.
+              <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-body">
+                Finish a session and it will show up here.
               </p>
             )}
           </div>
         </section>
 
-        <section className="rounded-[2rem] border border-indigo-400/30 bg-gradient-to-br from-indigo-600/20 via-slate-900 to-violet-600/10 p-5 md:p-6">
+        <section className="rounded-2xl border border-line bg-white p-5 md:p-6">
           <div className="flex items-center gap-2 mb-4">
-            <Wind className="w-4 h-4 text-indigo-300" />
-            <h3 className="text-xs font-bold uppercase tracking-widest text-indigo-200">
-              Rhythm tracking
+            <Wind className="w-4 h-4 text-iris" />
+            <h3 className="text-sm font-bold text-iris">
+              Rhythm
             </h3>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <RhythmStat label="Sessions" value={`${insights.rhythmCount}`} />
-            <RhythmStat label="Lifetime" value={insights.rhythmSeconds ? formatDuration(insights.rhythmSeconds) : "—"} />
+            <RhythmStat label="All time" value={insights.rhythmSeconds ? formatDuration(insights.rhythmSeconds) : "—"} />
             <RhythmStat label="Today" value={insights.rhythmToday ? formatDuration(insights.rhythmToday) : "—"} />
             <RhythmStat label="This week" value={insights.rhythmWeek ? formatDuration(insights.rhythmWeek) : "—"} />
             <RhythmStat label="Breaths" value={insights.rhythmBreaths ? `${insights.rhythmBreaths}` : "—"} />
@@ -141,95 +154,92 @@ export default function Progress() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           <SparkCard
             title="Rhythm minutes"
-            icon={<Wind className="w-4 h-4 text-indigo-300" />}
+            icon={<Wind className="w-4 h-4 text-iris" />}
             series={insights.rhythmSpark}
             format={(v) => `${v.toFixed(1)}m`}
-            empty="Finish a Rhythm session to draw this curve"
-            color="#818cf8"
+            empty="Do two sessions to see a line"
+            color="#3d36a8"
           />
           <SparkCard
-            title="Hold progression"
-            icon={<Timer className="w-4 h-4 text-indigo-300" />}
+            title="Breath holds"
+            icon={<Timer className="w-4 h-4 text-iris" />}
             series={insights.holdSpark}
             format={(v) => formatClock(v)}
-            empty="Log holds to draw this curve"
-            color="#818cf8"
+            empty="Do two holds to see a line"
+            color="#3d36a8"
           />
           <SparkCard
             title="BOLT trend"
-            icon={<Activity className="w-4 h-4 text-emerald-300" />}
+            icon={<Activity className="w-4 h-4 text-[#1f6b45]" />}
             series={insights.boltSpark}
             format={(v) => `${v.toFixed(1)}s`}
-            empty="Take a BOLT test in Tests"
-            color="#34d399"
+            empty="Take the BOLT test twice to see a line"
+            color="#1f6b45"
           />
           <SparkCard
             title="Breath rate"
-            icon={<Wind className="w-4 h-4 text-violet-300" />}
+            icon={<Wind className="w-4 h-4 text-iris" />}
             series={insights.rateSpark}
             format={(v) => `${Math.round(v)} bpm`}
-            empty="Log a quiet breath-rate test"
-            color="#c4b5fd"
+            empty="Take the breath rate test twice to see a line"
+            color="#b4481e"
             invert
           />
         </div>
 
-        <section className="rounded-[2rem] bg-slate-900 border border-slate-800 p-5 md:p-6">
+        <section className="rounded-2xl bg-white border border-line p-5 md:p-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Flame className="w-4 h-4 text-amber-300" />
-              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400">
-                Consistency heat
+              <Flame className="w-4 h-4 text-rust" />
+              <h3 className="text-sm font-bold text-body">
+                Last 16 weeks
               </h3>
             </div>
-            <p className="text-xs text-slate-500">Last 16 weeks · darker = more minutes</p>
+            <p className="text-sm text-soft">Darker means more minutes</p>
           </div>
           <Heatmap cells={insights.heat} />
         </section>
 
         <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-4">
-          <section className="rounded-[2rem] bg-slate-900 border border-slate-800 p-5 md:p-6">
+          <section className="rounded-2xl bg-white border border-line p-5 md:p-6">
             <div className="flex items-center gap-2 mb-5">
-              <Medal className="w-4 h-4 text-amber-300" />
-              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400">
-                Personal bests & records
+              <Medal className="w-4 h-4 text-rust" />
+              <h3 className="text-sm font-bold text-body">
+                Your bests
               </h3>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {insights.records.map((r) => (
-                <div
-                  key={r.id}
-                  className="rounded-2xl bg-slate-950/70 border border-slate-800 px-3.5 py-3 hover:border-indigo-500/40 transition-colors"
-                >
-                  <p className="text-[10px] uppercase tracking-widest text-slate-500 font-bold leading-tight">
-                    {r.label}
-                  </p>
-                  <p className="text-xl font-light tracking-tight mt-1.5">{r.value}</p>
-                  <p className="text-[11px] text-slate-500 mt-1 leading-snug">{r.hint}</p>
+              {records.length === 0 && (
+                <p className="col-span-full text-body">Your bests will show up here as you practice.</p>
+              )}
+              {records.map((r) => (
+                <div key={r.id} className="rounded-2xl bg-paper px-4 py-3">
+                  <p className="text-sm text-body">{r.label}</p>
+                  <p className="mt-1 font-display text-2xl font-semibold">{r.value}</p>
                 </div>
               ))}
             </div>
           </section>
 
           <div className="space-y-4">
-            <section className="rounded-[2rem] bg-slate-900 border border-slate-800 p-5">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">
-                Practice mix
+            <section className="rounded-2xl bg-white border border-line p-5">
+              <h3 className="text-sm font-bold text-body mb-4">
+                What you practice
               </h3>
               <MixBars kinds={insights.kindSeconds} total={kindTotal} />
             </section>
-            <section className="rounded-[2rem] bg-slate-900 border border-slate-800 p-5">
+            <section className="rounded-2xl bg-white border border-line p-5">
               <div className="flex items-center gap-2 mb-4">
-                <Sparkles className="w-4 h-4 text-amber-200" />
-                <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400">
-                  PB timeline
+                <Sparkles className="w-4 h-4 text-rust" />
+                <h3 className="text-sm font-bold text-body">
+                  When you set them
                 </h3>
               </div>
-              <PbList title="Hold PBs" rows={insights.holdPbs} format={formatClock} />
-              <PbList title="BOLT PBs" rows={insights.boltPbs} format={(v) => `${v.toFixed(1)}s`} />
+              <PbList title="Breath holds" rows={insights.holdPbs} format={formatClock} />
+              <PbList title="BOLT" rows={insights.boltPbs} format={(v) => `${v.toFixed(1)}s`} />
             </section>
-            <section className="rounded-[2rem] bg-indigo-600/10 border border-indigo-500/20 p-5">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-indigo-300 mb-3">
+            <section className="rounded-2xl bg-iris-soft border border-line p-5">
+              <h3 className="text-sm font-bold text-iris mb-3">
                 Last 7 days
               </h3>
               <div className="flex items-end gap-2 h-28">
@@ -241,12 +251,12 @@ export default function Progress() {
                       <div
                         className={`w-full rounded-t-lg ${
                           d.minutes > 0
-                            ? "bg-gradient-to-t from-indigo-700 to-indigo-300 shadow-[0_0_18px_rgba(129,140,248,0.35)]"
-                            : "bg-slate-800"
+                            ? "bg-white"
+                            : "bg-sand"
                         }`}
                         style={{ height: `${h}%` }}
                       />
-                      <span className="text-[10px] text-slate-500">
+                      <span className="text-sm text-soft">
                         {new Date(`${d.day}T12:00:00`).toLocaleDateString("en-US", { weekday: "narrow" })}
                       </span>
                     </div>
@@ -263,9 +273,9 @@ export default function Progress() {
 
 function RhythmStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-slate-950/50 border border-indigo-400/20 px-3 py-3">
-      <p className="text-[10px] uppercase tracking-widest text-indigo-200 font-bold">{label}</p>
-      <p className="text-xl font-light mt-1">{value}</p>
+    <div className="rounded-2xl bg-paper border border-line px-3 py-3">
+      <p className="text-sm text-iris font-bold">{label}</p>
+      <p className="text-xl font-medium mt-1">{value}</p>
     </div>
   );
 }
@@ -273,10 +283,10 @@ function RhythmStat({ label, value }: { label: string; value: string }) {
 function StatChip({ label, value, delta }: { label: string; value: string; delta?: number }) {
   return (
     <div>
-      <p className="text-[10px] uppercase tracking-widest text-slate-500 font-bold">{label}</p>
-      <p className="text-2xl font-light">{value}</p>
+      <p className="text-sm text-soft font-bold">{label}</p>
+      <p className="text-2xl font-medium">{value}</p>
       {typeof delta === "number" && (
-        <p className={`text-xs ${delta >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
+        <p className={`text-sm ${delta >= 0 ? "text-[#1f6b45]" : "text-rust"}`}>
           {delta >= 0 ? "+" : ""}
           {Math.round(delta)}m vs last week
         </p>
@@ -332,16 +342,9 @@ function AreaChart({
     >
       <defs>
         <linearGradient id={`${gid}Fill`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#818cf8" stopOpacity="0.45" />
-          <stop offset="100%" stopColor="#818cf8" stopOpacity="0" />
+          <stop offset="0%" stopColor="#3d36a8" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#3d36a8" stopOpacity="0" />
         </linearGradient>
-        <filter id={`${gid}Glow`}>
-          <feGaussianBlur stdDeviation="3.5" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
       </defs>
       {[0.25, 0.5, 0.75].map((g) => (
         <line
@@ -350,15 +353,15 @@ function AreaChart({
           x2={w - pad}
           y1={pad + innerH * g}
           y2={pad + innerH * g}
-          stroke="rgba(148,163,184,0.18)"
+          stroke="#dccfb8"
           strokeDasharray="4 8"
         />
       ))}
       <path d={area} fill={`url(#${gid}Fill)`} />
-      <path d={line} fill="none" stroke="#c7d2fe" strokeWidth="3" filter={`url(#${gid}Glow)`} />
+      <path d={line} fill="none" stroke="#3d36a8" strokeWidth="3" />
       {coords.map((c, i) =>
         points[i].minutes > 0 ? (
-          <circle key={i} cx={c.x} cy={c.y} r={hover === i ? 5.5 : 2.4} fill="#eef2ff" />
+          <circle key={i} cx={c.x} cy={c.y} r={hover === i ? 5.5 : 2.4} fill="#3d36a8" />
         ) : null
       )}
       {hover != null && coords[hover] && (
@@ -367,7 +370,7 @@ function AreaChart({
           x2={coords[hover].x}
           y1={pad}
           y2={h - pad}
-          stroke="rgba(199,210,254,0.45)"
+          stroke="#94866b"
         />
       )}
     </svg>
@@ -379,7 +382,7 @@ function Heatmap({ cells }: { cells: { day: string; minutes: number }[] }) {
   const cols = Math.ceil(cells.length / 7);
   return (
     <div className="flex gap-2 overflow-x-auto">
-      <div className="flex flex-col justify-between text-[9px] text-slate-500 py-[1px] shrink-0">
+      <div className="flex flex-col justify-between text-sm text-soft py-[1px] shrink-0">
         <span>S</span>
         <span>M</span>
         <span>T</span>
@@ -400,14 +403,14 @@ function Heatmap({ cells }: { cells: { day: string; minutes: number }[] }) {
           const t = c.minutes / max;
           const bg =
             t === 0
-              ? "rgba(30,41,59,0.9)"
-              : `rgba(99,102,241,${0.18 + t * 0.82})`;
+              ? "#efe6d6"
+              : `rgba(61,54,168,${0.18 + t * 0.82})`;
           return (
             <div
               key={c.day}
               title={`${shortDay(c.day)} · ${Math.round(c.minutes)} min`}
               className="w-3 h-3 rounded-[3px]"
-              style={{ background: bg, boxShadow: t > 0.6 ? "0 0 8px rgba(129,140,248,0.45)" : undefined }}
+              style={{ background: bg }}
             />
           );
         })}
@@ -438,21 +441,21 @@ function SparkCard({
   const delta = latest != null && first != null && series.length > 1 ? latest - first : null;
   const better = invert ? delta != null && delta < 0 : delta != null && delta > 0;
   return (
-    <div className="rounded-[1.6rem] bg-slate-900 border border-slate-800 p-5">
+    <div className="rounded-2xl bg-white border border-line p-5">
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
           {icon}
-          <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400">{title}</h3>
+          <h3 className="text-sm font-bold text-body">{title}</h3>
         </div>
-        {latest != null && <span className="font-mono text-lg">{format(latest)}</span>}
+        {latest != null && <span className="text-lg">{format(latest)}</span>}
       </div>
       {series.length < 2 ? (
-        <p className="text-sm text-slate-500 h-16 flex items-center">{empty}</p>
+        <p className="text-sm text-soft h-16 flex items-center">{empty}</p>
       ) : (
         <>
           <Sparkline values={series.map((s) => s.v)} color={color} invert={invert} />
           {delta != null && (
-            <p className={`text-xs mt-2 ${better ? "text-emerald-400" : "text-slate-400"}`}>
+            <p className={`text-sm mt-2 ${better ? "text-[#1f6b45]" : "text-body"}`}>
               {delta > 0 ? "+" : ""}
               {invert ? `${delta.toFixed(0)} bpm vs first` : format(Math.abs(delta)) + (delta >= 0 ? " gained" : " off first")}
             </p>
@@ -490,14 +493,14 @@ function MixBars({
   total: number;
 }) {
   const rows: { key: keyof typeof kinds; label: string; color: string }[] = [
-    { key: "rhythmic", label: "Rhythm", color: "bg-indigo-400" },
-    { key: "library", label: "Library", color: "bg-violet-400" },
-    { key: "hold", label: "Holds", color: "bg-sky-400" },
-    { key: "program", label: "Programs", color: "bg-emerald-400" },
-    { key: "builder", label: "Builder", color: "bg-amber-400" },
+    { key: "rhythmic", label: "Rhythm", color: "bg-iris" },
+    { key: "library", label: "Library", color: "bg-gold" },
+    { key: "hold", label: "Holds", color: "bg-rust" },
+    { key: "program", label: "Programs", color: "bg-[#1f6b45]" },
+    { key: "builder", label: "Builder", color: "bg-edge" },
   ];
   if (rows.every((r) => kinds[r.key] === 0)) {
-    return <p className="text-sm text-slate-500">Practice mix appears after your first logged session.</p>;
+    return <p className="text-sm text-soft">Finish a session to see this.</p>;
   }
   return (
     <div className="space-y-3">
@@ -505,13 +508,13 @@ function MixBars({
         const pct = Math.round((kinds[r.key] / total) * 100);
         return (
           <div key={r.key}>
-            <div className="flex justify-between text-xs mb-1">
-              <span className="text-slate-300">{r.label}</span>
-              <span className="font-mono text-slate-400">
+            <div className="flex justify-between text-sm mb-1">
+              <span className="text-body">{r.label}</span>
+              <span className="text-body">
                 {formatDuration(kinds[r.key])} · {pct}%
               </span>
             </div>
-            <div className="h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div className="h-2 rounded-full bg-sand overflow-hidden">
               <div className={`h-full ${r.color}`} style={{ width: `${pct}%` }} />
             </div>
           </div>
@@ -532,13 +535,13 @@ function PbList({
 }) {
   return (
     <div className="mb-4 last:mb-0">
-      <p className="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-2">{title}</p>
-      {rows.length === 0 && <p className="text-sm text-slate-500">No personal bests yet.</p>}
+      <p className="text-sm text-soft font-bold mb-2">{title}</p>
+      {rows.length === 0 && <p className="text-sm text-soft">None yet.</p>}
       <div className="space-y-1.5">
         {rows.slice(-6).reverse().map((r) => (
           <div key={r.date + r.value} className="flex justify-between text-sm">
-            <span className="text-slate-400">{shortDay(r.date)}</span>
-            <span className="font-mono text-indigo-300">{format(r.value)}</span>
+            <span className="text-body">{shortDay(r.date)}</span>
+            <span className="text-iris">{format(r.value)}</span>
           </div>
         ))}
       </div>

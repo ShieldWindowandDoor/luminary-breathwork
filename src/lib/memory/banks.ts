@@ -42,12 +42,15 @@ function face(id: string) {
 
 export const FACES_WOMEN = [
   "02", "04", "05", "07", "20", "23", "24", "26", "28", "30", "33", "34",
-  "38", "40", "41", "42", "43",
+  "38", "40", "41", "42", "43", "46", "47", "48", "49", "53", "54", "56",
+  "62", "70", "73", "76", "78", "81", "84", "87", "88", "89", "95", "98",
+  "102", "103", "107", "108",
 ].map(face);
 
 export const FACES_MEN = [
   "01", "03", "08", "21", "22", "25", "27", "29", "31", "32", "35", "36",
-  "37", "39", "45",
+  "37", "39", "45", "50", "51", "59", "60", "67", "71", "77", "79", "80",
+  "82", "85", "86", "93", "99",
 ].map(face);
 
 export const FACES = [...FACES_WOMEN, ...FACES_MEN];
@@ -101,12 +104,17 @@ function pack(
   }));
 }
 
-/** Mix of women and men; each face gets a first name of the same gender. */
-export function people(n: number): Person[] {
-  const nWomen = Math.ceil(n / 2);
+export type Who = "both" | "women" | "men";
+
+/** Each face gets a first name of the same gender. "both" is an even mix. */
+export function people(n: number, who: Who = "both"): Person[] {
+  const nWomen =
+    who === "women" ? n : who === "men" ? 0 : Math.floor(n / 2) + (n % 2 && Math.random() < 0.5 ? 1 : 0);
   const nMen = n - nWomen;
   const lasts = pick(LAST, n);
   const women = pack(pick(FIRST_WOMEN, nWomen), pick(FACES_WOMEN, nWomen), lasts, 0);
   const men = pack(pick(FIRST_MEN, nMen), pick(FACES_MEN, nMen), lasts, nWomen);
   return pick([...women, ...men], n);
 }
+
+export const isWoman = (p: Person) => FACES_WOMEN.includes(p.photo);

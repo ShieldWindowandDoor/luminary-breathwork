@@ -179,11 +179,11 @@ export default function AlternateNostril({ onBack }: { onBack?: () => void }) {
   };
 
   return (
-    <div className="flex flex-col h-full items-center p-4 overflow-y-auto" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+    <div className="flex flex-col h-full items-center p-4 overflow-y-auto">
       {!showSettings && onBack && (
          <div className="absolute top-4 left-4 z-20">
-             <button onClick={onBack} className="p-3 bg-slate-800 rounded-full hover:bg-slate-700 border border-slate-700 transition flex items-center justify-center">
-                 <ArrowLeft className="w-5 h-5 text-slate-300" />
+             <button onClick={onBack} className="p-3 bg-[#2a251d] rounded-full hover:bg-[#4a4235] border border-[#5b5142] transition flex items-center justify-center">
+                 <ArrowLeft className="w-5 h-5 text-white" />
              </button>
          </div>
       )}
@@ -191,8 +191,8 @@ export default function AlternateNostril({ onBack }: { onBack?: () => void }) {
       {/* Settings Pane */}
       {!isActive && (
          <div className="absolute top-4 right-4 z-20">
-            <button onClick={() => setShowSettings(!showSettings)} className="p-3 bg-slate-800 rounded-full hover:bg-slate-700 border border-slate-700 transition">
-               <Settings className="w-5 h-5 text-slate-300" />
+            <button onClick={() => setShowSettings(!showSettings)} className="p-3 bg-[#2a251d] rounded-full hover:bg-[#4a4235] border border-[#5b5142] transition">
+               <Settings className="w-5 h-5 text-white" />
             </button>
          </div>
       )}
@@ -203,45 +203,45 @@ export default function AlternateNostril({ onBack }: { onBack?: () => void }) {
                initial={{ opacity: 0, y: 20 }}
                animate={{ opacity: 1, y: 0 }}
                exit={{ opacity: 0, y: 20 }}
-               className="absolute inset-0 z-30 bg-slate-900/95 backdrop-blur-md rounded-3xl border border-slate-800 overflow-y-auto p-4 sm:p-8 pt-8 shadow-2xl flex flex-col gap-6"
+               className="absolute inset-0 z-30 bg-ink rounded-3xl border border-[#5b5142] overflow-y-auto p-4 sm:p-8 pt-8 flex flex-col gap-6"
             >
                 <div className="flex justify-between items-center mb-2">
-                   <h2 className="text-xl font-light text-slate-100">Alternate Nostril Settings</h2>
-                   <button onClick={() => setShowSettings(false)} className="p-2 bg-slate-800 rounded-full text-slate-400 hover:text-white transition">
+                   <h2 className="text-xl font-medium text-white">Alternate Nostril settings</h2>
+                   <button onClick={() => setShowSettings(false)} className="p-2 bg-[#2a251d] rounded-full text-[#e8dfcd] hover:text-white transition">
                       <X className="w-5 h-5" />
                    </button>
                 </div>
                 
-                <div className="p-6 rounded-3xl bg-slate-800/50 border border-slate-700/50 shadow-xl">
-                   <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-6">Mode Selection</h3>
-                   <div className="flex bg-slate-900 p-1 rounded-xl mb-2 border border-slate-800">
+                <div className="p-6 rounded-3xl bg-[#2a251d] border border-[#5b5142]">
+                   <h3 className="text-sm font-bold text-[#e8dfcd] mb-6">Mode Selection</h3>
+                   <div className="flex bg-ink p-1 rounded-xl mb-2 border border-[#5b5142]">
                       <button 
                          onClick={() => setMode('alternating')}
-                         className={`flex-1 py-2 text-sm font-medium rounded-lg transition-colors ${mode === 'alternating' ? 'bg-indigo-600 text-white shadow-lg' : 'text-slate-400 hover:bg-slate-800'}`}
+                         className={`flex-1 py-2 text-sm font-medium rounded-lg transition-colors ${mode === 'alternating' ? 'bg-gold text-ink' : 'text-[#e8dfcd] hover:bg-[#2a251d]'}`}
                       >Alternating</button>
                       <button 
                          onClick={() => setMode('halfway')}
-                         className={`flex-1 py-2 text-sm font-medium rounded-lg transition-colors ${mode === 'halfway' ? 'bg-indigo-600 text-white shadow-lg' : 'text-slate-400 hover:bg-slate-800'}`}
+                         className={`flex-1 py-2 text-sm font-medium rounded-lg transition-colors ${mode === 'halfway' ? 'bg-gold text-ink' : 'text-[#e8dfcd] hover:bg-[#2a251d]'}`}
                       >Switch Halfway</button>
                    </div>
-                   <p className="text-xs text-slate-500 mt-2 px-2">
+                   <p className="text-sm text-[#e8dfcd] mt-2 px-2">
                        {mode === 'alternating' ? 'Standard Nadi Shodhana: switch nostril after every inhale.' : 'Balances one side fully, then auto-switches halfway through the session.'}
                    </p>
                 </div>
 
-                <div className="p-6 rounded-3xl bg-slate-800/50 border border-slate-700/50 shadow-xl">
-                   <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-6">Duration & Timings</h3>
+                <div className="p-6 rounded-3xl bg-[#2a251d] border border-[#5b5142]">
+                   <h3 className="text-sm font-bold text-[#e8dfcd] mb-6">Duration & Timings</h3>
                    <div className="space-y-6">
-                      <SettingSlider label="Session Length (min)" value={sessionLengthMin} min={1} max={60} step={1} onChange={setSessionLengthMin} />
-                      <SettingSlider label="Inhale (s)" value={inhaleTime} min={1} max={20} step={0.5} onChange={setInhaleTime} />
-                      <SettingSlider label="Top Hold (s)" value={topHoldTime} min={0} max={20} step={0.5} onChange={setTopHoldTime} />
-                      <SettingSlider label="Exhale (s)" value={exhaleTime} min={1} max={20} step={0.5} onChange={setExhaleTime} />
-                      <SettingSlider label="Bottom Hold (s)" value={bottomHoldTime} min={0} max={20} step={0.5} onChange={setBottomHoldTime} />
+                      <SettingSlider label="Minutes" value={sessionLengthMin} min={1} max={60} step={1} onChange={setSessionLengthMin} />
+                      <SettingSlider label="Breathe in (seconds)" value={inhaleTime} min={1} max={20} step={0.5} onChange={setInhaleTime} />
+                      <SettingSlider label="Hold full" value={topHoldTime} min={0} max={20} step={0.5} onChange={setTopHoldTime} />
+                      <SettingSlider label="Breathe out" value={exhaleTime} min={1} max={20} step={0.5} onChange={setExhaleTime} />
+                      <SettingSlider label="Hold empty" value={bottomHoldTime} min={0} max={20} step={0.5} onChange={setBottomHoldTime} />
                    </div>
                 </div>
 
-                <div className="sticky bottom-0 pb-4 pt-4 bg-slate-900/95 z-10 w-full mt-auto">
-                    <button onClick={() => setShowSettings(false)} className="w-full py-4 bg-indigo-600 text-white rounded-full font-bold shadow-xl shadow-indigo-500/20 hover:bg-indigo-500 tracking-wider">DONE</button>
+                <div className="sticky bottom-0 pb-4 pt-4 bg-ink z-10 w-full mt-auto">
+                    <button onClick={() => setShowSettings(false)} className="w-full py-4 bg-gold text-ink rounded-[10px] font-bold hover:bg-[#ffcf70]">Done</button>
                 </div>
             </motion.div>
          )}
@@ -250,15 +250,15 @@ export default function AlternateNostril({ onBack }: { onBack?: () => void }) {
       <div className="flex flex-col items-center justify-center w-full max-w-sm mt-auto mb-auto min-h-max pt-16">
          
          <div className="relative w-full aspect-square flex items-center justify-center pointer-events-none mb-8">
-            <div className={`absolute w-3/4 h-3/4 rounded-full border-4 transition-all duration-1000 ease-in-out border-purple-500 ${isActive && activeNostril === 'left' ? '[clip-path:polygon(0_0,50%_0,50%_100%,0_100%)] !border-indigo-500 drop-shadow-[0_0_15px_rgba(99,102,241,0.5)] translate-x-[-10%]' : (isActive && activeNostril === 'right' ? '[clip-path:polygon(50%_0,100%_0,100%_100%,50%_100%)] !border-sky-500 drop-shadow-[0_0_15px_rgba(14,165,233,0.5)] translate-x-[10%]' : '')} ${isActive ? 'opacity-100 scale-100' : 'opacity-20 scale-95'}`}></div>
+            <div className={`absolute w-3/4 h-3/4 rounded-full border-4 transition-all duration-1000 ease-in-out border-gold ${isActive && activeNostril === 'left' ? '[clip-path:polygon(0_0,50%_0,50%_100%,0_100%)] !border-indigo-500 drop-shadow-[0_0_15px_rgba(99,102,241,0.5)] translate-x-[-10%]' : (isActive && activeNostril === 'right' ? '[clip-path:polygon(50%_0,100%_0,100%_100%,50%_100%)] !border-sky-500 drop-shadow-[0_0_15px_rgba(14,165,233,0.5)] translate-x-[10%]' : '')} ${isActive ? 'opacity-100 scale-100' : 'opacity-20 scale-95'}`}></div>
             
             <div className="relative z-10 flex flex-col items-center justify-center text-center">
-               <span className="text-3xl sm:text-5xl font-light tracking-tighter text-white mb-2">{getPhaseText()}</span>
+               <span className="text-3xl sm:text-5xl font-medium text-white mb-2">{getPhaseText()}</span>
                
                {isActive && (
                   <>
-                      <span className="text-sm font-bold text-indigo-300 uppercase tracking-widest">{getNostrilText()}</span>
-                      <span className="text-xs opacity-60 mt-2 uppercase tracking-widest">{phaseTimeLeft.toFixed(1)}s</span>
+                      <span className="text-sm font-bold text-gold">{getNostrilText()}</span>
+                      <span className="text-sm opacity-60 mt-2">{phaseTimeLeft.toFixed(1)}s</span>
                   </>
                )}
             </div>
@@ -266,9 +266,9 @@ export default function AlternateNostril({ onBack }: { onBack?: () => void }) {
 
          <div className="text-center z-10 space-y-4 mb-12">
             <div>
-                <div className="text-4xl font-mono tracking-widest text-white">{formatTime(isActive ? sessionTimeLeft : sessionLengthMin * 60)}</div>
-                <div className="text-xs text-slate-500 uppercase font-bold tracking-widest mt-2">
-                   {isActive ? 'Time Remaining' : 'Session Duration'}
+                <div className="text-4xl text-white">{formatTime(isActive ? sessionTimeLeft : sessionLengthMin * 60)}</div>
+                <div className="text-sm text-[#e8dfcd] font-bold mt-2">
+                   {isActive ? 'Time left' : 'Session length'}
                 </div>
             </div>
          </div>
@@ -278,16 +278,16 @@ export default function AlternateNostril({ onBack }: { onBack?: () => void }) {
             {!isActive ? (
                <button 
                   onClick={() => setIsActive(true)}
-                  className="w-full max-w-xs px-10 py-5 rounded-full bg-indigo-600 font-bold hover:bg-indigo-500 shadow-xl shadow-indigo-500/20 tracking-wider flex items-center justify-center gap-2 transition-transform active:scale-95"
+                  className="w-full max-w-xs px-10 py-5 rounded-[10px] bg-gold font-bold hover:bg-[#ffcf70] flex items-center justify-center gap-2 transition-transform active:scale-95 text-ink"
                >
-                  <Play className="w-5 h-5 fill-current" /> START SESSION
+                  <Play className="w-5 h-5 fill-current" /> Start
                </button>
             ) : (
                <button 
                   onClick={() => endSession()}
-                  className="p-5 rounded-full bg-slate-800 border border-slate-700 hover:bg-slate-700 shadow-xl text-slate-300 transition-colors"
+                  className="p-5 rounded-full bg-[#2a251d] border border-[#5b5142] hover:bg-[#4a4235] text-white transition-colors"
                >
-                  <Square className="w-6 h-6 fill-current text-white text-opacity-50" />
+                  <Square className="w-6 h-6 fill-current text-white" />
                </button>
             )}
          </div>
@@ -301,8 +301,8 @@ function SettingSlider({ label, value, min, max, step, onChange }: { label: stri
    return (
       <div className="space-y-3">
          <div className="flex justify-between text-sm">
-            <span className="text-slate-400">{label}</span>
-            <span className="font-mono text-slate-200">{value.toFixed(step % 1 !== 0 ? 1 : 0)}</span>
+            <span className="text-[#e8dfcd]">{label}</span>
+            <span className="text-white">{value.toFixed(step % 1 !== 0 ? 1 : 0)}</span>
          </div>
          <input 
             type="range" 
@@ -311,7 +311,7 @@ function SettingSlider({ label, value, min, max, step, onChange }: { label: stri
             step={step}
             value={value} 
             onChange={(e) => onChange(parseFloat(e.target.value))} 
-            className="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500"
+            className="w-full h-7 cursor-pointer accent-gold"
          />
       </div>
    );

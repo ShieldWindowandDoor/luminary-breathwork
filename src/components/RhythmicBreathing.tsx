@@ -1,427 +1,253 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Play, Square, Settings, Volume2, VolumeX, Bell, BellOff, X, Wind } from 'lucide-react';
-import { audio } from '../lib/audio';
-import { useAppContext } from '../lib/store';
+import { useEffect, useRef, useState } from "react";
+import { audio } from "@/lib/audio";
+import { useAppContext } from "@/lib/store";
+import { formatClock } from "@/lib/utils";
+import Stage from "./ui/Stage";
+import { Chip, SettingSlider, Switch } from "./ui/controls";
 
-type Phase = 'inhale' | 'topHold' | 'exhale' | 'bottomHold' | 'idle';
-type LimitMode = 'time' | 'breaths';
+type Phase = "inhale" | "topHold" | "exhale" | "bottomHold";
+type LimitMode = "time" | "breaths";
+type Timing = Record<Phase, number>;
 
-const PRESETS = [
-  { name: 'Calm 4-6', inhale: 4, top: 0, exhale: 6, bottom: 0 },
-  { name: 'Box 4', inhale: 4, top: 4, exhale: 4, bottom: 4 },
-  { name: 'Sleep 4-7-8', inhale: 4, top: 7, exhale: 8, bottom: 0 },
-  { name: 'Triangle', inhale: 4, top: 4, exhale: 4, bottom: 0 },
-  { name: 'Tactical', inhale: 4, top: 4, exhale: 6, bottom: 2 },
-  { name: 'Coherent', inhale: 5, top: 0, exhale: 5, bottom: 0 },
-  { name: 'Voice', inhale: 4, top: 4, exhale: 8, bottom: 0 },
-  { name: 'Power', inhale: 3, top: 0, exhale: 6, bottom: 0 },
+const ORDER: Phase[] = ["inhale", "topHold", "exhale", "bottomHold"];
+const WORDS: Record<Phase, string> = {
+  inhale: "Breathe in",
+  topHold: "Hold",
+  exhale: "Breathe out",
+  bottomHold: "Hold",
+};
+const TONES: Record<Phase, number> = {
+  inhale: 659.25,
+  topHold: 880,
+  exhale: 440,
+  bottomHold: 329.63,
+};
+
+const PRESETS: { name: string; use: string; timing: Timing }[] = [
+  { name: "Calm", use: "A longer breath out slows your heart a little. Good any time you feel wound up.", timing: { inhale: 4, topHold: 0, exhale: 6, bottomHold: 0 } },
+  { name: "Even", use: "Six breaths a minute, in and out the same length. The steadiest pattern for daily practice.", timing: { inhale: 5, topHold: 0, exhale: 5, bottomHold: 0 } },
+  { name: "Box", use: "Four equal sides. The counting keeps your mind busy, which helps before something stressful.", timing: { inhale: 4, topHold: 4, exhale: 4, bottomHold: 4 } },
+  { name: "Sleep", use: "The 4-7-8 pattern. Do four or five rounds in bed with the lights off.", timing: { inhale: 4, topHold: 7, exhale: 8, bottomHold: 0 } },
+  { name: "Triangle", use: "Box breathing without the hold at the bottom. Easier if empty holds make you tense.", timing: { inhale: 4, topHold: 4, exhale: 4, bottomHold: 0 } },
+  { name: "Voice", use: "A long, controlled breath out, the way singers and speakers train.", timing: { inhale: 4, topHold: 4, exhale: 8, bottomHold: 0 } },
 ];
 
+const same = (a: Timing, b: Timing) => ORDER.every((p) => a[p] === b[p]);
+
 export default function RhythmicBreathing() {
-  const { addRhythmicSession } = useAppContext();
-  
-  const [isActive, setIsActive] = useState(false);
-  const [showSettings, setShowSettings] = useState(false); // Can be used to toggle on mobile if needed
-  
-  // Settings
-  const [limitMode, setLimitMode] = useState<LimitMode>('time');
-  const [sessionLengthMin, setSessionLengthMin] = useState(5);
-  const [sessionLengthBreaths, setSessionLengthBreaths] = useState(30);
+  const { addRhythmicSession, settings, updateSettings } = useAppContext();
+  const [timing, setTiming] = useState<Timing>(PRESETS[0].timing);
+  const [limitMode, setLimitMode] = useState<LimitMode>("time");
+  const [minutes, setMinutes] = useState(5);
+  const [breathGoal, setBreathGoal] = useState(30);
 
-  const [inhaleTime, setInhaleTime] = useState(4.0);
-  const [topHoldTime, setTopHoldTime] = useState(4.0);
-  const [exhaleTime, setExhaleTime] = useState(6.0);
-  const [bottomHoldTime, setBottomHoldTime] = useState(0.0);
-  const [soundEnabled, setSoundEnabled] = useState(true);
-  const [bgSoundEnabled, setBgSoundEnabled] = useState(true);
-  
-  // State
-  const [sessionTimeLeft, setSessionTimeLeft] = useState(sessionLengthMin * 60);
-  const [currentPhase, setCurrentPhase] = useState<Phase>('idle');
-  const [phaseTimeLeft, setPhaseTimeLeft] = useState(0);
-  const [breathsCompleted, setBreathsCompleted] = useState(0);
-  const [savedNote, setSavedNote] = useState("");
+  const [running, setRunning] = useState(false);
+  const [phase, setPhase] = useState<Phase>("inhale");
+  const [phaseLeft, setPhaseLeft] = useState(0);
+  const [elapsed, setElapsed] = useState(0);
+  const [breaths, setBreaths] = useState(0);
+  const [saved, setSaved] = useState("");
 
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
-  const totalPhaseTime = useRef(0);
-  const elapsedRef = useRef(0);
-  const breathsRef = useRef(0);
-  const savedRef = useRef(false);
-  const addSessionRef = useRef(addRhythmicSession);
-  const settingsRef = useRef({ inhaleTime, topHoldTime, exhaleTime, bottomHoldTime });
-  addSessionRef.current = addRhythmicSession;
-  settingsRef.current = { inhaleTime, topHoldTime, exhaleTime, bottomHoldTime };
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const live = useRef({ elapsed: 0, breaths: 0, timing: PRESETS[0].timing });
+  const save = useRef(addRhythmicSession);
+  save.current = addRhythmicSession;
 
-  const persistSession = (completed: boolean) => {
-    if (savedRef.current) return;
-    const elapsed = Math.round(elapsedRef.current);
-    if (!completed && elapsed < 8) return;
-    savedRef.current = true;
-    const s = settingsRef.current;
-    addSessionRef.current({
+  const finish = (completed: boolean) => {
+    if (!timer.current) return;
+    clearInterval(timer.current);
+    timer.current = null;
+    audio.stopBackgroundLayer();
+    const { elapsed: t, breaths: b, timing: used } = live.current;
+    const seconds = Math.round(t);
+    setRunning(false);
+    if (!completed && seconds < 8) return;
+    save.current({
       id: Date.now().toString(),
       date: new Date().toISOString(),
-      durationSeconds: Math.max(elapsed, 1),
-      breaths: breathsRef.current,
-      inhale: s.inhaleTime,
-      topHold: s.topHoldTime,
-      exhale: s.exhaleTime,
-      bottomHold: s.bottomHoldTime,
+      durationSeconds: Math.max(1, seconds),
+      breaths: b,
+      inhale: used.inhale,
+      topHold: used.topHold,
+      exhale: used.exhale,
+      bottomHold: used.bottomHold,
     });
-    const seconds = Math.max(elapsed, 1);
-    setSavedNote(
-      seconds >= 60
-        ? `Logged ${Math.floor(seconds / 60)}m ${seconds % 60}s · ${breathsRef.current} breaths`
-        : `Logged ${seconds}s · ${breathsRef.current} breaths`
-    );
+    setSaved(`Saved: ${formatClock(seconds)}, ${b} breath${b === 1 ? "" : "s"}`);
   };
+  const finishRef = useRef(finish);
+  finishRef.current = finish;
 
-  useEffect(() => {
-    if (!isActive) {
-      if (timerRef.current) clearInterval(timerRef.current);
-      setSessionTimeLeft(limitMode === "time" ? sessionLengthMin * 60 : 0);
-      setBreathsCompleted(0);
-      setCurrentPhase("idle");
-      audio.stopBackgroundLayer();
-      return;
-    }
+  // Leaving the screen part way through still saves the session and stops the sound.
+  useEffect(() => () => finishRef.current(false), []);
 
-    savedRef.current = false;
-    elapsedRef.current = 0;
-    breathsRef.current = 0;
-    setSavedNote("");
+  const start = () => {
     audio.init();
-    if (bgSoundEnabled) audio.startBackgroundLayer();
+    if (settings.backgroundSound) audio.startBackgroundLayer();
+    setSaved("");
+    setRunning(true);
+    setElapsed(0);
+    setBreaths(0);
+    live.current = { elapsed: 0, breaths: 0, timing };
 
-    let currentPhaseLocal: Phase = "inhale";
-    let phaseTimeRemainingLocal = inhaleTime;
-    let sessionTimeRemainingLocal = limitMode === "time" ? sessionLengthMin * 60 : 0;
-    let breathsDoneLocal = 0;
+    const bells = settings.bells;
+    const limit = limitMode === "time" ? minutes * 60 : Infinity;
+    const target = limitMode === "breaths" ? breathGoal : Infinity;
+    let at = 0;
+    let left = timing.inhale;
+    let last = performance.now();
 
-    setCurrentPhase(currentPhaseLocal);
-    setPhaseTimeLeft(phaseTimeRemainingLocal);
-    setSessionTimeLeft(sessionTimeRemainingLocal);
-    setBreathsCompleted(0);
-    totalPhaseTime.current = phaseTimeRemainingLocal;
-
-    const finish = (completed: boolean) => {
-      persistSession(completed);
-      setIsActive(false);
+    const enter = () => {
+      setPhase(ORDER[at]);
+      if (bells) audio.playDing(TONES[ORDER[at]]);
     };
+    enter();
+    setPhaseLeft(left);
 
-    const startPhase = (nextPhase: Phase) => {
-      currentPhaseLocal = nextPhase;
-      let time = 0;
-      if (nextPhase === "inhale") {
-        time = inhaleTime;
-        if (soundEnabled && time > 0) audio.playDing(659.25);
-      } else if (nextPhase === "topHold") {
-        time = topHoldTime;
-        if (soundEnabled && time > 0) audio.playDing(880);
-      } else if (nextPhase === "exhale") {
-        time = exhaleTime;
-        if (soundEnabled && time > 0) audio.playDing(440);
-      } else if (nextPhase === "bottomHold") {
-        time = bottomHoldTime;
-        if (soundEnabled && time > 0) audio.playDing(329.63);
-      }
-
-      if (time === 0) {
-        if (nextPhase === "inhale") startPhase("topHold");
-        else if (nextPhase === "topHold") startPhase("exhale");
-        else if (nextPhase === "exhale") startPhase("bottomHold");
-        else if (nextPhase === "bottomHold") {
-          breathsDoneLocal++;
-          breathsRef.current = breathsDoneLocal;
-          setBreathsCompleted(breathsDoneLocal);
-          startPhase("inhale");
-        }
+    timer.current = setInterval(() => {
+      const now = performance.now();
+      const step = (now - last) / 1000;
+      last = now;
+      live.current.elapsed += step;
+      setElapsed(live.current.elapsed);
+      if (live.current.elapsed >= limit) {
+        finishRef.current(true);
         return;
       }
 
-      setCurrentPhase(currentPhaseLocal);
-      phaseTimeRemainingLocal = time;
-      setPhaseTimeLeft(time);
-      totalPhaseTime.current = time;
-    };
-
-    startPhase("inhale");
-
-    timerRef.current = setInterval(() => {
-      const step = 0.1;
-      elapsedRef.current += step;
-
-      if (limitMode === "time") {
-        sessionTimeRemainingLocal -= step;
-        setSessionTimeLeft(Math.max(0, sessionTimeRemainingLocal));
-        if (sessionTimeRemainingLocal <= 0) {
-          finish(true);
-          return;
-        }
-      } else {
-        sessionTimeRemainingLocal += step;
-        setSessionTimeLeft(sessionTimeRemainingLocal);
-      }
-
-      phaseTimeRemainingLocal -= step;
-      setPhaseTimeLeft(Math.max(0, phaseTimeRemainingLocal));
-
-      if (phaseTimeRemainingLocal <= 0.05) {
-        if (currentPhaseLocal === "inhale") startPhase("topHold");
-        else if (currentPhaseLocal === "topHold") startPhase("exhale");
-        else if (currentPhaseLocal === "exhale") startPhase("bottomHold");
-        else if (currentPhaseLocal === "bottomHold") {
-          breathsDoneLocal++;
-          breathsRef.current = breathsDoneLocal;
-          setBreathsCompleted(breathsDoneLocal);
-          if (limitMode === "breaths" && breathsDoneLocal >= sessionLengthBreaths) {
-            finish(true);
+      left -= step;
+      let changed = false;
+      while (left <= 0) {
+        at = (at + 1) % ORDER.length;
+        if (at === 0) {
+          live.current.breaths += 1;
+          setBreaths(live.current.breaths);
+          if (live.current.breaths >= target) {
+            finishRef.current(true);
             return;
           }
-          startPhase("inhale");
+        }
+        const length = timing[ORDER[at]];
+        if (length > 0) {
+          left += length;
+          changed = true;
         }
       }
+      if (changed) enter();
+      setPhaseLeft(left);
     }, 100);
-
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [isActive, limitMode, sessionLengthMin, sessionLengthBreaths]);
-
-  const endSession = (completed: boolean) => {
-    persistSession(completed);
-    setIsActive(false);
-    audio.stopBackgroundLayer();
   };
 
-  const formatTime = (seconds: number) => {
-    const s = Math.max(0, seconds);
-    const mins = Math.floor(s / 60);
-    const secs = Math.floor(s % 60);
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
-  };
-  
-  const getPhaseText = () => {
-    switch (currentPhase) {
-        case 'inhale': return 'Inhale';
-        case 'topHold': return 'Hold';
-        case 'exhale': return 'Exhale';
-        case 'bottomHold': return 'Hold';
-        default: return 'Ready';
-    }
-  };
-
-  const getCircleAnimation = () => {
-     if (currentPhase === 'idle') return { scale: 1, opacity: 0.5 };
-     if (currentPhase === 'inhale') return { scale: 1.5, opacity: 1, transition: { duration: totalPhaseTime.current, ease: 'linear' as const } };
-     if (currentPhase === 'topHold') return { scale: 1.5, opacity: 1, transition: { duration: 0.1 } };
-     if (currentPhase === 'exhale') return { scale: 1, opacity: 0.8, transition: { duration: totalPhaseTime.current, ease: 'linear' as const } };
-     if (currentPhase === 'bottomHold') return { scale: 1, opacity: 0.8, transition: { duration: 0.1 } };
-     return { scale: 1, opacity: 1 };
-  };
+  const preset = PRESETS.find((p) => same(p.timing, timing));
+  const perMinute = 60 / ORDER.reduce((sum, p) => sum + timing[p], 0);
+  const full = running && (phase === "inhale" || phase === "topHold");
+  const clock =
+    limitMode === "time"
+      ? formatClock(Math.max(0, Math.ceil(running ? minutes * 60 - elapsed : minutes * 60)))
+      : `${running ? breaths : 0} / ${breathGoal}`;
+  const setPhaseTime = (p: Phase) => (v: number) => setTiming((t) => ({ ...t, [p]: v }));
 
   return (
-    <div className="flex flex-col h-full relative p-4 overflow-y-auto" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-      
-      {/* Top Bar */}
-      <div className="absolute top-4 right-4 z-20">
-        {!isActive && !showSettings && (
-          <button onClick={() => setShowSettings(true)} className="p-3 bg-slate-800 rounded-full hover:bg-slate-700 border border-slate-700 transition">
-             <Settings className="w-5 h-5 text-slate-300" />
-          </button>
-        )}
-      </div>
+    <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
+      <Stage>
+        <div className="flex min-h-[560px] flex-col items-center justify-between gap-6 px-4 py-7">
+          <div className="text-center">
+            <p className="font-display text-4xl font-semibold tabular-nums">{clock}</p>
+            <p className="mt-1 text-[#e8dfcd]">
+              {limitMode === "breaths"
+                ? "breaths"
+                : running
+                  ? `left, ${breaths} breath${breaths === 1 ? "" : "s"} so far`
+                  : "minutes"}
+            </p>
+          </div>
 
-      <AnimatePresence>
-         {showSettings && (
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              className="absolute inset-0 z-30 bg-slate-900/95 backdrop-blur-md rounded-3xl border border-slate-800 overflow-y-auto p-4 sm:p-8 pt-16 shadow-2xl flex flex-col gap-6"
-              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-            >
-               <div className="flex justify-between items-center mb-2">
-                  <h2 className="text-xl font-light text-slate-100">Settings</h2>
-                  <button onClick={() => setShowSettings(false)} className="p-2 bg-slate-800 rounded-full text-slate-400 hover:text-white transition">
-                     <X className="w-5 h-5" />
-                  </button>
-               </div>
-
-               <div className="p-6 rounded-3xl bg-slate-800/50 border border-slate-700/50 shadow-xl">
-                  <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-6">Duration</h3>
-                  
-                  <div className="flex bg-slate-900 p-1 rounded-xl mb-6 border border-slate-800">
-                     <button 
-                        onClick={() => setLimitMode('time')}
-                        className={`flex-1 py-2 text-sm font-medium rounded-lg transition-colors ${limitMode === 'time' ? 'bg-indigo-600 text-white shadow-lg' : 'text-slate-400 hover:bg-slate-800'}`}
-                     >Time</button>
-                     <button 
-                        onClick={() => setLimitMode('breaths')}
-                        className={`flex-1 py-2 text-sm font-medium rounded-lg transition-colors ${limitMode === 'breaths' ? 'bg-indigo-600 text-white shadow-lg' : 'text-slate-400 hover:bg-slate-800'}`}
-                     >Breaths</button>
-                  </div>
-
-                  {limitMode === 'time' ? (
-                   <SettingSlider label="Session Length (min)" value={sessionLengthMin} min={1} max={60} step={1} onChange={setSessionLengthMin} />
-               ) : (
-                   <SettingSlider label="Session Length (breaths)" value={sessionLengthBreaths} min={5} max={500} step={1} onChange={setSessionLengthBreaths} />
-               )}
-               </div>
-
-               <div className="p-6 rounded-3xl bg-slate-800/50 border border-slate-700/50 shadow-xl">
-                  <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-6">Breath Rhythm</h3>
-                  <div className="space-y-6">
-                     <SettingSlider label="Inhale (s)" value={inhaleTime} min={1} max={20} step={0.5} onChange={setInhaleTime} />
-                     <SettingSlider label="Top Hold (s)" value={topHoldTime} min={0} max={20} step={0.5} onChange={setTopHoldTime} />
-                     <SettingSlider label="Exhale (s)" value={exhaleTime} min={1} max={20} step={0.5} onChange={setExhaleTime} />
-                     <SettingSlider label="Bottom Hold (s)" value={bottomHoldTime} min={0} max={20} step={0.5} onChange={setBottomHoldTime} />
-                  </div>
-               </div>
-
-               <div className="p-6 rounded-3xl bg-slate-800/50 border border-slate-700/50 shadow-xl mb-8">
-                  <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-6">Audio Settings</h3>
-                  <div className="space-y-6">
-                     <div className="flex items-center justify-between">
-                        <span className="text-sm text-slate-300">Phase Bells</span>
-                        <button onClick={() => setSoundEnabled(!soundEnabled)} className={`w-10 h-5 rounded-full relative shadow-inner cursor-pointer transition-colors ${soundEnabled ? 'bg-indigo-600' : 'bg-slate-700'}`}>
-                           <div className={`absolute top-1 w-3 h-3 bg-white rounded-full transition-transform ${soundEnabled ? 'right-1' : 'translate-x-1'}`}></div>
-                        </button>
-                     </div>
-                     <div className="flex items-center justify-between">
-                        <span className="text-sm text-slate-300">Background Sound</span>
-                        <button onClick={() => setBgSoundEnabled(!bgSoundEnabled)} className={`w-10 h-5 rounded-full relative shadow-inner cursor-pointer transition-colors ${bgSoundEnabled ? 'bg-indigo-600' : 'bg-slate-700'}`}>
-                           <div className={`absolute top-1 w-3 h-3 bg-white rounded-full transition-transform ${bgSoundEnabled ? 'right-1' : 'translate-x-1'}`}></div>
-                        </button>
-                     </div>
-                  </div>
-               </div>
-               
-               <div className="sticky bottom-0 pb-4 pt-4 bg-slate-900/95 md:bg-transparent md:pt-0 md:pb-0 z-10 w-full mb-10">
-                  <button onClick={() => setShowSettings(false)} className="w-full py-4 bg-indigo-600 text-white rounded-full font-bold shadow-xl shadow-indigo-500/20 hover:bg-indigo-500 tracking-wider">DONE</button>
-               </div>
-            </motion.div>
-         )}
-      </AnimatePresence>
-
-      {/* Main Breathing Area */}
-      <div className="flex-1 flex flex-col items-center justify-between py-2 sm:py-6 w-full min-h-max relative pt-16">
-         
-         <div className="hidden md:block"></div>
-
-         <div className="flex flex-col items-center justify-center w-full mt-auto md:mt-0">
-            {!isActive && (
-               <div className="text-center mb-8">
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-slate-800 border border-slate-700 mx-auto flex items-center justify-center shadow-inner mb-4 sm:mb-6">
-                     <Wind className="w-8 h-8 sm:w-10 sm:h-10 text-slate-500" />
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl font-light tracking-tight mb-2">Ready to breathe?</h2>
-                  <p className="text-slate-400 text-xs sm:text-sm mb-4">Pick a preset or open settings for full control.</p>
-                  <div className="flex flex-wrap justify-center gap-2 max-w-md mx-auto pointer-events-auto">
-                    {PRESETS.map((p) => (
-                      <button
-                        key={p.name}
-                        onClick={() => {
-                          setInhaleTime(p.inhale);
-                          setTopHoldTime(p.top);
-                          setExhaleTime(p.exhale);
-                          setBottomHoldTime(p.bottom);
-                        }}
-                        className={`px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
-                          inhaleTime === p.inhale && topHoldTime === p.top && exhaleTime === p.exhale && bottomHoldTime === p.bottom
-                            ? 'bg-indigo-600 border-indigo-400 text-white'
-                            : 'bg-slate-800 border-slate-700 text-slate-400'
-                        }`}
-                      >
-                        {p.name}
-                      </button>
-                    ))}
-                  </div>
-               </div>
-            )}
-            <div className="relative w-full max-w-[280px] sm:max-w-sm aspect-square flex flex-shrink-0 items-center justify-center pointer-events-none mb-8 md:mb-12">
-               <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-[200px] h-[200px] sm:w-[300px] sm:h-[300px] rounded-full border border-slate-800 opacity-20"></div>
-                  {isActive && <div className="absolute w-[160px] h-[160px] sm:w-[240px] sm:h-[240px] rounded-full border border-indigo-500/20 animate-[pulse_4s_ease-in-out_infinite]"></div>}
-               </div>
-
-               <motion.div 
-                  className="relative z-10 w-32 h-32 sm:w-48 sm:h-48 md:w-64 md:h-64 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 shadow-[0_0_60px_-15px_rgba(99,102,241,0.5)] flex flex-col items-center justify-center"
-                  animate={getCircleAnimation()}
-               >
-                  <span className="text-2xl sm:text-4xl lg:text-5xl font-light tracking-tighter text-white">{getPhaseText()}</span>
-                  {isActive && (
-                     <span className="text-xs sm:text-sm opacity-60 mt-1 uppercase tracking-widest">{phaseTimeLeft.toFixed(1)}s</span>
-                  )}
-               </motion.div>
+          <div className="relative flex h-72 w-72 items-center justify-center">
+            <div className="absolute inset-0 rounded-full border-2 border-[#4a4235]" />
+            <div
+              className="absolute h-72 w-72 rounded-full bg-iris"
+              style={{
+                transform: `scale(${full ? 1 : 0.55})`,
+                transition: running
+                  ? `transform ${phase === "inhale" || phase === "exhale" ? timing[phase] : 0.2}s linear`
+                  : "transform 0.4s ease-out",
+              }}
+            />
+            <div className="relative text-center" aria-live="off">
+              <p className="font-display text-2xl font-semibold">{running ? WORDS[phase] : "Ready"}</p>
+              {running && <p className="text-3xl tabular-nums">{Math.max(1, Math.ceil(phaseLeft))}</p>}
             </div>
-            
-            <div className="text-center z-10 space-y-4">
-               <div>
-                   <div className="text-3xl sm:text-4xl font-mono tracking-widest text-white">{formatTime(limitMode === 'time' && !isActive ? sessionLengthMin * 60 : sessionTimeLeft)}</div>
-                   <div className="text-[10px] sm:text-xs text-slate-500 uppercase font-bold tracking-widest mt-2">
-                      {limitMode === 'time' && isActive ? 'Time Remaining' : (limitMode === 'breaths' && isActive ? 'Elapsed Time' : 'Session Duration')}
-                   </div>
-               </div>
-               
-               {(limitMode === 'breaths' || isActive) && (
-                   <div>
-                      <div className="text-xl sm:text-2xl font-mono tracking-widest text-indigo-400">
-                         {breathsCompleted} {limitMode === 'breaths' && !isActive ? `/ ${sessionLengthBreaths}` : (limitMode === 'breaths' && isActive ? `/ ${sessionLengthBreaths}` : '')}
-                      </div>
-                      <div className="text-[10px] sm:text-xs text-indigo-400/60 uppercase font-bold tracking-widest mt-1">Breaths</div>
-                   </div>
-               )}
-            </div>
-         </div>
+          </div>
 
-         {/* Controls */}
-         <div className="flex justify-center z-10 w-full px-4 md:px-0 mt-auto mb-4 md:mb-0">
-            {!isActive ? (
-               <div className="w-full md:w-auto flex flex-col items-center gap-3">
-                 {savedNote && (
-                   <p className="text-sm font-medium text-emerald-400">{savedNote}</p>
-                 )}
-               <button 
-                  onClick={() => setIsActive(true)}
-                  className="w-full md:w-auto px-10 py-5 rounded-full bg-indigo-600 font-bold hover:bg-indigo-500 shadow-xl shadow-indigo-500/20 tracking-wider flex items-center justify-center gap-2 transition-transform active:scale-95"
-               >
-                  <Play className="w-5 h-5 fill-current" /> START SESSION
-               </button>
-               </div>
+          <div className="flex w-full max-w-xs flex-col items-center gap-3">
+            <p className="min-h-6 text-center font-medium text-gold" role="status">
+              {saved}
+            </p>
+            {running ? (
+              <button
+                onClick={() => finish(false)}
+                className="w-full rounded-[10px] border-2 border-white px-6 py-3.5 text-lg font-semibold hover:bg-white hover:text-ink"
+              >
+                Stop and save
+              </button>
             ) : (
-               <button 
-                  onClick={() => endSession(false)}
-                  className="p-5 rounded-full bg-slate-800 border border-slate-700 hover:bg-slate-700 shadow-xl text-slate-300 transition-colors"
-               >
-                  <Square className="w-6 h-6 fill-current text-white text-opacity-50" />
-               </button>
+              <button
+                onClick={start}
+                className="w-full rounded-[10px] bg-gold px-6 py-3.5 text-lg font-semibold text-ink hover:bg-[#ffcf70]"
+              >
+                Start
+              </button>
             )}
-         </div>
+          </div>
+        </div>
+      </Stage>
+
+      <div className="space-y-6">
+        <section>
+          <h2 className="mb-3 text-xl">Pattern</h2>
+          <div className="flex flex-wrap gap-2">
+            {PRESETS.map((p) => (
+              <Chip
+                key={p.name}
+                active={same(p.timing, timing)}
+                disabled={running}
+                onClick={() => setTiming(p.timing)}
+              >
+                {p.name}
+              </Chip>
+            ))}
+          </div>
+          <p className="mt-3 text-body">
+            {preset ? preset.use : "Your own timing."} {perMinute.toFixed(1)} breaths a minute.
+          </p>
+        </section>
+
+        <section className="space-y-3 rounded-2xl border border-line bg-white p-5">
+          <SettingSlider label="Breathe in (seconds)" value={timing.inhale} min={1} max={20} step={0.5} disabled={running} onChange={setPhaseTime("inhale")} />
+          <SettingSlider label="Hold full" value={timing.topHold} min={0} max={20} step={0.5} disabled={running} onChange={setPhaseTime("topHold")} />
+          <SettingSlider label="Breathe out" value={timing.exhale} min={1} max={20} step={0.5} disabled={running} onChange={setPhaseTime("exhale")} />
+          <SettingSlider label="Hold empty" value={timing.bottomHold} min={0} max={20} step={0.5} disabled={running} onChange={setPhaseTime("bottomHold")} />
+        </section>
+
+        <section className="space-y-3 rounded-2xl border border-line bg-white p-5">
+          <div className="flex gap-2">
+            <Chip active={limitMode === "time"} disabled={running} onClick={() => setLimitMode("time")}>
+              By time
+            </Chip>
+            <Chip active={limitMode === "breaths"} disabled={running} onClick={() => setLimitMode("breaths")}>
+              By breaths
+            </Chip>
+          </div>
+          {limitMode === "time" ? (
+            <SettingSlider label="Minutes" value={minutes} min={1} max={60} step={1} disabled={running} onChange={setMinutes} />
+          ) : (
+            <SettingSlider label="Breaths" value={breathGoal} min={5} max={200} step={5} disabled={running} onChange={setBreathGoal} />
+          )}
+          <Switch label="Bell on each change" on={settings.bells} disabled={running} onToggle={() => updateSettings({ bells: !settings.bells })} />
+          <Switch label="Low background tone" on={settings.backgroundSound} disabled={running} onToggle={() => updateSettings({ backgroundSound: !settings.backgroundSound })} />
+        </section>
       </div>
     </div>
   );
-}
-
-function SettingSlider({ label, value, min, max, step, onChange }: { label: string, value: number, min: number, max: number, step: number, onChange: (v: number) => void }) {
-   return (
-      <div className="space-y-3">
-         <div className="flex justify-between text-sm">
-            <span className="text-slate-400">{label}</span>
-            <span className="font-mono text-slate-200">{value.toFixed(step % 1 !== 0 ? 1 : 0)}</span>
-         </div>
-         <input 
-            type="range" 
-            min={min} 
-            max={max} 
-            step={step}
-            value={value} 
-            onChange={(e) => onChange(parseFloat(e.target.value))} 
-            className="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500"
-         />
-      </div>
-   );
 }
