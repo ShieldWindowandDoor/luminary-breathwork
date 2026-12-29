@@ -32,7 +32,7 @@ export default function StudioHubPage() {
         <img
           src={HOUSE_HERO}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover contrast-125 brightness-110"
+          className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-[#1a1816]/70 to-[#2c2a27]" />
         <div className="relative mx-auto max-w-5xl px-4 pb-12 pt-16 md:pt-24">
@@ -85,7 +85,7 @@ export default function StudioHubPage() {
                     <img
                       src={studioArt(studio.href)}
                       alt=""
-                      className="h-40 w-full object-cover contrast-125 brightness-110"
+                      className="h-40 w-full object-cover"
                     />
                     <div className="p-5">
                       <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#b4aee0]">

@@ -32,7 +32,7 @@ export default function PathGates({
   }, [pathId, chapters]);
 
   const chapter = chapters.find((c) => c.id === active) ?? chapters[0];
-  const passed = new Set(progress.passed);
+  const passed = new Set(progress.passed.filter((id) => chapters.some((c) => c.id === id)));
   const unlocked = chapter ? isOpen(chapter.id, progress.passed, chapters) : false;
 
   return (

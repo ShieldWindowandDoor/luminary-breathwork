@@ -192,13 +192,13 @@ PAGES = [
         "kicker": "Inner",
         "title": "Psychic training",
         "hero": "lum-hero-esp.jpg",
-        "blurb": "Esoteric chapters — hygiene, clairvoyance, correspondence, ethics — then drills scored against chance. Not a diploma of powers. Light is raised on You.",
+        "blurb": "Learn where psychic practice comes from, how the methods work, and how to test yourself fairly against chance.",
         "path": "/psychic",
         "cta": "Open psychic training",
         "points": [
-            "Gated chapters, same style as Law",
-            "Hidden color and shape, first flash only",
-            "ESP room next door for the machine guess",
+            "Seven chapters with home exercises",
+            "A guessing drill for colors, shapes and digits",
+            "A four-week practice plan",
         ],
     },
     {
@@ -367,7 +367,7 @@ ARTICLES = {
     <p>Gates measure whether you read the lesson, not whether you hold office. The document desk opens after the trust-funding gate because a trust that is never funded is a speech. Start on foundations, then pick a branch.</p>
 """,
     "free-law.html": """
-    <p>This URL is the old name. The room is Law now — same literacy path, same “not legal advice.” Use <a href="/law/" style="color:#b4aee0;">/law/</a> as the hub, then common law, equity, and trusts.</p>
+    <p>This URL is the old name. The room is Law now — same literacy path, same “not legal advice.” Use <a href="/law/">/law/</a> as the hub, then common law, equity, and trusts.</p>
 """,
     "trust-builders.html": """
     <h2>Trusts under equity</h2>
@@ -400,9 +400,11 @@ ARTICLES = {
     <p>A gated path sits next to the decks: how to ask, how to wait, how not to sell harm, how to end a talk. Consent if a live person is in the drill. Ambush coaching is not this room.</p>
 """,
     "psychic.html": """
-    <h2>Chapters, then a target</h2>
-    <p>Most “psychic courses” sell a gift. This silo sells a protocol. Hygiene, clairvoyance as first-flash, the other clairs, correspondence as a memory palace (not physics), and ethics: no medical or money advice, no reading people who did not ask.</p>
-    <p>The drills hide a color or a shape. You write the flash, then look. Chance is the judge. ESP in the house is the machine version of the same idea. Degrees of light are on You, Ember through Crown, 100 XP each.</p>
+    <h2>What the course covers</h2>
+    <p>It starts with the history: the mesmerists of the 1780s, the Society for Psychical Research, and J. B. Rhine's card tests at Duke. Then it teaches the methods people actually use, including the clairs, quieting the mind, Zener cards and remote viewing, each with an exercise you can do at home.</p>
+    <p>You also learn how to read a score. A run of twenty-five Zener cards averages five hits by luck, and nine or more happens about once in twenty runs. One chapter covers cold reading, pendulums and memory, so you can tell a real surprise from an ordinary one. The last chapter is a four-week practice plan.</p>
+    <h2>Is it proven?</h2>
+    <p>No. Some laboratory results have been above chance, others have not held up, and most scientists remain unconvinced. The course gives you both sides and lets you test yourself.</p>
 """,
     "mediumship.html": """
     <h2>Evidence, not a show</h2>
@@ -458,9 +460,9 @@ def page(p):
         extra = """
     <h2>Branches</h2>
     <ul>
-      <li><a href="/common-law/" style="color:#b4aee0;">Common law</a></li>
-      <li><a href="/equity/" style="color:#b4aee0;">Equity</a> (parent of trusts, not a synonym)</li>
-      <li><a href="/trust-builders/" style="color:#b4aee0;">Trust law</a></li>
+      <li><a href="/common-law/">Common law</a></li>
+      <li><a href="/equity/">Equity</a> (parent of trusts, not a synonym)</li>
+      <li><a href="/trust-builders/">Trust law</a></li>
     </ul>
 """
     article = ARTICLES.get(p["file"], "")

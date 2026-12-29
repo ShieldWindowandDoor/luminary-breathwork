@@ -20,7 +20,7 @@ export default function StudioShell({
             <img
               src={hero}
               alt=""
-              className="h-full w-full object-cover contrast-125 brightness-110"
+              className="h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#1a1816] via-[#1a1816]/85 to-[#1a1816]/40" />
           </div>

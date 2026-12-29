@@ -18,8 +18,8 @@ export default function PsychicPage() {
   return (
     <StudioShell title="Psychic training" hero="/house/lum-hero-esp.jpg">
       <p className="mb-4 max-w-2xl text-[#eee9e1]">
-        Short lessons, then guess color, shape, or number. Hits against chance.
-        Machine-style cards live in ESP.
+        The history, the methods and the odds, with exercises you can do at
+        home. Then test yourself against chance.
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
         <button
@@ -32,14 +32,13 @@ export default function PsychicPage() {
           onClick={() => setTab("skills")}
           className={`rounded-full px-4 py-2 text-sm ${tab === "skills" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
         >
-          Clairvoyant skills
+          Guessing drill
         </button>
       </div>
       {tab === "chapters" ? (
         <PathGates
           pathId="psychic"
           chapters={PSYCHIC_CHAPTERS}
-          disclaimer="Not medical, legal, or financial advice. Not a claim that you have powers. Gates measure whether you read the chapter."
         />
       ) : (
         <Skills />
@@ -55,6 +54,7 @@ function Skills() {
   const [target, setTarget] = useState<string>("");
   const [hits, setHits] = useState(0);
   const [n, setN] = useState(0);
+  const [expected, setExpected] = useState(0);
 
   const pool = mode === "color" ? COLORS : mode === "shape" ? SHAPES : NUMBERS;
 
@@ -62,10 +62,9 @@ function Skills() {
     <div>
       <HowToPlay
         steps={[
-          "Pick color or shape.",
-          "Wait. Get the first flash. Tap a guess. Then the target is shown.",
-          "Chance is 1 in 6 for color, 1 in 5 for shape, 1 in 10 for a digit.",
-          "Write nothing extra. First flash only.",
+          "Choose color, shape or digit.",
+          "Tap the first one that comes to mind. The computer then draws at random and shows you.",
+          "Luck gets 1 in 6 colors, 1 in 5 shapes and 1 in 10 digits.",
         ]}
       />
       <div className="mb-4 flex gap-2">
@@ -104,8 +103,8 @@ function Skills() {
         </button>
       </div>
       <p className="mb-4 text-sm text-[#b7b0a6]">
-        {n ? `${hits} / ${n} hits.` : "No trials yet."} Chance would be about{" "}
-        {n ? (n / pool.length).toFixed(1) : "—"} if you were guessing.
+        {n ? `${hits} / ${n} hits.` : "No trials yet."} Luck alone would average{" "}
+        {n ? expected.toFixed(1) : "—"}.
       </p>
       {!locked ? (
         <div className="flex flex-wrap gap-2">
@@ -120,6 +119,7 @@ function Skills() {
                 setLocked(true);
                 setHits((h) => h + (ok ? 1 : 0));
                 setN((k) => k + 1);
+                setExpected((e) => e + 1 / pool.length);
                 void grantXp(dailyPracticeSource("psychic"), 8);
               }}
               className="rounded-full border border-[#524e48] px-4 py-2 capitalize hover:border-[#8b85d1]"

@@ -183,8 +183,8 @@ export const LIBRARY_BOOKS: LibraryBook[] = [
     year: 1916,
     blurb:
       "A physicist, a dead son, and sittings. Grief is the floor. Read it as a father’s file, not a proof you can sell.",
-    ia: "raymondorlifedea00lodg",
-    pdf: iaPdf("raymondorlifedea00lodg", "raymondorlifedea00lodg_bw.pdf"),
+    ia: "raymondorlifedea00lodguoft",
+    pdf: iaPdf("raymondorlifedea00lodguoft", "raymondorlifedea00lodguoft.pdf"),
     practiceHref: "/mediumship",
   },
   {

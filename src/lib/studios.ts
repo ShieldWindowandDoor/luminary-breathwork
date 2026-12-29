@@ -27,7 +27,7 @@ export const STUDIOS: Studio[] = [
     href: "/attention",
     title: "Attention",
     kicker: "Mind",
-    blurb: "Look at one ordinary thing. Write five facts. Not a vision school.",
+    blurb: "Look closely at one ordinary thing and write five facts about it.",
     status: "live",
   },
   {
@@ -69,14 +69,14 @@ export const STUDIOS: Studio[] = [
     href: "/psychic",
     title: "Psychic training",
     kicker: "Inner",
-    blurb: "Esoteric chapters, then clairvoyant drills scored against chance.",
+    blurb: "History, methods and exercises, then a guessing drill scored against chance.",
     status: "live",
   },
   {
     href: "/christos",
     title: "Christos",
     kicker: "Inner",
-    blurb: "Chrism oil and Christos activation as a knowledge path. A sit, not a bottle.",
+    blurb: "What anointing meant, how churches use chrism, and the later spine teaching.",
     status: "live",
   },
   {
