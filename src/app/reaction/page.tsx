@@ -53,7 +53,7 @@ export default function ReactionPage() {
     setMs(t);
     setPhase("done");
     if (t < 90) {
-      setNote("Under 90 ms is thrown out. That is a misfire, not a record.");
+      setNote("Under 90 ms counts as an early tap. Try again.");
       return;
     }
     void grantXp(dailyPracticeSource("reaction"), 8);
@@ -80,9 +80,9 @@ export default function ReactionPage() {
       </p>
       <HowToPlay
         steps={[
-          "Press the pad. It turns amber. Do not tap yet.",
+          "Press the pad. It turns amber. Wait.",
           "When it turns green, tap as soon as you can.",
-          "Times under 90 ms are thrown out. Honor, not anti-cheat.",
+          "Times under 90 ms count as early taps and are left out.",
           "Best and last eight valid times stay on this device until you post from You.",
         ]}
       />

@@ -33,7 +33,7 @@ const HELP: Record<Mode, string[]> = {
 };
 
 function chanceLine(hits: number, trials: number, p: number) {
-  if (!trials) return "No trials yet.";
+  if (!trials) return "Make your first guess.";
   const expected = trials * p;
   const rate = (hits / trials) * 100;
   return `${hits} / ${trials} (${rate.toFixed(0)}%). Chance would be about ${expected.toFixed(1)}.`;
@@ -46,8 +46,7 @@ export default function EspApp() {
     <div>
       <p className="mb-5 max-w-xl text-[#b7b0a6]">
         A computer is useful here because it can hide the target until you lock
-        a guess. These are practice protocols, scored against chance — not proof
-        of a sixth sense.
+        a guess. Your score is shown beside what luck alone would get.
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
         <button className={mode === "zener" ? pillOn : pill} onClick={() => setMode("zener")}>
@@ -168,8 +167,8 @@ function ImpressionsDrill() {
   return (
     <div>
       <p className="mb-3 text-sm text-[#b7b0a6]">
-        Write what you get — color, shape, place — then open the target. No
-        scoring. The computer did not pick until you pressed Seal.
+        Write what you get — color, shape, place — then open the target and
+        compare. The computer picks when you press Seal.
       </p>
       {!scene && (
         <button className={btn} onClick={seal}>

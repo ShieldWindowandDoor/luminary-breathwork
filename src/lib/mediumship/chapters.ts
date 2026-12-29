@@ -8,13 +8,13 @@ export const MEDIUM_CHAPTERS: Chapter[] = [
     passScore: 75,
     lesson: [
       "Mediumship, in the old spiritualist sense, is sitting still and offering specific, checkable statements — names, objects, manners of death, private jokes — that the sitter can confirm or deny. Entertainment cold-reading is the opposite: vague, flattering, and un-scored.",
-      "This house does not require you to believe in spirits. It requires a protocol. If something evidential happens, the log will show it. If it does not, you still learned to sit, to speak cleanly, and to stop when you are guessing.",
+      "You can train here whatever you believe about spirits. You follow a method, and the log shows what happened. Along the way you learn to sit quietly, speak clearly and tell a guess from an impression.",
       "Grief is in the room even when you are practicing alone. Treat the work as if a mourner could hear you. That is the ethical floor.",
     ],
     quiz: [
       {
         id: "s1",
-        prompt: "A sitting in this house is primarily:",
+        prompt: "A sitting is primarily:",
         choices: [
           "A show",
           "A protocol that prefers checkable statements",
@@ -27,16 +27,16 @@ export const MEDIUM_CHAPTERS: Chapter[] = [
       {
         id: "s2",
         prompt: "You must believe in spirits to train here:",
-        choices: ["Yes", "No — you must keep a protocol", "Only after Crown", "Only if you charge"],
+        choices: ["Yes", "False: following the method is enough", "Only after Crown", "Only if you charge"],
         answer: 1,
-        why: "Belief is optional. Method is not.",
+        why: "Belief is optional. The method is required.",
       },
       {
         id: "s3",
         prompt: "Vague flattery scored as a hit is:",
-        choices: ["Advanced mediumship", "Cold reading, which we do not train", "Hygiene", "Clairvoyance"],
+        choices: ["Advanced mediumship", "Cold reading", "Hygiene", "Clairvoyance"],
         answer: 1,
-        why: "Specific or it does not count.",
+        why: "Only specific details count.",
       },
       {
         id: "s4",
@@ -53,9 +53,9 @@ export const MEDIUM_CHAPTERS: Chapter[] = [
     minutes: 8,
     passScore: 75,
     lesson: [
-      "Evidence is a fact the sitter did not feed you: a name, a place, a scar, a song, a job. Performance is “I feel a father figure with love in his heart.” Anyone has that.",
+      "Evidence is a fact the sitter never told you: a name, a place, a scar, a song, a job. “I feel a father figure with love in his heart” fits almost anyone.",
       "The Skills sitting uses boxes: name, relationship, object, sensory, one risky specific. Empty boxes are honest. Filled boxes get a later yes/no.",
-      "Fishing — “does the letter M mean anything?” — is allowed only if you mark it as a question, not as a hit.",
+      "Fishing means asking “does the letter M mean anything?” Mark it as a question and leave it out of your hits.",
     ],
     quiz: [
       {
@@ -75,7 +75,7 @@ export const MEDIUM_CHAPTERS: Chapter[] = [
       {
         id: "v3",
         prompt: "Fishing questions should be:",
-        choices: ["Logged as hits", "Marked as questions, not hits", "Hidden", "Charged"],
+        choices: ["Logged as hits", "Marked as questions", "Hidden", "Charged"],
         answer: 1,
         why: "Honesty in the log.",
       },
@@ -95,14 +95,14 @@ export const MEDIUM_CHAPTERS: Chapter[] = [
     passScore: 75,
     lesson: [
       "People come to mediums because someone is dead. You can hurt them with confidence. You can also hurt them with a miss delivered as certainty.",
-      "Never say how someone died if you are guessing. Never say a child is “with you now” as comfort-theatre. If you are wrong, you have desecrated a grave with a sentence.",
-      "If a sitter is in acute crisis, you stop the sitting and point them at a living professional. This room is not a hospital and not a church.",
+      "Be very careful with how someone died and with children who have died. Speak only when you have a specific detail the sitter can check. A wrong guess here causes real pain.",
+      "If a sitter is in crisis, stop the sitting and help them reach a professional.",
     ],
     quiz: [
       {
         id: "g1",
         prompt: "Guessing a cause of death is:",
-        choices: ["Fine if it feels strong", "Not done unless you actually have a checkable specific — and even then you are careful", "Required", "How you pass the gate"],
+        choices: ["Fine if it feels strong", "Something to avoid without a detail the sitter can check", "Required", "How you pass the gate"],
         answer: 1,
         why: "Harm first.",
       },
@@ -123,7 +123,7 @@ export const MEDIUM_CHAPTERS: Chapter[] = [
       {
         id: "g4",
         prompt: "This room is:",
-        choices: ["A hospital", "A protocol studio, not a clinic or a pulpit", "A court", "A shop"],
+        choices: ["A hospital", "A place to practice a method", "A court", "A shop"],
         answer: 1,
         why: "Know the room.",
       },
@@ -135,9 +135,9 @@ export const MEDIUM_CHAPTERS: Chapter[] = [
     minutes: 7,
     passScore: 75,
     lesson: [
-      "A control is anything that stops you from cheating, including cheating yourself. Sitters do not feed you. You do not Google. You write first.",
+      "A control is anything that stops you from fooling yourself. The sitter gives you nothing in advance. You skip the internet search. You write first.",
       "Blind practice: a sealed note you wrote yesterday, or a photo in an envelope, or the ESP room. Double-blind is better and rarer. Start with self-tests and logs.",
-      "The house board is honor, not a prize. Fake evidence is a waste of your own degree of light.",
+      "Honest logs make your record worth keeping.",
     ],
     quiz: [
       {
@@ -176,15 +176,15 @@ export const MEDIUM_CHAPTERS: Chapter[] = [
     minutes: 6,
     passScore: 75,
     lesson: [
-      "Close the sitting out loud: “That is all I have.” Do not keep fishing for a better ending.",
-      "Write the log within ten minutes. Then do something ordinary — water, walk, dishes. Mediumship that never lands back in the kitchen becomes a fog.",
-      "If you sat with someone else’s dead, you do not own their story afterward. No social posts. No “my famous sitting.”",
+      "Close the sitting out loud: “That is all I have.” Then stop.",
+      "Write the log within ten minutes. Then do something ordinary, such as drinking water, going for a walk or washing dishes.",
+      "Someone else’s sitting is private. Keep the details to yourself.",
     ],
     quiz: [
       {
         id: "a1",
         prompt: "Ending a sitting is:",
-        choices: ["Optional", "A spoken close, then the log", "When the vibe fades", "Never"],
+        choices: ["Optional", "A spoken close, then the log", "When the vibe fades", "Up to the sitter alone"],
         answer: 1,
         why: "Close it.",
       },
@@ -193,19 +193,19 @@ export const MEDIUM_CHAPTERS: Chapter[] = [
         prompt: "Aftercare includes:",
         choices: ["A press tour", "Something ordinary so you land", "Another sitting immediately", "A diagnosis"],
         answer: 1,
-        why: "Kitchen, not fog.",
+        why: "Ordinary tasks bring you back to your day.",
       },
       {
         id: "a3",
         prompt: "Posting a sitting about someone else’s dead is:",
-        choices: ["Marketing", "Not done here", "Evidence", "Crown"],
+        choices: ["Marketing", "A breach of privacy", "Evidence", "Crown"],
         answer: 1,
-        why: "Not your story.",
+        why: "The story belongs to them.",
       },
       {
         id: "a4",
         prompt: "The log should be written:",
-        choices: ["Next month", "Within minutes, while it is still specific", "Never", "Only if you hit"],
+        choices: ["Next month", "Within minutes, while it is still specific", "Whenever you remember", "Only if you hit"],
         answer: 1,
         why: "Soon.",
       },
@@ -219,7 +219,7 @@ export const MEDIUM_CHAPTERS: Chapter[] = [
     lesson: [
       "A private sitting is one sitter, one log, one close. A platform is a room of people and a microphone. Platform rewards performance: speed, flattery, a name that could fit anyone.",
       "Train private first. If you ever stand on a platform, the same evidence rules apply, only louder. A miss in public still has to be a miss in the log.",
-      "This house does not run a stage. If you want applause, that is another building.",
+      "Work in private with one sitter at a time.",
     ],
     quiz: [
       {
@@ -246,7 +246,7 @@ export const MEDIUM_CHAPTERS: Chapter[] = [
       {
         id: "p4",
         prompt: "Applause is:",
-        choices: ["Evidence", "Not the point of this studio", "How you raise light", "A control"],
+        choices: ["Evidence", "Beside the point", "How you raise light", "A control"],
         answer: 1,
         why: "Another building.",
       },
@@ -254,13 +254,13 @@ export const MEDIUM_CHAPTERS: Chapter[] = [
   },
   {
     id: "rescue",
-    title: "What we do not do",
+    title: "What we leave out",
     minutes: 7,
     passScore: 75,
     lesson: [
-      "Rescue work, attachments, “clearing” houses, cursing, and talking to someone’s living relative without consent are out. They mix fear with authority and they do not have a checkable target.",
+      "This course leaves out house clearing, spirit attachments, curses, and reading a living person who has not agreed. They frighten people, and nobody can check them.",
       "If a sitter wants an exorcism, you are in the wrong room. If they want a fight with the living via a dead person, you stop.",
-      "The sitting sheet is name, relationship, object, sensory, one specific. It is not a battlefield.",
+      "The sitting sheet has five lines: name, relationship, object, senses and one specific detail.",
     ],
     quiz: [
       {
@@ -268,7 +268,7 @@ export const MEDIUM_CHAPTERS: Chapter[] = [
         prompt: "House-clearing and attachments in this studio are:",
         choices: ["Advanced modules", "Out of bounds", "How you reach Halo", "Required aftercare"],
         answer: 1,
-        why: "No battlefield.",
+        why: "They leave a sitter afraid with nothing to check.",
       },
       {
         id: "x2",
@@ -287,7 +287,7 @@ export const MEDIUM_CHAPTERS: Chapter[] = [
       {
         id: "x4",
         prompt: "Fear plus authority without a target is:",
-        choices: ["Good training", "A reason this chapter exists — we do not do that", "Crown", "Law"],
+        choices: ["Good training", "A warning sign", "Crown", "Law"],
         answer: 1,
         why: "Refuse the mix.",
       },

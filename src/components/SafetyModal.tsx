@@ -87,7 +87,7 @@ export default function SafetyModal() {
                             <p className="text-slate-300 mb-2">To stop the creaking and save your voice, you need to learn to hold the breath lower in your body.</p>
                             <ul className="space-y-2 text-slate-300 list-disc pl-5">
                                 <li><strong>Keep the Airway Open:</strong> Imagine you are about to say "Ahhh." Your throat should remain open during the hold.</li>
-                                <li><strong>Use the "Lock" Below:</strong> The "seal" should happen at your diaphragm and chest muscles, not your neck.</li>
+                                <li><strong>Use the "Lock" Below:</strong> The "seal" should happen at your diaphragm and chest muscles, with your neck relaxed.</li>
                                 <li><strong>The Test:</strong> If you can still move your tongue and "mouth" words during a breath hold without air escaping, your throat is relaxed. If you have to "unstick" your throat to speak, you were holding it wrong.</li>
                             </ul>
                         </div>
@@ -96,9 +96,9 @@ export default function SafetyModal() {
                       <hr className="border-slate-800" />
 
                       <section className="space-y-4">
-                          <h3 className="text-slate-500 font-bold text-xs uppercase tracking-widest">Legal Disclaimer</h3>
+                          <h3 className="text-slate-500 font-bold text-xs uppercase tracking-widest">Before you start</h3>
                           <p className="text-xs text-slate-500 leading-relaxed">
-                              This application is provided for educational and informational purposes only. It is not intended to be a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition. If you have a history of cardiovascular disease, high blood pressure, asthma, epilepsy, or are pregnant, please consult your doctor before engaging in breathwork practices.
+                              Talk to your doctor first if you have heart disease, high blood pressure, asthma or epilepsy, or if you are pregnant.
                           </p>
                       </section>
 

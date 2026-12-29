@@ -3,7 +3,7 @@ export const YOGA_POSES = [
   { id: "fold", name: "Forward fold", sanskrit: "Uttanasana", cue: "Hinge at the hips. Knees soft. Head hangs." },
   { id: "dog", name: "Down dog", sanskrit: "Adho Mukha Svanasana", cue: "Hands root. Hips high. Pedal the heels if you need to." },
   { id: "warrior", name: "Warrior II", sanskrit: "Virabhadrasana II", cue: "Front knee over ankle. Gaze over the front hand." },
-  { id: "tree", name: "Tree", sanskrit: "Vrksasana", cue: "Stand on one foot. Other foot on calf or thigh — not the knee." },
+  { id: "tree", name: "Tree", sanskrit: "Vrksasana", cue: "Stand on one foot. Place the other foot on your calf or thigh, clear of the knee." },
   { id: "chair", name: "Chair", sanskrit: "Utkatasana", cue: "Sit into empty air. Weight in the heels. Chest open." },
   { id: "plank", name: "Plank", sanskrit: "Phalakasana", cue: "Body one line. Knees down is still plank." },
   { id: "boat", name: "Boat", sanskrit: "Navasana", cue: "Balance on the sit bones. Spine long. Knees bent is fine." },

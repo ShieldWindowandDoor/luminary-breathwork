@@ -6,7 +6,7 @@ const ARTICLES = [
   {
     id: "mechanics",
     title: "What the breath is actually doing",
-    body: "Breathing is the only autonomic rhythm you can steer on purpose. Slow nasal breathing raises carbon dioxide slightly, which usually increases oxygen delivery at the tissue level (Bohr effect) and can increase heart-rate variability. Fast mouth breathing does the opposite: it blows off CO2, can make you lightheaded, and is why advanced methods should be done seated or lying down — never in water.",
+    body: "Breathing is the only autonomic rhythm you can steer on purpose. Slow nasal breathing raises carbon dioxide slightly, which usually increases oxygen delivery at the tissue level (Bohr effect) and can increase heart-rate variability. Fast mouth breathing does the opposite: it blows off CO2, can make you lightheaded, and is why advanced methods should be done seated or lying down, away from water.",
   },
   {
     id: "nose",
@@ -20,13 +20,13 @@ const ARTICLES = [
   },
   {
     id: "co2",
-    title: "CO2 is not the enemy",
-    body: "The urge to breathe is driven mostly by CO2, not by empty lungs. Training is about staying comfortable at a slightly higher CO2, not collecting scary max holds. BOLT and first-urge holds are better progress markers than a once-a-year heroic number.",
+    title: "Why CO2 matters",
+    body: "The urge to breathe is driven mostly by CO2. Training is about staying comfortable at a slightly higher CO2. BOLT and first-urge holds are better progress markers than a once-a-year heroic number.",
   },
   {
     id: "sigh",
     title: "The physiological sigh",
-    body: "A full inhale, a second sip of air, and a long exhale is one of the fastest voluntary ways to drop arousal. Two or three cycles are often enough in a meeting or before sleep. It is not a replacement for medical care if panic is frequent.",
+    body: "A full inhale, a second sip of air, and a long exhale is one of the fastest voluntary ways to drop arousal. Two or three cycles are often enough in a meeting or before sleep. If panic is frequent, talk to your doctor.",
   },
   {
     id: "sleep",
@@ -36,7 +36,7 @@ const ARTICLES = [
   {
     id: "safety",
     title: "Hard stops",
-    body: "No breathwork in water, in the bath, while driving, or standing on a height. Stop for chest pain, severe dizziness, or tetany. If you are pregnant or have cardiovascular, seizure, or significant respiratory disease, get clinical advice first. This app is educational, not a clinic.",
+    body: "Practice seated or lying down, away from water, baths, driving and heights. Stop for chest pain, severe dizziness, or tetany. If you are pregnant or have cardiovascular, seizure, or significant respiratory disease, get clinical advice first.",
   },
   {
     id: "progress",

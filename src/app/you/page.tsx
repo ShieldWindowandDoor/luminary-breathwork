@@ -42,9 +42,8 @@ export default function YouPage() {
   return (
     <StudioShell title="You" hero="/house/lum-hero-house.jpg">
       <p className="mb-6 max-w-xl text-[#b7b0a6]">
-        This is the profile. Sign in once. The degree of light is how far the
-        house thinks you have walked — 100 XP a degree, Ember through Crown.
-        Not a prize race. Not a rank over other people.
+        This is your profile. Lessons and practice earn XP, and every 100 XP is
+        a new degree of light, from Ember to Crown.
       </p>
       <LightLadder xp={xp.xp} level={xp.level} />
       <div className="my-6 rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
@@ -52,8 +51,8 @@ export default function YouPage() {
           Dream log
         </p>
         <p className="mt-2 text-sm text-[#eee9e1]">
-          Tonight’s sentence: {tonight.evening ? "set" : "not set"}. Morning line:{" "}
-          {tonight.morning ? "written" : "not written"}. Streak: {tonight.streak}.
+          Tonight’s sentence: {tonight.evening ? "set" : "waiting"}. Morning line:{" "}
+          {tonight.morning ? "written" : "waiting"}. Streak: {tonight.streak}.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Link
@@ -191,10 +190,10 @@ export default function YouPage() {
               const r = await publishLocalBests();
               const next = await loadXp();
               setXp({ xp: next.xp, level: next.level });
-              setNote(r.error || `Posted ${r.n} scores to the house board.`);
+              setNote(r.error || `Posted ${r.n} scores to the board.`);
             }}
           >
-            Post to the house board
+            Post to the board
           </button>
           {note && <p className="text-sm text-[#eee9e1]">{note}</p>}
         </div>

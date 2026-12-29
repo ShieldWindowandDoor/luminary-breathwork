@@ -269,7 +269,7 @@ export const DREAM_SIGNS: DreamSign[] = [
     kind: "feeling",
     name: "Stuck",
     line: "You cannot move, or move through syrup.",
-    check: "If you wake stuck, wait. Do not fight the body. This is not a power drill.",
+    check: "If you wake up stuck, wait and breathe slowly. It passes.",
   },
   {
     id: "search",
@@ -297,7 +297,7 @@ export const DREAM_SIGNS: DreamSign[] = [
     kind: "feeling",
     name: "I have been here",
     line: "A room you “remember” that waking life does not have.",
-    check: "Déjà vu is a cue to ask, not a prophecy.",
+    check: "Use déjà vu as a cue to ask whether you are dreaming.",
   },
 ];
 

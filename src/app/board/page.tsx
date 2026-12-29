@@ -29,9 +29,8 @@ export default function BoardPage() {
   return (
     <StudioShell title="House board" hero="/house/lum-hero-house.jpg">
       <p className="mb-6 max-w-xl text-[#b7b0a6]">
-        Honor scores. Anyone can fake a browser timer, so this is a roster of
-        what people posted — not a prize list. Reaction times under 90 ms are
-        thrown out.
+        Scores people have posted from their own practice. Reaction times under
+        90 ms count as early taps and are left out.
       </p>
       {error && <p className="mb-4 text-sm text-[#eee9e1]">{error}</p>}
       {games.length === 0 && !error && (

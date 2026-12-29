@@ -1,5 +1,5 @@
 /* GENERATEPRESS — Appearance → Customize → Additional CSS
-   Paper catalog: cream page, ink type. Hide Home title and GP footer.
+   Paper catalog: cream page, ink type. Hide Home title; footer shows one disclaimer.
 */
 
 html,
@@ -36,12 +36,32 @@ h1.entry-title {
   color: #161410 !important;
 }
 
-.site-footer,
 .footer-widgets,
-.footer-bar,
-.copyright-bar,
-.site-info {
+.copyright-bar {
   display: none !important;
+}
+
+.site-footer,
+.site-info,
+.footer-bar {
+  display: block !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.site-info {
+  background: #17140f !important;
+  color: #ddd3c1 !important;
+  padding: 28px 22px !important;
+  text-align: center !important;
+}
+
+.site-info p {
+  margin: 0 auto !important;
+  max-width: 720px;
+  color: #ddd3c1 !important;
+  font: 15px/1.6 ui-sans-serif, system-ui, sans-serif !important;
 }
 
 #right-sidebar,

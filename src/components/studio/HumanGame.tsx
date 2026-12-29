@@ -235,7 +235,7 @@ export default function HumanGame({ initialCode }: { initialCode?: string }) {
     return (
       <div className="max-w-xl space-y-4">
         <p className="text-[#b7b0a6]">
-          Sign in on this house, then sit across from another signed-in person.
+          Sign in, then play another person who is signed in.
         </p>
         <AuthPanel />
       </div>

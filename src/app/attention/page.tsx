@@ -51,7 +51,6 @@ export default function AttentionPage() {
         <PathGates
           pathId="attention"
           chapters={ATTENTION_CHAPTERS}
-          disclaimer="Looking at ordinary things. Not a vision school. Not surveillance. Not a medical scan. Do not use unwilling people as objects."
         />
       ) : (
         <Log />
@@ -89,7 +88,7 @@ function Look() {
         steps={[
           "Pick look, sound, or body. One object in reach, or one sound.",
           "Press a minute. Write five facts a stranger could check.",
-          "No story, no diagnosis, no stranger on a train.",
+          "Stick to facts: color, shape, sound, texture.",
         ]}
       />
       <div className="mb-4 flex flex-wrap gap-2">

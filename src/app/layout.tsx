@@ -22,7 +22,13 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
       </head>
       <body className="antialiased">
-        <Providers>{children}</Providers>
+        <Providers>
+          {children}
+          <footer className="bg-[#1f1d1b] px-4 py-6 text-center text-sm leading-relaxed text-[#b7b0a6]">
+            For education and practice only. Please see a qualified professional
+            for medical, legal or mental health advice.
+          </footer>
+        </Providers>
       </body>
     </html>
   );

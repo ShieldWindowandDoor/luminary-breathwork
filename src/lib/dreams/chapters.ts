@@ -8,15 +8,15 @@ export const DREAM_CHAPTERS: Chapter[] = [
     minutes: 7,
     passScore: 75,
     lesson: [
-      "This is a nightly path. The end of the path is lucid dreaming: you notice, while asleep, that you are dreaming. That is a skill of memory and attention, not a diploma of powers, and not a replacement for sleep.",
-      "Every night is the practice. Morning: a sensory line. Evening: one sentence of intention. Gates open in order. Lucidity is the last mark, not the first trick.",
+      "This course builds toward lucid dreaming: noticing, while you are asleep, that you are dreaming. It is a skill of memory and attention, and good sleep comes first.",
+      "You practice every day. In the morning, write a line about your dream. In the evening, set one sentence of intention. Lessons open in order, and lucidity comes last.",
       "Psychic training next door still treats dreams as a log. This room is the staircase. Degrees of light live on You.",
     ],
     quiz: [
       {
         id: "w1",
         prompt: "The end of this path is:",
-        choices: ["A paid certificate", "Noticing, while asleep, that you are dreaming", "Never sleeping", "A diagnosis"],
+        choices: ["A paid certificate", "Noticing, while asleep, that you are dreaming", "Staying awake", "A diagnosis"],
         answer: 1,
         why: "Lucid means you know.",
       },
@@ -50,7 +50,7 @@ export const DREAM_CHAPTERS: Chapter[] = [
     passScore: 75,
     lesson: [
       "If you wreck the night to chase lucidity, you fail the path. Regular hours beat a heroic 3 a.m. once. Alcohol, panic, and “just one more hour of screens” steal recall.",
-      "People with sleep disorders, PTSD nightmares they cannot land, or a doctor’s warning do not use this room as treatment. Go to the living professional. This house will not outrank them.",
+      "If you have a sleep disorder, or nightmares that keep coming back, talk to a doctor or therapist first.",
       "A boring bedtime is the first technique: same window, dark enough, phone out of the bed.",
     ],
     quiz: [
@@ -64,7 +64,7 @@ export const DREAM_CHAPTERS: Chapter[] = [
       {
         id: "s2",
         prompt: "A sleep disorder belongs:",
-        choices: ["In this quiz as a cure", "With a living professional, not this studio", "On the honor board", "In Christos oil"],
+        choices: ["In this quiz as a cure", "With a doctor", "On the honor board", "In Christos oil"],
         answer: 1,
         why: "Out of lane.",
       },
@@ -90,9 +90,9 @@ export const DREAM_CHAPTERS: Chapter[] = [
     minutes: 8,
     passScore: 75,
     lesson: [
-      "You cannot become lucid in a dream you do not remember. The first weeks are only this: wake, do not move, write the sensory line. Color, place, object, motion. Interpretation later.",
-      "“I am being initiated” is a costume. “Blue hallway, wet floor, a key” is a line. Empty is honest if you have nothing. Write “none” rather than skip the morning.",
-      "The Night tab is the log. A streak of mornings with a line is how this gate becomes real in the body, not only in the quiz.",
+      "Recall comes first, because you need to remember a dream to know it was lucid. For the first weeks, wake, lie still and write what you sensed: color, place, object, motion. Interpret later.",
+      "Write details, such as “blue hallway, wet floor, a key.” If you have nothing, write “none” and keep the habit going.",
+      "The Night tab is your log. A run of mornings with a line in it builds the skill.",
     ],
     quiz: [
       {
@@ -100,7 +100,7 @@ export const DREAM_CHAPTERS: Chapter[] = [
         prompt: "Without recall, lucidity is:",
         choices: ["Still easy", "A story you cannot check", "A badge", "Science"],
         answer: 1,
-        why: "No memory, no proof.",
+        why: "You need a memory to check.",
       },
       {
         id: "r2",
@@ -119,7 +119,7 @@ export const DREAM_CHAPTERS: Chapter[] = [
       {
         id: "r4",
         prompt: "Interpretation belongs:",
-        choices: ["Before the sensory line", "After the sensory line, if at all", "On the house board as fact", "In a bottle"],
+        choices: ["Before the sensory line", "After the sensory line, if at all", "On the public board as fact", "In a bottle"],
         answer: 1,
         why: "Later.",
       },
@@ -131,9 +131,9 @@ export const DREAM_CHAPTERS: Chapter[] = [
     minutes: 8,
     passScore: 75,
     lesson: [
-      "A reality check is a question you actually ask: Am I dreaming? Then you look — at your hands, at text, at a light. In a dream the answer often glitches. In the day it does not. The check only works if you mean it.",
+      "A reality check is a question you really ask: Am I dreaming? Then look at your hands, at some text, or at a light. In a dream they often change when you look twice. When you are awake they stay the same. Mean the question each time.",
       "Ten honest checks a day beat a hundred theatrical ones. Tie them to doors, phones, and the kettle. The Night tab has a short drill so the question has a muscle.",
-      "Do not scare people in the grocery line. This is inward, not a show.",
+      "You can do the whole check silently, anywhere.",
     ],
     quiz: [
       {
@@ -146,7 +146,7 @@ export const DREAM_CHAPTERS: Chapter[] = [
       {
         id: "c2",
         prompt: "Better practice is:",
-        choices: ["A hundred empty flicks of the hand", "Fewer checks you actually mean, tied to daily cues", "Never checking", "Only in church"],
+        choices: ["A hundred empty flicks of the hand", "Fewer checks you mean, tied to daily cues", "Checking once a year", "Only in church"],
         answer: 1,
         why: "Quality.",
       },
@@ -160,7 +160,7 @@ export const DREAM_CHAPTERS: Chapter[] = [
       {
         id: "c4",
         prompt: "Reality checks in public as a show are:",
-        choices: ["Required", "Not the work of this room", "How you pass", "Hygiene"],
+        choices: ["Required", "Unnecessary; do them silently", "How you pass", "Hygiene"],
         answer: 1,
         why: "Inward.",
       },
@@ -173,8 +173,8 @@ export const DREAM_CHAPTERS: Chapter[] = [
     passScore: 75,
     lesson: [
       "As you lie down, one sentence: Tonight I notice I am dreaming. See yourself noticing. That is the MILD family — mnemonic induction — said without a brand.",
-      "Do not stack twelve affirmations. One line. If the mind runs a movie, return to the line the way meditation returns to breath.",
-      "The Night tab stores tonight’s sentence. Empty is not a night. Write it or you did not set the watch.",
+      "Use one sentence. If your mind wanders, come back to it, the way you come back to the breath in meditation.",
+      "The Night tab stores your sentence. Fill it in before you sleep.",
     ],
     quiz: [
       {
@@ -201,7 +201,7 @@ export const DREAM_CHAPTERS: Chapter[] = [
       {
         id: "i4",
         prompt: "Leaving the evening box empty is:",
-        choices: ["Still a set watch", "Not setting the watch", "Advanced", "A streak"],
+        choices: ["Still a set intention", "Skipping the practice", "Advanced", "A streak"],
         answer: 1,
         why: "Write it.",
       },
@@ -213,15 +213,15 @@ export const DREAM_CHAPTERS: Chapter[] = [
     minutes: 8,
     passScore: 75,
     lesson: [
-      "Wake-back-to-bed is a known method: sleep, wake after some hours, stay up briefly, return with the sentence. It is optional. It is not an excuse to wreck a workday.",
-      "If you use it: water, no bright feed, the same one sentence, back to bed. If you feel raw, skip it. Hygiene outranks a technique.",
-      "This house will not tell you to set five alarms. One gentle return, or none.",
+      "Wake-back-to-bed is a known method: sleep for some hours, wake briefly, then return to bed with your sentence. It is optional. Save it for nights when you can sleep in.",
+      "If you use it, drink some water, keep the lights low and the phone away, repeat your sentence and go back to bed. Skip it when you are tired.",
+      "One gentle wake-up is plenty.",
     ],
     quiz: [
       {
         id: "b1",
         prompt: "Wake-back-to-bed is:",
-        choices: ["Required every night", "Optional, and not an excuse to wreck the day", "The only method", "A fast"],
+        choices: ["Required every night", "Optional, for nights you can sleep in", "The only method", "A fast"],
         answer: 1,
         why: "Optional.",
       },
@@ -242,7 +242,7 @@ export const DREAM_CHAPTERS: Chapter[] = [
       {
         id: "b4",
         prompt: "Five stacked alarms are:",
-        choices: ["Best practice", "Not what this house asks", "Required for lucidity", "A gate"],
+        choices: ["Best practice", "Too much; one is plenty", "Required for lucidity", "A gate"],
         answer: 1,
         why: "One or none.",
       },
@@ -254,8 +254,8 @@ export const DREAM_CHAPTERS: Chapter[] = [
     minutes: 8,
     passScore: 75,
     lesson: [
-      "You will know. The scene glitches, the check fails the waking test, and you stay. The first job is not to fly. It is to stay: look at your hands, touch the wall, slow the excitement so the dream does not pop.",
-      "When it ends, write. Mark lucid on that night. A false mark wastes the honor of the log. If you are not sure, you were not sure — leave it off.",
+      "You will know. Something glitches, the check comes out wrong, and you realize you are dreaming. Stay calm so the dream lasts: look at your hands, touch a wall, slow down. Flying can wait.",
+      "When it ends, write it down and mark that night as lucid. If you are unsure, leave the mark off.",
       "Flying, fighting, and wish-fulfillment can wait. The skill is noticing and remaining. That is the end of the staircase. You still walk it every night.",
     ],
     quiz: [
@@ -268,7 +268,7 @@ export const DREAM_CHAPTERS: Chapter[] = [
       },
       {
         id: "l2",
-        prompt: "If you are not sure it was lucid you:",
+        prompt: "If you are unsure it was lucid you:",
         choices: ["Mark it anyway", "Leave lucid off", "Delete the log", "Count it as Crown"],
         answer: 1,
         why: "Honor.",
@@ -276,7 +276,7 @@ export const DREAM_CHAPTERS: Chapter[] = [
       {
         id: "l3",
         prompt: "After a lucid you:",
-        choices: ["Never write", "Write the night as usual, and mark lucid if it was", "Sell a course", "Skip sleep for a week"],
+        choices: ["Keep it to yourself", "Write the night as usual, and mark lucid if it was", "Sell a course", "Skip sleep for a week"],
         answer: 1,
         why: "The log.",
       },
@@ -295,9 +295,9 @@ export const DREAM_CHAPTERS: Chapter[] = [
     minutes: 7,
     passScore: 75,
     lesson: [
-      "The goal is not a single trophy lucid. It is a life where the night is trained: line in the morning, sentence at night, checks in the day, sleep protected.",
-      "Nightmares: if you can stay, change the scene or wake. If you cannot, this is not exposure therapy. Get help. Do not chase trauma for a hit rate.",
-      "You do not owe anyone your dream content. The house board is not for private nights. Degrees of light still rise from the gates and from showing up.",
+      "The goal is a steady habit: a line in the morning, a sentence at night, checks during the day, and enough sleep.",
+      "In a nightmare, try to change the scene or wake yourself up. If nightmares keep returning, a therapist can help.",
+      "Your dreams are private and stay off the public board. You still earn XP for lessons and for keeping the log.",
     ],
     quiz: [
       {
@@ -310,14 +310,14 @@ export const DREAM_CHAPTERS: Chapter[] = [
       {
         id: "e2",
         prompt: "Using this path as trauma exposure is:",
-        choices: ["Advanced lucid", "Not done here — get help", "Required", "A reality check"],
+        choices: ["Advanced lucid", "A job for a therapist", "Required", "A reality check"],
         answer: 1,
         why: "Harm first.",
       },
       {
         id: "e3",
         prompt: "Private dream content on the honor board is:",
-        choices: ["Encouraged", "Not the point of the board", "How you raise light", "A gate"],
+        choices: ["Encouraged", "Better kept private", "How you raise light", "A gate"],
         answer: 1,
         why: "Keep the night.",
       },

@@ -63,8 +63,7 @@ export default function ChessRebuild({
   return (
     <div className="space-y-5 rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
       <p className="text-[#b7b0a6]">
-        Hear a real game. No board. Then answer from the picture in your head —
-        that is the jump other trainers never make.
+        Listen to a real game, then answer from the picture in your head.
       </p>
       <label className="block text-sm">
         Plies (half-moves)

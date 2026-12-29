@@ -30,8 +30,8 @@ export default function YogaPage() {
   return (
     <StudioShell title="Yoga" hero="/house/lum-hero-yoga.jpg">
       <p className="mb-4 max-w-xl text-[#b7b0a6]">
-        Holds, not a class. Filter by what a shape is for — stress, hamstrings,
-        hips — then time the longest you can stay. Stop if anything hurts.
+        Choose a pose by what it helps, such as stress, hamstrings or hips, then
+        time your longest hold. Stop if anything hurts.
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
         <button
@@ -85,7 +85,7 @@ function MaxHolds() {
     setOn(false);
     setElapsed(seconds);
     if (seconds < 5) {
-      setNote("Under five seconds — not recorded. Accidents do not count.");
+      setNote("Holds are saved from five seconds up.");
       return;
     }
     const result = recordHold(pose.id, seconds);
@@ -124,7 +124,7 @@ function MaxHolds() {
           "Pick a grouping, then a shape. Press Hold. The clock counts up.",
           "When you come down, press Stop. Five seconds or more is a record.",
           "A new personal best is saved on this device. Marks at 30s, then 1, 2, 3, 5, 20, 30, 40, 50, and 60 minutes write XP.",
-          "Stop if anything hurts. Badges are honor, not a contest with other people.",
+          "Stop if anything hurts. You earn badges at the long marks.",
         ]}
       />
       <div className="mb-4 flex flex-wrap gap-2">
@@ -298,7 +298,7 @@ function Sequence() {
         steps={[
           "Pick a sequence. Press Begin. Each shape has a countdown.",
           "Read the cue, then look away from the screen.",
-          "Skip a shape if it is not for you today. The last hold is rest.",
+          "Skip any pose that feels wrong today. The last hold is rest.",
         ]}
       />
       <div className="mb-6 flex flex-wrap gap-2">

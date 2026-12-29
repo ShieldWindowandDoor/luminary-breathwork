@@ -30,7 +30,7 @@ export const PROGRAMS: ProgramDef[] = [
       { day: 3, title: "Longer exhale", minutes: 6, exerciseId: "calming_48", note: "If 8s is too long, silently count to 6." },
       { day: 4, title: "Ocean", minutes: 6, exerciseId: "ujjayi", note: "Quiet enough that a roommate would barely hear you." },
       { day: 5, title: "Hum", minutes: 5, exerciseId: "bhramari", note: "Hands off the face unless that helps you settle." },
-      { day: 6, title: "Coherence", minutes: 8, exerciseId: "coherent_6", note: "Smooth, not deep. Depth is optional." },
+      { day: 6, title: "Coherence", minutes: 8, exerciseId: "coherent_6", note: "Keep it smooth and easy." },
       { day: 7, title: "Integrate", minutes: 8, exerciseId: "straw_exhale", note: "Finish with 1 minute of natural breathing." },
     ],
   },
@@ -48,7 +48,7 @@ export const PROGRAMS: ProgramDef[] = [
       exerciseId: i % 2 === 0 ? "tactical_reset" : "coherent_6",
       note:
         i % 2 === 0
-          ? "After the cadence, do 3 comfortable holds in the Holds tab — never to blackout."
+          ? "After the cadence, do 3 comfortable holds in the Holds tab and stop while it still feels easy."
           : "Easy nasal breathing only. No max holds today.",
     })),
   },

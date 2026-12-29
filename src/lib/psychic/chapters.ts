@@ -42,9 +42,9 @@ export const PSYCHIC_CHAPTERS: Chapter[] = [
     passScore: 100,
     lesson: [
       "Practitioners sort impressions by the sense they resemble. Clairvoyance is an inner picture. Clairaudience is an inner word or sound. Clairsentience is a feeling in the body. Claircognizance is a sudden sense of knowing with nothing attached. Older books add clairalience for smell and clairgustance for taste. Whatever you think causes them, the categories are useful because they tell you where to look.",
-      "Start by finding out how your own mind presents things. Close your eyes and think of your childhood kitchen. Some people see it, some hear it, some feel the floor under their feet, and some just know the layout with no picture at all. People vary enormously in this: a few have almost no visual imagery, a trait called aphantasia. If you never see pictures, you are not failing. Work with the channel you have.",
+      "Start by finding out how your own mind presents things. Close your eyes and think of your childhood kitchen. Some people see it, some hear it, some feel the floor under their feet, and some just know the layout with no picture at all. People vary enormously in this: a few have almost no visual imagery, a trait called aphantasia. Work with the channel you have.",
       "Impressions tend to be faint, quick and incomplete. Practitioners describe a corner, a colour, a texture or a direction more often than a finished scene. The mind then rushes to complete it: a curved red edge becomes an apple, then a whole fruit bowl. Researchers who trained remote viewers called this analytic overlay. The skill is to catch the red curve and write it down before the fruit bowl arrives.",
-      "Try this for five minutes. Ask someone to put an ordinary object in a paper bag, out of your sight. Sit quietly for one minute. Then write one line for each channel: a colour or shape, a word or sound, a texture or temperature, and any plain hunch. Use descriptions, not names: smooth, cold, narrow, metallic. Give the most attention to whatever came first.",
+      "Try this for five minutes. Ask someone to put an ordinary object in a paper bag, out of your sight. Sit quietly for one minute. Then write one line for each channel: a colour or shape, a word or sound, a texture or temperature, and any plain hunch. Describe it with words like smooth, cold, narrow, metallic. Give the most attention to whatever came first.",
       "Now open the bag and mark each line as right, wrong or unclear. Do this ten times over a couple of weeks and compare the channels. You will learn which one you lean on, and which one mostly produces noise.",
     ],
     quiz: [
@@ -110,7 +110,7 @@ export const PSYCHIC_CHAPTERS: Chapter[] = [
     passScore: 100,
     lesson: [
       "In the early 1930s the psychologist Karl Zener designed a set of simple cards for Rhine: circle, cross, wavy lines, square and star. A standard deck has twenty-five cards, five of each. Plain shapes were chosen because they are easy to tell apart and carry few personal associations. You can use the same symbols in the ESP room.",
-      "With five equally likely symbols, a pure guess is right one time in five. Over twenty-five guesses that averages five hits, but any single run will bounce around. About four runs in five land between three and seven. Scoring eight feels remarkable and is not. Nine or more turns up by luck in roughly one run out of twenty.",
+      "With five equally likely symbols, a pure guess is right one time in five. Over twenty-five guesses that averages five hits, but any single run will bounce around. About four runs in five land between three and seven. Scoring eight or more feels remarkable, yet luck alone does it in about one run out of nine. Nine or more turns up by luck in roughly one run out of twenty.",
       "That leads to the most common mistake in this field. If you do twenty runs and remember only the best one, you will almost always have something impressive to talk about. Decide how many runs you will do before you start, record every one, and look at the total. Two hundred and fifty guesses should give about fifty hits. A total near sixty-three or higher would be unusual for luck alone.",
       "Rhine's most famous subject was a divinity student, Hubert Pearce. In a 1933 series run with Pearce and the cards in separate buildings, he scored 558 hits in 1,850 guesses, about 30 percent instead of 20. Supporters consider it among the strongest results on record. The critic C. E. M. Hansel later argued that Pearce was not watched and could have slipped out to look at the cards. Nobody can now settle it, which is exactly why later researchers cared so much about controls.",
       "A fair home test needs three things. The order must be random, so shuffle thoroughly or let the computer choose. The guesser must have no possible glimpse, reflection or facial cue from someone who knows the answer. And the guess must be written down before the card is turned. If any of these is missing, a high score tells you very little.",
@@ -133,7 +133,7 @@ export const PSYCHIC_CHAPTERS: Chapter[] = [
           "About one run in twenty does that by luck, so look at the total",
         ],
         answer: 3,
-        why: "Judge all the runs together, not the best one.",
+        why: "Judge all the runs together.",
       },
     ],
   },

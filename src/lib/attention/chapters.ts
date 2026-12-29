@@ -7,7 +7,7 @@ export const ATTENTION_CHAPTERS: Chapter[] = [
     minutes: 6,
     passScore: 75,
     lesson: [
-      "Attention is looking at one ordinary thing on purpose: a cup, a sound, a patch of light. You write what is actually there. Not a vision. Not a symbol dictionary.",
+      "Attention is looking at one ordinary thing on purpose: a cup, a sound, a patch of light. You write down what is actually there.",
       "Meditation is the seat. This room is the object. Psychic training next door logs hunches before you look. Here you look first, then write.",
       "If you start inventing a story about the cup, you left the drill. Come back to color, edge, weight, temperature, sound.",
     ],
@@ -49,7 +49,7 @@ export const ATTENTION_CHAPTERS: Chapter[] = [
     passScore: 75,
     lesson: [
       "Sixty seconds. One object in reach. Name five facts that a stranger could check: color, chip, weight, sound if you tap it, where the light hits.",
-      "Do not write what it means. Do not write your childhood. The cup is a cup.",
+      "Stay with what you can see. Leave meanings and memories for another time.",
       "If your eyes slide to the phone, that is data. Put the phone down and finish the minute.",
     ],
     quiz: [
@@ -68,7 +68,7 @@ export const ATTENTION_CHAPTERS: Chapter[] = [
       {
         id: "l2",
         prompt: "Meaning and childhood:",
-        choices: ["Required", "Not this drill", "How you pass", "Attention advanced"],
+        choices: ["Required", "Saved for another time", "How you pass", "Attention advanced"],
         answer: 1,
         why: "The object.",
       },
@@ -94,8 +94,8 @@ export const ATTENTION_CHAPTERS: Chapter[] = [
     minutes: 6,
     passScore: 75,
     lesson: [
-      "Same minute, ears. Name the farthest sound and the nearest. Do not rank them as beautiful. Traffic is allowed. A fridge is allowed.",
-      "If you cannot hear well, use vibration or sight. The house will not pretend everyone has the same senses.",
+      "Same minute, using your ears. Name the farthest sound and the nearest. Traffic counts. A humming fridge counts.",
+      "If you have trouble hearing, use vibration or sight.",
       "Writing “silence” is allowed only if you listened for the whole minute. Silence is rare. Usually something ticks.",
     ],
     quiz: [
@@ -135,9 +135,9 @@ export const ATTENTION_CHAPTERS: Chapter[] = [
     minutes: 6,
     passScore: 75,
     lesson: [
-      "You may use the body as the object: pressure of the seat, temperature of the hands, the inside of the mouth. Still facts, not a diagnosis.",
-      "Pain that is injury: stop. This is not a pain contest. Soften, or end.",
-      "Do not turn this into a medical scan. If something is wrong, a living clinician — not a paragraph in a log.",
+      "You can use your body as the object: the pressure of the seat, the temperature of your hands, the inside of your mouth. Write plain facts.",
+      "Stop if you feel pain from an injury. For ordinary discomfort, soften or end early.",
+      "If something feels wrong with your body, call your doctor.",
     ],
     quiz: [
       {
@@ -159,7 +159,7 @@ export const ATTENTION_CHAPTERS: Chapter[] = [
         prompt: "A medical conclusion from a minute is:",
         choices: ["Advanced attention", "Out of bounds", "The gate", "Crown"],
         answer: 1,
-        why: "Not a scan.",
+        why: "A minute of noticing shows sensations. Your doctor can explain them.",
       },
       {
         id: "b4",
@@ -177,14 +177,14 @@ export const ATTENTION_CHAPTERS: Chapter[] = [
     passScore: 75,
     lesson: [
       "Attention leaves. You notice the leave, and you return to the object. Same as the sit, with a thing in front of you.",
-      "Counting returns for a minute is allowed. High count is not failure. It is a busy mind, named.",
-      "Do not add a second object to make it interesting. Interesting is how you leave.",
+      "You can count how many times you come back. A high number means a busy mind, and every return is good practice.",
+      "Stay with one object, even when it gets dull. Staying through the dull part is the training.",
     ],
     quiz: [
       {
         id: "r1",
         prompt: "The work is:",
-        choices: ["Never leaving", "Noticing the leave and returning", "Two objects", "A story"],
+        choices: ["Perfect stillness", "Noticing the leave and returning", "Two objects", "A story"],
         answer: 1,
         why: "Return.",
       },
@@ -217,8 +217,8 @@ export const ATTENTION_CHAPTERS: Chapter[] = [
     minutes: 6,
     passScore: 75,
     lesson: [
-      "Do not stare at a person who did not agree to be your object. Parks and trains are not a zoo.",
-      "Do not use this drill to surveil, to catch someone out, or to write a file on a stranger.",
+      "Choose objects and sounds. If you want to practice with a person, ask them first.",
+      "Keep strangers out of your log.",
       "Your own cup, window, plant, sound, or hands. Consent if another body is in the drill.",
     ],
     quiz: [
@@ -227,7 +227,7 @@ export const ATTENTION_CHAPTERS: Chapter[] = [
         prompt: "A stranger on a train as object without agreement is:",
         choices: ["Advanced attention", "Out of bounds", "How You works", "A sign"],
         answer: 1,
-        why: "Not a zoo.",
+        why: "Ask people first.",
       },
       {
         id: "e2",
@@ -239,9 +239,9 @@ export const ATTENTION_CHAPTERS: Chapter[] = [
       {
         id: "e3",
         prompt: "Writing a file on a stranger is:",
-        choices: ["The log", "Not this room", "Mediumship", "Law"],
+        choices: ["The log", "An invasion of their privacy", "Mediumship", "Law"],
         answer: 1,
-        why: "No surveillance craft.",
+        why: "Keep the log about objects, sounds and yourself.",
       },
       {
         id: "e4",
@@ -259,8 +259,8 @@ export const ATTENTION_CHAPTERS: Chapter[] = [
     passScore: 75,
     lesson: [
       "One object a day is enough. Tie it to a kettle, a door, a sink. The same hook as a dream check, with eyes open.",
-      "The log keeps the last weeks. It is not a novel you publish. Degrees of light still live on You.",
-      "If the minute makes you more raw, stop and sit, or stop and get help. Attention is not a blade you owe the house.",
+      "The log keeps your last few weeks, and it is private to you.",
+      "If a minute leaves you upset, stop and rest. Talk to someone you trust if the feeling stays.",
     ],
     quiz: [
       {
@@ -273,7 +273,7 @@ export const ATTENTION_CHAPTERS: Chapter[] = [
       {
         id: "d2",
         prompt: "Publishing the attention log:",
-        choices: ["Required", "Not the point", "How Crown works", "A silo"],
+        choices: ["Required", "Optional, since the log is private", "How Crown works", "A page title"],
         answer: 1,
         why: "Keep it.",
       },
@@ -282,7 +282,7 @@ export const ATTENTION_CHAPTERS: Chapter[] = [
         prompt: "If the minute makes you raw:",
         choices: ["Push harder", "Stop; sit or get help", "Add objects", "Post"],
         answer: 1,
-        why: "Not a blade.",
+        why: "Rest comes first.",
       },
       {
         id: "d4",

@@ -20,7 +20,7 @@ export default function LociPage() {
         <Link href="/memory" className="text-[#b4aee0]">
           Memory
         </Link>
-        . This is the walk. Not a cosmic map. Not a stolen palace from a video.
+        . Here you build a route and walk it.
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
         <button
@@ -42,7 +42,6 @@ export default function LociPage() {
         <PathGates
           pathId="loci"
           chapters={LOCI_CHAPTERS}
-          disclaimer="Memory craft. Not a mystic cosmology. Not a file of other people’s shame. If a stop makes you sick, change the path."
         />
       )}
     </StudioShell>

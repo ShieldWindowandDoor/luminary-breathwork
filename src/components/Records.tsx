@@ -34,7 +34,7 @@ export default function Records() {
     <div className="h-full overflow-y-auto p-4 md:p-8" style={{ scrollbarWidth: "none" }}>
       <h2 className="text-3xl font-light mb-1">Records & leaderboard</h2>
       <p className="text-slate-400 mb-8">
-        Personal hall of fame for {ctx.settings.displayName}. Ranks are compared to published training bands, not other accounts.
+        Personal hall of fame for {ctx.settings.displayName}. Ranks are compared to published training bands.
       </p>
 
       <div className="p-6 rounded-3xl bg-indigo-600/10 border border-indigo-500/20 mb-6">

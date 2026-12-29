@@ -18,9 +18,9 @@ export const DEGREES: Degree[] = [
   { level: 7, name: "Beacon", line: "Steady enough to mark a place." },
   { level: 8, name: "Moon", line: "Borrowed light, still real. Reflection." },
   { level: 9, name: "Dawn", line: "The sky changes because you kept the watch." },
-  { level: 10, name: "Noon", line: "No hiding. Full work in daylight." },
+  { level: 10, name: "Noon", line: "Full work in daylight." },
   { level: 11, name: "Halo", line: "The work spills past the edge of the task." },
-  { level: 12, name: "Crown", line: "Not rank over others. Light that has nowhere left to pose." },
+  { level: 12, name: "Crown", line: "The top of the ladder." },
 ];
 
 export function degreeFor(level: number): Degree {

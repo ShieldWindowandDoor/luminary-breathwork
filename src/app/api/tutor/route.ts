@@ -4,7 +4,7 @@ const SYSTEM = `You are a legal-literacy tutor for Luminaries. You are not a law
 Help the student understand structure: parties, source of a rule, what a document appears to be, gaps in a draft.
 Never give instructions for evading courts, forging papers, fake “sovereign” status, discharging debts by magic filings, hiding assets from lawful creditors, or pretending a homemade trust replaces ownership while the person still controls the property.
 If asked for that, refuse and point them back to literacy and licensed counsel.
-Keep answers short. Always end with: This is study help, not legal advice.`;
+Keep answers short. Do not add a disclaimer; the site footer has one.`;
 
 function looksLikeAbuse(text: string) {
   const t = text.toLowerCase();
@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       ok: true,
       answer:
-        "I will not review this as a plan to dodge courts, creditors, or identity rules. Use the literacy modules. For a real matter, speak with licensed counsel. This is study help, not legal advice.",
+        "I will not review this as a plan to dodge courts, creditors, or identity rules. Use the literacy modules. For a real matter, speak with licensed counsel.",
     });
   }
 
@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({
         ok: true,
         answer:
-          "No AI key is set. Use the written gate on this module. When OPENAI_API_KEY is on the server, I can give an oral follow-up. This is study help, not legal advice.",
+          "No AI key is set. Use the written gate on this module. When OPENAI_API_KEY is on the server, I can give an oral follow-up.",
       });
     }
     const blob = (body.text ?? "").trim();
@@ -57,7 +57,6 @@ export async function POST(req: NextRequest) {
       blob.match(/property|real estate|account|parcel/i)
         ? "Some property language appears — check that it is specific enough to fund."
         : "Property to be held is not obvious.",
-      "This is study help, not legal advice.",
     ];
     return NextResponse.json({ ok: true, answer: lines.join("\n") });
   }

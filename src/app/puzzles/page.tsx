@@ -20,10 +20,8 @@ export default function PuzzlesPage() {
   return (
     <StudioShell title="Puzzles" hero="/house/lum-hero-memory.jpg">
       <p className="mb-4 max-w-xl text-[#b7b0a6]">
-        Pattern tests: number, letter, analogy, space, logic. They are in the
-        family of IQ items. They are not a licensed IQ exam, not a diagnosis,
-        and not a ticket to a degree of light by themselves — though finishing a
-        set writes XP on You.
+        Number, letter, analogy, shape and logic puzzles, in the style of classic
+        IQ questions. Finishing a set earns XP.
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
         {SETS.map((s) => (
@@ -84,7 +82,7 @@ function SetRun({
       <HowToPlay
         steps={[
           `${pack.items.length} items. Pick one answer each.`,
-          "No timer. Accuracy over rush.",
+          "Take your time. Accuracy is what counts.",
           `Score is hits out of ${pack.items.length}. Chance is about a quarter.`,
           "Best stays on this device until you post from You.",
         ]}
@@ -98,8 +96,8 @@ function SetRun({
             {score} / {pack.items.length}
           </p>
           <p className="mt-2 text-[#b7b0a6]">
-            Best on this device: {best} / {pack.items.length}. This is a house
-            puzzle, not an official IQ number.
+            Best on this device: {best} / {pack.items.length}. Guessing
+            gets about one in four.
           </p>
           <button
             onClick={() => {

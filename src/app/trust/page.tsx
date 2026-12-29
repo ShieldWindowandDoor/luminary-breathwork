@@ -5,8 +5,8 @@ export default function TrustPage() {
   return (
     <StudioShell title="Trust law" hero="/house/lum-hero-trust.jpg">
       <p className="mb-6 max-w-2xl text-[#b7b0a6]">
-        Trusts are a branch of Law, born in equity — not a separate religion of
-        paperwork. Pass funding to open the document desk. Not legal advice.
+        How a trust works, who is involved, and how property gets into one. Pass
+        the funding lesson to open the document desk.
       </p>
       <LawApp branch="trusts" deskOnly />
     </StudioShell>

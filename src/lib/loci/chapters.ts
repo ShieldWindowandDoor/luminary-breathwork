@@ -7,9 +7,9 @@ export const LOCI_CHAPTERS: Chapter[] = [
     minutes: 6,
     passScore: 75,
     lesson: [
-      "A memory palace is a place you know, used as a shelf. You walk it in order and set images on the furniture. It is a craft of memory, not a mystic map of the cosmos.",
+      "A memory palace is a place you know well, used as storage. You walk it in order and leave a picture at each stop.",
       "The Memory studio next door is span, names, grids. This room is loci: a path through a real house, street, or church you can walk with your eyes closed.",
-      "Do not steal someone else’s secret palace from a video and call it yours. The place has to be yours enough to walk.",
+      "Use a place of your own. You need to know it well enough to walk it with your eyes closed.",
     ],
     quiz: [
       {
@@ -41,7 +41,7 @@ export const LOCI_CHAPTERS: Chapter[] = [
       {
         id: "w4",
         prompt: "This is mystic cosmology:",
-        choices: ["Yes", "No — it is memory craft", "Only at night", "If you pass the gate"],
+        choices: ["Yes", "False: it is a memory method", "Only at night", "If you pass the gate"],
         answer: 1,
         why: "Craft.",
       },
@@ -54,8 +54,8 @@ export const LOCI_CHAPTERS: Chapter[] = [
     passScore: 75,
     lesson: [
       "Start with a short path: front door, hall, kitchen, a chair. Five to twelve stops. A mansion with fifty rooms is how people quit.",
-      "The path must be the same every time. Left to right, or door to window. Do not hop.",
-      "If a place is traumatic, do not use it. Pick a park loop, a shop you like, a church you can stand. This is not exposure therapy.",
+      "Keep the path the same every time: left to right, or door to window.",
+      "Choose a place with good or neutral memories, such as a park loop, a favorite shop or a friend’s house.",
     ],
     quiz: [
       {
@@ -75,9 +75,9 @@ export const LOCI_CHAPTERS: Chapter[] = [
       {
         id: "p3",
         prompt: "A traumatic house as palace:",
-        choices: ["Advanced", "Do not — pick a kinder walk", "Required for loci", "A dream sign"],
+        choices: ["Advanced", "Better swapped for a kinder walk", "Required for loci", "A dream sign"],
         answer: 1,
-        why: "Not exposure therapy.",
+        why: "A calm place is easier to walk.",
       },
       {
         id: "p4",
@@ -94,9 +94,9 @@ export const LOCI_CHAPTERS: Chapter[] = [
     minutes: 7,
     passScore: 75,
     lesson: [
-      "The image must be easy to see and a little rude to forget: large, silly, loud, in contact with the furniture. A quiet word on a page will not stick.",
+      "Make the picture large, silly and loud, and have it touch the furniture. Strange pictures last longer than plain words.",
       "One image per stop at first. A pile of three ideas on one chair is how they smear.",
-      "You are not decorating for Instagram. Ugly and sticky beats pretty and gone.",
+      "Ugly and sticky beats pretty and forgettable.",
     ],
     quiz: [
       {
@@ -143,7 +143,7 @@ export const LOCI_CHAPTERS: Chapter[] = [
       {
         id: "k1",
         prompt: "After you set images you:",
-        choices: ["Never walk again", "Recall without the list, then repair", "Post the palace", "Sell it"],
+        choices: ["Close the palace for good", "Recall without the list, then repair", "Post the palace", "Sell it"],
         answer: 1,
         why: "Walk again.",
       },
@@ -176,9 +176,9 @@ export const LOCI_CHAPTERS: Chapter[] = [
     minutes: 6,
     passScore: 75,
     lesson: [
-      "Good first lists: a shopping list, the Memory word drill, a speech card, seven dream signs you actually meet. Not your whole life story.",
-      "Do not store medical secrets, other people’s shame, or passwords you cannot afford to leak from a joke image.",
-      "Law citations belong in writing. A palace can hold a hook (“equity — injunction”) not a fake license.",
+      "Good first lists: a shopping list, the Memory word drill, a speech card, or seven dream signs you have met.",
+      "Keep passwords, medical details and other people’s secrets somewhere safer.",
+      "For law, a palace can hold a reminder such as “equity: injunction.” Keep the full citation in writing.",
     ],
     quiz: [
       {
@@ -193,19 +193,19 @@ export const LOCI_CHAPTERS: Chapter[] = [
         prompt: "Other people’s shame in a palace:",
         choices: ["Advanced empathy", "Out of bounds", "Listening", "Mediumship"],
         answer: 1,
-        why: "Not a file on them.",
+        why: "Keep other people’s secrets out of it.",
       },
       {
         id: "t3",
         prompt: "A password as a silly image:",
         choices: ["Clever always", "Dangerous if the image leaks the secret", "Required", "A gate"],
         answer: 1,
-        why: "Do not encode what you cannot leak.",
+        why: "Passwords belong in a password manager.",
       },
       {
         id: "t4",
         prompt: "Law in a palace:",
-        choices: ["Replaces a brief", "A hook, not a license", "Makes you a lawyer", "Funds a trust"],
+        choices: ["Replaces a brief", "A reminder that points to the source", "Makes you a lawyer", "Funds a trust"],
         answer: 1,
         why: "Still write it down.",
       },
@@ -217,17 +217,17 @@ export const LOCI_CHAPTERS: Chapter[] = [
     minutes: 5,
     passScore: 75,
     lesson: [
-      "Do not use a palace to keep score of people you want to punish. Memory is not a weapon.",
+      "Use your palace for things you want to remember with pleasure or purpose. Let grudges fade.",
       "If a stop makes you sick, change the path. You are allowed to abandon a palace.",
-      "This room does not prove a hidden world. It proves you can walk a place in your head.",
+      "What you prove here is simple: you can walk through a place in your head and bring a list back.",
     ],
     quiz: [
       {
         id: "e1",
         prompt: "A palace of grudges is:",
-        choices: ["Classic loci", "Not this room", "How You works", "A sign"],
+        choices: ["Classic loci", "A poor use of a good method", "How You works", "A sign"],
         answer: 1,
-        why: "Not a weapon.",
+        why: "Store what helps you.",
       },
       {
         id: "e2",
@@ -246,7 +246,7 @@ export const LOCI_CHAPTERS: Chapter[] = [
       {
         id: "e4",
         prompt: "Sharing someone else’s private palace content:",
-        choices: ["SEO", "Not yours to post", "A silo requirement", "XP"],
+        choices: ["Good for search", "Up to them", "A page requirement", "XP"],
         answer: 1,
         why: "Keep it.",
       },
@@ -266,7 +266,7 @@ export const LOCI_CHAPTERS: Chapter[] = [
       {
         id: "x1",
         prompt: "Better:",
-        choices: ["Five unused palaces", "One palace you actually walk", "A screenshot of someone else’s", "No stops"],
+        choices: ["Five unused palaces", "One palace you actually walk", "A screenshot of someone else’s", "An empty route"],
         answer: 1,
         why: "Use it.",
       },

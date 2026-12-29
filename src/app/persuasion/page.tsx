@@ -20,9 +20,9 @@ export default function ConversationPage() {
   return (
     <StudioShell title="Conversation" hero="/house/lum-hero-conversation.jpg">
       <p className="mb-4 max-w-xl text-[#b7b0a6]">
-        Out loud, to an empty room or a person who agreed to hear you. Sixty
-        seconds. No scoring of charm. Asking, selling, boundaries, listening,
-        repair, silence, exit, praise.
+        Practice out loud for sixty seconds, alone or with someone who agreed to
+        listen. Asking, selling, boundaries, listening, repair, silence, leaving
+        and praise.
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
         {(
@@ -47,7 +47,6 @@ export default function ConversationPage() {
         <PathGates
           pathId="conversation"
           chapters={CONVERSATION_CHAPTERS}
-          disclaimer="Speech practice, not therapy, not a close for harm, not a pickup course. If a talk is violent or illegal, leave it. The house will not help you run it."
         />
       ) : (
         <Log />
@@ -91,9 +90,9 @@ function Speak() {
       <HowToPlay
         steps={[
           "Pick a deck. Read the prompt and the hint.",
-          "Press Speak. One minute. Do it as speech, not as notes.",
+          "Press Speak and talk out loud for one minute.",
           "With a live person, they have to agree to the drill first.",
-          "Then the next card. Charm is not scored.",
+          "Then go to the next card.",
         ]}
       />
       <div className="mb-6 flex flex-wrap gap-2">

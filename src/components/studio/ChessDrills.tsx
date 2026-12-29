@@ -14,11 +14,11 @@ import { dailyPracticeSource } from "@/lib/xp-catalog";
 const ROUND = 60;
 
 const PATH: { id: DrillId | "blindplay"; label: string; why: string }[] = [
-  { id: "color", label: "1. Color", why: "Name light or dark with no board." },
+  { id: "color", label: "1. Color", why: "Name light or dark from memory." },
   { id: "find", label: "2. Hear a square", why: "The square is spoken. You tap it. Coordinates become places." },
-  { id: "home", label: "3. Home pieces", why: "Who lives on a1, e1, d8 — from memory, not from a diagram." },
+  { id: "home", label: "3. Home pieces", why: "Who lives on a1, e1, d8 — from memory." },
   { id: "knight", label: "4. Knight", why: "Tap every landing from a square. Empty board, full L." },
-  { id: "bishop", label: "5. Bishop", why: "Full diagonals. The board is a map, not a picture you stare at." },
+  { id: "bishop", label: "5. Bishop", why: "Follow the full diagonals." },
   { id: "rook", label: "6. Rook", why: "Files and ranks as rays." },
   { id: "queen", label: "7. Queen", why: "Bishop plus rook in one picture." },
   { id: "king", label: "8. King", why: "The one-step halo." },
@@ -93,16 +93,9 @@ export default function ChessDrills() {
   return (
     <div className="space-y-6">
       <div className="rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8b85d1]">Why this room exists</p>
-        <h2 className="mt-2 text-2xl font-medium tracking-tight">Other blind trainers train clicking. This one trains seeing.</h2>
-        <ul className="mt-4 space-y-2 text-[#b7b0a6]">
-          <li>They leave the pieces on the board, so you practice mouse, not visualization.</li>
-          <li>They stop at color quizzes and knight rings. You never hear a game, never rebuild a position, never play blind.</li>
-          <li>They have no speech loop. Real blindfold chess is audio: opponent says a move, you answer.</li>
-          <li>They are a separate toy from memory work. Here the same login holds Memory, this path, and live games.</li>
-        </ul>
-        <p className="mt-4 text-[#eee9e1]">
-          Walk the steps. The last one is a real game with the board gone.
+        <h2 className="text-2xl font-medium tracking-tight">Learn to play without seeing the board</h2>
+        <p className="mt-3 text-[#b7b0a6]">
+          Start with the color of a square and work through the steps. The last one is a full game with the pieces hidden.
         </p>
       </div>
 
@@ -223,7 +216,7 @@ export default function ChessDrills() {
           key={`pawn-${pawnColor}-${origin}-${score}`}
           origin={origin}
           want={pawnFrom(origin, pawnColor)}
-          prompt={`Tap the capture squares of a ${pawnColor === "w" ? "white" : "black"} pawn on ${origin}. Not the push. Empty board.`}
+          prompt={`Tap the capture squares of a ${pawnColor === "w" ? "white" : "black"} pawn on ${origin}. Captures only. The board is empty.`}
           onDone={(ok, want) => {
             hit(ok, ok ? "Clean." : `Captures from ${origin}: ${want.join(" ") || "none"}`);
             const next = Math.random() < 0.5 ? "w" : "b";

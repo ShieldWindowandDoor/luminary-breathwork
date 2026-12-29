@@ -33,8 +33,7 @@ export default function LightLadder({
         />
       </div>
       <p className="mt-2 text-sm text-[#b7b0a6]">
-        {xp} XP · {remain} XP to {next.name}. One hundred XP is one degree. This
-        ladder lives on You — not as a prize race.
+        {xp} XP · {remain} XP to {next.name}. One hundred XP is one degree.
       </p>
       <ol className="mt-6 grid gap-2 sm:grid-cols-2">
         {DEGREES.map((d) => {

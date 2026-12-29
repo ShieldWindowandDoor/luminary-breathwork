@@ -8,8 +8,8 @@ export const CONVERSATION_CHAPTERS: Chapter[] = [
     passScore: 75,
     lesson: [
       "Conversation is speech you can hear. Asking, selling, boundaries, listening, repair, and silence. You say the line out loud, on a clock, to an empty room or a person who agreed to hear you.",
-      "Charm is not scored. Neither is winning. The work is to finish the minute without lying, without padding, and without turning the other person into a prop.",
-      "This is not a pickup course, not a closing script for harm, and not therapy. If a conversation is violent or illegal, leave it. The house will not help you run it.",
+      "The goal is to finish the minute honestly and briefly, and to treat the other person with respect.",
+      "If a conversation turns violent or illegal, leave it and get help.",
     ],
     quiz: [
       {
@@ -22,7 +22,7 @@ export const CONVERSATION_CHAPTERS: Chapter[] = [
       {
         id: "w2",
         prompt: "Charm is:",
-        choices: ["The grade", "Not scored", "Required for Crown", "How you pass gates"],
+        choices: ["The grade", "Left out of the score", "Required for Crown", "How you pass gates"],
         answer: 1,
         why: "Finish the minute honestly.",
       },
@@ -50,7 +50,7 @@ export const CONVERSATION_CHAPTERS: Chapter[] = [
     lesson: [
       "An ask names the thing, the time, and who it costs. “Can we talk sometime?” is fog. “Twenty minutes Thursday after four, about the invoice” is an ask.",
       "After you ask, you wait. Filling the silence is how people unsay the request. Count three breaths if you have to.",
-      "A no is information. Argue with it only if the facts changed. Do not punish the person for answering.",
+      "A no is information. Ask again only if the facts change, and thank the person for answering.",
     ],
     quiz: [
       {
@@ -72,7 +72,7 @@ export const CONVERSATION_CHAPTERS: Chapter[] = [
         prompt: "A no means:",
         choices: ["They hate you", "Information", "You must escalate", "The card failed"],
         answer: 1,
-        why: "No is an answer.",
+        why: "It is a complete answer.",
       },
       {
         id: "a4",
@@ -90,8 +90,8 @@ export const CONVERSATION_CHAPTERS: Chapter[] = [
     passScore: 75,
     lesson: [
       "Selling here is naming an offer a person can refuse. Who it is for. What it costs. What happens if they do nothing. Then you stop.",
-      "Pressure after a pause is not skill. Repeating the price without apology is. Discounting out of shame teaches people to wait for your collapse.",
-      "If the thing is bad for them, do not sell it. The house will not help you dress harm as service.",
+      "After a pause, repeat the price calmly and wait. Discounting out of embarrassment teaches people to hold out for more.",
+      "If the thing is wrong for them, say so and let the sale go.",
     ],
     quiz: [
       {
@@ -106,7 +106,7 @@ export const CONVERSATION_CHAPTERS: Chapter[] = [
         prompt: "After they pause you:",
         choices: ["Stack bonuses", "Wait", "Cut the price", "Talk faster"],
         answer: 1,
-        why: "Pressure is not the drill.",
+        why: "Let them think.",
       },
       {
         id: "s3",
@@ -118,9 +118,9 @@ export const CONVERSATION_CHAPTERS: Chapter[] = [
       {
         id: "s4",
         prompt: "If the offer is bad for them:",
-        choices: ["Close anyway", "Do not sell it", "Hide the cost", "Call it a gift"],
+        choices: ["Close anyway", "Tell them and let the sale go", "Hide the cost", "Call it a gift"],
         answer: 1,
-        why: "Harm is not a close.",
+        why: "Honesty keeps their trust.",
       },
     ],
   },
@@ -130,8 +130,8 @@ export const CONVERSATION_CHAPTERS: Chapter[] = [
     minutes: 7,
     passScore: 75,
     lesson: [
-      "A boundary is a sentence about what you will do. “I will not lend money.” “I am leaving at eight.” “I do not discuss that.” It is not a speech about their character.",
-      "You do not owe a replacement plan. Offering one is kindness, not the definition of a no.",
+      "A boundary is a sentence about what you will do. “I will keep my money separate.” “I am leaving at eight.” “That topic is closed for me.”",
+      "An alternative is a kindness you can offer if you want to.",
       "If they keep pushing, you repeat once, then you leave the room in words or in fact. Debate is how a boundary dies.",
     ],
     quiz: [
@@ -147,19 +147,19 @@ export const CONVERSATION_CHAPTERS: Chapter[] = [
         prompt: "A replacement plan is:",
         choices: ["Required", "Optional kindness", "How no works", "The gate"],
         answer: 1,
-        why: "No can stand alone.",
+        why: "A no is complete by itself.",
       },
       {
         id: "b3",
         prompt: "If they push after you said it:",
         choices: ["Write an essay", "Repeat once, then leave", "Give in to keep peace", "Score charm"],
         answer: 1,
-        why: "Do not debate the line.",
+        why: "Repeat the same sentence calmly.",
       },
       {
         id: "b4",
         prompt: "Insulting them while you say no is:",
-        choices: ["A clean boundary", "Extra, and usually not the work", "Required for respect", "Listening"],
+        choices: ["A clean boundary", "Extra, and it starts a fight", "Required for respect", "Listening"],
         answer: 1,
         why: "The sentence is enough.",
       },
@@ -172,8 +172,8 @@ export const CONVERSATION_CHAPTERS: Chapter[] = [
     passScore: 75,
     lesson: [
       "Listening is repeating what they said, in their words, then stopping. The urge to fix, top, or defend is the leak.",
-      "One question that is not a trap. Wait through the pause. If they are angry, name the anger before you name your defense.",
-      "Closing is “what I heard,” not “what I will do,” unless they asked for a plan. Plans too early are how people feel managed.",
+      "Ask one honest question. Wait through the pause. If they are angry, name the anger before you explain yourself.",
+      "To close, say what you heard. Offer a plan only if they ask for one.",
     ],
     quiz: [
       {
@@ -188,7 +188,7 @@ export const CONVERSATION_CHAPTERS: Chapter[] = [
         prompt: "A trap question is:",
         choices: ["Open and curious", "Built to make them lose", "Required in sales", "The same as a boundary"],
         answer: 1,
-        why: "Do not hunt.",
+        why: "Ask because you want to know.",
       },
       {
         id: "l3",
@@ -213,8 +213,8 @@ export const CONVERSATION_CHAPTERS: Chapter[] = [
     passScore: 75,
     lesson: [
       "Repair names what you did, the cost to them, and what you will do next. “Sorry if you felt that way” is a dodge. “I interrupted you in front of them. That was rude. I will stop” is a repair.",
-      "Do not add a biography of your stress. Do not ask them to comfort you for the apology.",
-      "They do not have to forgive you on the clock. Your job is the sentence, then the change.",
+      "Keep your own stress out of the apology, and comfort yourself afterward.",
+      "They can take their time to forgive you. Your job is the sentence, then the change.",
     ],
     quiz: [
       {
@@ -246,9 +246,9 @@ export const CONVERSATION_CHAPTERS: Chapter[] = [
       {
         id: "r4",
         prompt: "They may:",
-        choices: ["Must forgive in the minute", "Not forgive on your clock", "Must sign a waiver", "Must buy"],
+        choices: ["Must forgive in the minute", "Take as long as they need", "Must sign a waiver", "Must buy"],
         answer: 1,
-        why: "Repair is not a close.",
+        why: "Forgiveness comes in their own time.",
       },
     ],
   },
@@ -259,8 +259,8 @@ export const CONVERSATION_CHAPTERS: Chapter[] = [
     passScore: 75,
     lesson: [
       "Silence is a tool. After an ask, after a price, after a hard no, after “what I heard.” Filling it is usually fear of being seen.",
-      "Count. Breathe. Look at them. If you must speak, ask one real question, not a stack of softeners.",
-      "Silence is not a freeze-out to punish. If you are punishing, that is a different act. Name it or stop.",
+      "Count. Breathe. Look at them. If you must speak, ask one real question.",
+      "Use silence to give the other person room. If you are angry, say so out loud.",
     ],
     quiz: [
       {
@@ -282,7 +282,7 @@ export const CONVERSATION_CHAPTERS: Chapter[] = [
         prompt: "Using silence to punish is:",
         choices: ["Advanced listening", "A different act — name it or stop", "The same as a boundary", "Required in sales"],
         answer: 1,
-        why: "Do not freeze people out and call it skill.",
+        why: "Say you are angry.",
       },
       {
         id: "z4",
@@ -299,9 +299,9 @@ export const CONVERSATION_CHAPTERS: Chapter[] = [
     minutes: 7,
     passScore: 75,
     lesson: [
-      "Practice with a person who agreed to the drill, or with an empty room. Ambush coaching is not this room.",
-      "You can end a conversation that is no longer useful. “I am going to stop here.” Then you stop. Staying to win is a different game.",
-      "If anyone is in danger, you leave and you get living help. Cards do not cover that. The house does not either.",
+      "Practice with someone who has agreed to it, or alone in a room.",
+      "You can end a conversation that has run its course. Say “I am going to stop here,” and stop.",
+      "If anyone is in danger, leave and call for help.",
     ],
     quiz: [
       {
@@ -323,12 +323,12 @@ export const CONVERSATION_CHAPTERS: Chapter[] = [
         prompt: "Danger is handled by:",
         choices: ["A better card", "Leaving and living help", "A longer sit", "Posting to the board"],
         answer: 1,
-        why: "Not this room.",
+        why: "Safety comes before practice.",
       },
       {
         id: "c4",
         prompt: "Ambush coaching is:",
-        choices: ["Advanced", "Not this room", "Listening", "How asks work"],
+        choices: ["Advanced", "Unfair to the other person", "Listening", "How asks work"],
         answer: 1,
         why: "They have to agree.",
       },

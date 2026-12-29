@@ -8,11 +8,9 @@ import { grantXp } from "@/lib/xp";
 export default function PathGates({
   pathId,
   chapters,
-  disclaimer,
 }: {
   pathId: string;
   chapters: Chapter[];
-  disclaimer?: string;
 }) {
   const [tick, setTick] = useState(0);
   const progress = useMemo(() => {
@@ -70,9 +68,6 @@ export default function PathGates({
         })}
       </aside>
       <section className="space-y-6">
-        {disclaimer ? (
-          <p className="text-xs leading-relaxed text-[#8a847c]">{disclaimer}</p>
-        ) : null}
         {chapter && unlocked ? (
           <>
             <article className="space-y-4 rounded-3xl border border-[#524e48] bg-[#3a3733] p-6 md:p-8">

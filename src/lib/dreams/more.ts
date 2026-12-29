@@ -8,9 +8,9 @@ export const DREAM_MORE: Chapter[] = [
     minutes: 7,
     passScore: 75,
     lesson: [
-      "A sign is a glitch you actually meet: extra fingers, a page that changes, a house with extra rooms. The catalog in this room is a menu, not a prophecy list.",
-      "Tap a sign when it showed. Your loudest signs are the ones to hunt by day. A sign you never meet is furniture.",
-      "Do not collect fifty signs and check none. Three you mean beat a poster of the occult.",
+      "A dream sign is a glitch you meet in your dreams: extra fingers, a page that changes, a house with extra rooms. The list here gives you ideas.",
+      "Tap a sign when it shows up. The ones you meet most are the ones to look for during the day. Ignore the rest.",
+      "Pick three signs and check them properly.",
     ],
     quiz: [
       {
@@ -18,11 +18,11 @@ export const DREAM_MORE: Chapter[] = [
         prompt: "The catalog of signs is:",
         choices: ["A prophecy", "A menu of glitches you might actually meet", "A diagnosis", "A paid seal"],
         answer: 1,
-        why: "Menu, not oracle.",
+        why: "It is a list of ideas.",
       },
       {
         id: "sc2",
-        prompt: "A sign you never meet:",
+        prompt: "A sign that stays out of your dreams:",
         choices: ["Is your destiny", "Is furniture", "Must be forced", "Is Crown"],
         answer: 1,
         why: "Hunt what shows.",
@@ -30,7 +30,7 @@ export const DREAM_MORE: Chapter[] = [
       {
         id: "sc3",
         prompt: "Better:",
-        choices: ["Fifty empty checks", "Three signs you mean", "No checks", "Only flying"],
+        choices: ["Fifty empty checks", "Three signs you mean", "Zero checks", "Only flying"],
         answer: 1,
         why: "Mean it.",
       },
@@ -49,15 +49,15 @@ export const DREAM_MORE: Chapter[] = [
     minutes: 7,
     passScore: 75,
     lesson: [
-      "Some people wake in the night and go back to bed with the evening sentence still in the mouth. That is a method, not a requirement. Sleep is the first job.",
-      "If returning to bed wrecks the next day, stop. Lucidity that costs your life is not the house’s goal.",
-      "Do not set alarms every ninety minutes as a personality. That is how people break.",
+      "Some people wake in the night and go back to bed repeating their sentence. It is optional. Sleep comes first.",
+      "If it spoils the next day, stop doing it.",
+      "Avoid setting alarms through the night. Broken sleep hurts your health and your recall.",
     ],
     quiz: [
       {
         id: "wb1",
         prompt: "Waking to return:",
-        choices: ["Required for the last gate", "A method, not a requirement", "A medical protocol we prescribe", "How XP must work"],
+        choices: ["Required for the last gate", "An optional method", "A medical protocol we prescribe", "How XP must work"],
         answer: 1,
         why: "Optional.",
       },
@@ -71,9 +71,9 @@ export const DREAM_MORE: Chapter[] = [
       {
         id: "wb3",
         prompt: "Alarms every ninety minutes:",
-        choices: ["Best practice here", "How people break — not this room’s prescription", "A badge", "Law"],
+        choices: ["Best practice here", "Bad for your sleep and your recall", "A badge", "Law"],
         answer: 1,
-        why: "We do not prescribe that.",
+        why: "Unbroken sleep gives you longer dreams.",
       },
       {
         id: "wb4",
@@ -91,8 +91,8 @@ export const DREAM_MORE: Chapter[] = [
     passScore: 75,
     lesson: [
       "Sometimes you “wake,” check the room, and you are still asleep. That is a loud sign. Do the check anyway: hands, text, a switch.",
-      "Do not panic. Stay or wake. Panic pops the scene and the night.",
-      "This is still not a clinic for sleep paralysis. If you wake stuck, wait. Do not fight the body as a drill.",
+      "Stay calm. Then choose to remain in the dream or wake up. Panic ends the dream.",
+      "If you wake up and cannot move, wait and breathe slowly. Sleep paralysis usually passes within a minute or two. See a doctor if it happens often.",
     ],
     quiz: [
       {
@@ -112,9 +112,9 @@ export const DREAM_MORE: Chapter[] = [
       {
         id: "fa3",
         prompt: "Stuck on waking:",
-        choices: ["Fight as a drill", "Wait; this is not a power contest", "Hold breath to win", "Call it mediumship"],
+        choices: ["Fight as a drill", "Wait and breathe slowly", "Hold breath to win", "Call it mediumship"],
         answer: 1,
-        why: "Not a drill.",
+        why: "It passes by itself.",
       },
       {
         id: "fa4",

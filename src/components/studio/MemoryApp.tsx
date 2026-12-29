@@ -21,7 +21,6 @@ type Mode = Exclude<MemoryId, "pairs">;
 
 const HELP: Record<Exclude<Mode, "pairs">, string[]> = {
   span: [
-    "This game is numbers, not words. Ignore the tab name.",
     "Press Flash numbers. A string of digits appears, then turns into dots.",
     "Type those digits in the box (spaces are fine) and press Check.",
     "Forward = same order. Backward = last digit first.",
@@ -31,18 +30,18 @@ const HELP: Record<Exclude<Mode, "pairs">, string[]> = {
     "Letters appear one at a time in the big box.",
     "1-back means: tap Match when this letter is the same as the one just before it.",
     "2-back means: same as two letters ago. 3-back is three ago.",
-    "Don’t tap when it isn’t a repeat. False taps lower the score.",
+    "Tap only on a repeat. False taps lower the score.",
   ],
   names: [
     "Press New round. Six photos appear with names for 14 seconds.",
-    "Then you see a photo with no name and no letter. Pick who it is from four names.",
-    "Names are new every round. The same face will not keep the same name.",
-    "Five questions. The letter of the name is not on the picture.",
+    "Then you see a photo by itself. Pick who it is from four names.",
+    "Names are new every round. Faces get new names each time.",
+    "There are five questions per round.",
   ],
   words: [
     "Press Show list. Twelve words appear for ten seconds, then they hide.",
     "Type any you remember, separated by spaces or commas.",
-    "You don’t need all twelve. Score counts how many you hit.",
+    "Your score is how many you got right.",
   ],
   grid: [
     "Lights: press Flash. Some squares light, then go dark. Tap those same squares, then Check.",
@@ -65,8 +64,8 @@ export default function MemoryApp() {
   return (
     <div>
       <p className="mb-5 max-w-xl text-[#b7b0a6]">
-        Pick a drill. Open How to play if the rules aren’t obvious. Bests stay on
-        this device.
+        Pick a drill. The rules are under How to play. Your best scores are saved
+        on this device.
       </p>
       <div className="mb-4 flex flex-wrap gap-2">
         {(
@@ -130,7 +129,7 @@ function SpanDrill({ onBest }: { onBest: (n: number) => void }) {
     const want = back ? [...secret].reverse().join("") : secret;
     const got = guess.replace(/\D/g, "");
     if (!got) {
-      setNote("Type the digits that flashed in the box — not the name of the drill.");
+      setNote("Type the digits that flashed.");
       return;
     }
     if (got === want) {
@@ -307,7 +306,7 @@ function NamesDrill({ onBest }: { onBest: (n: number) => void }) {
   return (
     <div>
       <p className="mb-3 text-sm text-[#b7b0a6]">
-        Study six photos and names. Pairings are random each round — faces do not keep a name.
+        Study six photos and names. Names are shuffled every round.
       </p>
       {phase === "idle" && (
         <button className={btn} onClick={begin}>

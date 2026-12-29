@@ -103,7 +103,7 @@ function Skills() {
         </button>
       </div>
       <p className="mb-4 text-sm text-[#b7b0a6]">
-        {n ? `${hits} / ${n} hits.` : "No trials yet."} Luck alone would average{" "}
+        {n ? `${hits} / ${n} hits.` : "Make your first guess."} Luck alone would average{" "}
         {n ? expected.toFixed(1) : "—"}.
       </p>
       {!locked ? (

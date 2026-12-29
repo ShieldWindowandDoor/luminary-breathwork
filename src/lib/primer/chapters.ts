@@ -7,9 +7,9 @@ export const PRIMER_CHAPTERS: Chapter[] = [
     minutes: 6,
     passScore: 75,
     lesson: [
-      "Luminaries is a house of rooms, not a single method. Breath, sit, yoga, chess, law, dreams, speech — they share one login and one ledger of light. The public site is for reading. The app is for play.",
-      "A degree of light is 100 XP. Names run Ember through Crown on You. Light is not a rank over other people. It is a record of showing up.",
-      "If a room claims a power, a diagnosis, or a license, it is lying. This house logs practice. It does not certify gifts.",
+      "Luminaries has rooms for breathing, meditation, yoga, memory, chess, law, dreams, speech and more. One account covers all of them. The website is for reading and the app is for practice.",
+      "Every 100 XP is a new level, called a degree of light. The names run from Ember to Crown, and your level shows on You. It grows as you practice.",
+      "Each room teaches a subject, gives you something to practice and keeps a record.",
     ],
     quiz: [
       {
@@ -41,9 +41,9 @@ export const PRIMER_CHAPTERS: Chapter[] = [
       {
         id: "h4",
         prompt: "If a room promises powers, the honest reading is:",
-        choices: ["You have arrived", "The room is lying", "Skip sleep", "Charge clients"],
+        choices: ["You have arrived", "To be skeptical and test it", "Skip sleep", "Charge clients"],
         answer: 1,
-        why: "Practice, not diploma.",
+        why: "Test claims before you trust them.",
       },
     ],
   },
@@ -55,7 +55,7 @@ export const PRIMER_CHAPTERS: Chapter[] = [
     lesson: [
       "You is the profile. Sign in once. The ladder, the knowledge paths, tonight’s dream card, yoga badges, and the button that posts scores all live there.",
       "Local bests stay on the device until you post. Two origins (localhost and 127.0.0.1) are two devices. Use one.",
-      "Display name is what the board shows. Keep it short. Do not put a medical claim in a name.",
+      "Your display name is what other people see on the board. Keep it short.",
     ],
     quiz: [
       {
@@ -84,7 +84,7 @@ export const PRIMER_CHAPTERS: Chapter[] = [
         prompt: "A display name should not:",
         choices: ["Be short", "Claim to heal people", "Be a first name", "Be Anonymous"],
         answer: 1,
-        why: "No medical pose.",
+        why: "Keep it to a simple name.",
       },
     ],
   },
@@ -95,7 +95,7 @@ export const PRIMER_CHAPTERS: Chapter[] = [
     passScore: 75,
     lesson: [
       "Knowledge paths open in order. Read the lesson. Answer the gate. Pass and the next chapter unlocks. Fail and read again. That is the whole machine.",
-      "Law, psychic, mediumship, Christos, dreams, conversation, and this primer all use the same gate. They are literacy and ethics, not powers.",
+      "Law, psychic, mediumship, Christos, dreams, conversation and this tour all work the same way: read a lesson, answer a few questions, and the next one opens.",
       "Passing a gate writes XP once. Rereading is free. The night, the hold, and the sit are still the practice.",
     ],
     quiz: [
@@ -136,13 +136,13 @@ export const PRIMER_CHAPTERS: Chapter[] = [
     passScore: 75,
     lesson: [
       "Breathwork is rhythm, holds, and a record. Yoga is max holds and short sequences, with Sanskrit next to English. Meditation is arrive, stay, note, then a bell.",
-      "Yoga marks at 30 seconds through an hour write XP when you first cross them. Hurting a joint to chase a mark is not practice.",
+      "Yoga holds earn XP at set marks from 30 seconds up to an hour, the first time you reach each one. Come out of a pose if it hurts.",
       "None of this is a clinic. If sleep, panic, or pain is breaking you, see a living professional. The house will still be here.",
     ],
     quiz: [
       {
         id: "b1",
-        prompt: "Yoga in this house is mainly:",
+        prompt: "Yoga here is mainly:",
         choices: ["A 90-minute class with music", "Timed holds and short sequences", "A diet", "Chrism oil"],
         answer: 1,
         why: "Holds and sequences.",
@@ -166,7 +166,7 @@ export const PRIMER_CHAPTERS: Chapter[] = [
         prompt: "The house as medicine is:",
         choices: ["The point", "Out of bounds", "Chapter twelve", "Included with Crown"],
         answer: 1,
-        why: "Not a clinic.",
+        why: "For health questions, see your doctor.",
       },
     ],
   },
@@ -176,9 +176,9 @@ export const PRIMER_CHAPTERS: Chapter[] = [
     minutes: 6,
     passScore: 75,
     lesson: [
-      "Memory, reaction, puzzles, chess, and ESP are drills. They score hits, milliseconds, or chance. They are not a licensed exam and not a diagnosis of intelligence.",
-      "Chess has a path from coordinates to a hidden board, then a live game with a person. A loss still writes a little light. Honor scores on the board are what people posted, not a court.",
-      "Puzzles are in the family of IQ items. Finishing the set writes XP once. The number is a house score, not an official IQ.",
+      "Memory, reaction, puzzles, chess and ESP are drills. They score hits, milliseconds or results against chance.",
+      "Chess starts with coordinates, moves on to a hidden board, and ends with a live game against a person. A loss still earns a little XP.",
+      "Puzzles use the same kinds of questions as IQ tests: series, analogies, shapes and logic. Finishing a set earns XP once.",
     ],
     quiz: [
       {
@@ -191,7 +191,7 @@ export const PRIMER_CHAPTERS: Chapter[] = [
           "Proof of Crown",
         ],
         answer: 1,
-        why: "Family, not license.",
+        why: "The question types are the same.",
       },
       {
         id: "m2",
@@ -205,7 +205,7 @@ export const PRIMER_CHAPTERS: Chapter[] = [
         prompt: "Reaction times under 90 ms are:",
         choices: ["Elite", "Thrown out", "Required for Ember", "Posted automatically"],
         answer: 1,
-        why: "Honor, not a cheat clock.",
+        why: "That fast means the tap came before the flash.",
       },
       {
         id: "m4",
@@ -222,9 +222,9 @@ export const PRIMER_CHAPTERS: Chapter[] = [
     minutes: 7,
     passScore: 75,
     lesson: [
-      "Psychic, mediumship, Christos, and dreams are literacy plus a log. Protocol and ethics. Not powers, not recipes, not a sitting you sell.",
+      "Psychic, mediumship, Christos and dreams each have lessons and a practice you can log.",
       "Dreams is its own staircase. Lucid dreaming is the last mark: noticing, while asleep, that you are dreaming. Sleep first. Morning line, evening sentence, signs you actually meet.",
-      "Christos is chrism as a knowledge path and a sit. It is not a bottle, not a medical oil, not a secret you must buy.",
+      "Christos covers the history of anointing and ends with a quiet sit.",
     ],
     quiz: [
       {
@@ -238,7 +238,7 @@ export const PRIMER_CHAPTERS: Chapter[] = [
         id: "i2",
         prompt: "Lucid dreaming here means:",
         choices: [
-          "Never sleeping",
+          "Staying up all night",
           "Knowing, while asleep, that you are dreaming",
           "A paid course",
           "Talking to the dead",
@@ -248,7 +248,7 @@ export const PRIMER_CHAPTERS: Chapter[] = [
       },
       {
         id: "i3",
-        prompt: "Christos in this house is:",
+        prompt: "Christos here is:",
         choices: ["A product", "A knowledge path and a sit", "A diagnosis", "Required oil"],
         answer: 1,
         why: "Study, then sit.",
@@ -268,9 +268,9 @@ export const PRIMER_CHAPTERS: Chapter[] = [
     minutes: 6,
     passScore: 75,
     lesson: [
-      "Conversation is out loud: asking, selling, boundaries, listening. Sixty seconds. No score for charm. The path next to the cards is ethics of speech.",
-      "Law is True Law as study: common law, equity, trusts, procedure. Gates, not a lawyer. Trust law is a branch, not a religion of paperwork.",
-      "If you need counsel, hire a living lawyer in the place you actually live. Passing a gate here does not make you one.",
+      "Conversation is practice out loud: asking, selling, boundaries and listening, one minute at a time. The lessons beside the cards explain how to do each one well.",
+      "Law covers common law, equity, trusts and procedure. Trust law sits under equity.",
+      "If you have a live legal problem, talk to a lawyer where you live.",
     ],
     quiz: [
       {
@@ -283,9 +283,9 @@ export const PRIMER_CHAPTERS: Chapter[] = [
       {
         id: "s2",
         prompt: "Law rooms are:",
-        choices: ["A license to practice", "Study with gates, not a lawyer", "Sovereign magic", "A loophole shop"],
+        choices: ["A license to practice", "Courses with short quizzes", "Sovereign magic", "A loophole shop"],
         answer: 1,
-        why: "Not legal advice.",
+        why: "You read a lesson, then answer a few questions.",
       },
       {
         id: "s3",
@@ -310,18 +310,18 @@ export const PRIMER_CHAPTERS: Chapter[] = [
     passScore: 75,
     lesson: [
       "Pick one body room or one sit. Pick one mind drill or one card of speech. Evening sentence in Dreams before sleep. Morning line when you wake.",
-      "Do not collect rooms like stamps. A streak of one honest night beats a tour of the hub.",
-      "When you are not sure what to do next, open You. It shows your dream log, your courses and your level.",
+      "One room practiced well does more than a quick look at ten.",
+      "When you want to know what to do next, open You. It shows your dream log, your courses and your level.",
     ],
     quiz: [
       {
         id: "n1",
-        prompt: "A good night in the house is:",
+        prompt: "A good day of practice is:",
         choices: [
           "Opening every studio",
           "One practice plus the dream sentence",
           "Twelve gates in an hour",
-          "A public post with no sit",
+          "A public post in place of a sit",
         ],
         answer: 1,
         why: "Show up.",
@@ -343,7 +343,7 @@ export const PRIMER_CHAPTERS: Chapter[] = [
       {
         id: "n4",
         prompt: "Collecting rooms without practice is:",
-        choices: ["Crown", "A tour, not the work", "Required", "How XP should work"],
+        choices: ["Crown", "A tour, and practice comes next", "Required", "How XP should work"],
         answer: 1,
         why: "Practice is the work.",
       },

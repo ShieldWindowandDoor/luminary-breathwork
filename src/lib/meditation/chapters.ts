@@ -7,8 +7,8 @@ export const MEDITATION_CHAPTERS: Chapter[] = [
     minutes: 6,
     passScore: 75,
     lesson: [
-      "Meditation here is a timed sit: arrive, stay, note. No voiceover, no course, no promise that thoughts will stop. A bell at the end. One true line about the sit.",
-      "It is not a clinic, not a replacement for sleep, and not a way to blow the doors off with breath or substances. Neighbor rooms hold those crafts.",
+      "Meditation here is a timed sit in three parts: arrive, stay, note. It is quiet until the bell at the end. Then you write one true line about it.",
+      "Breathing patterns, sleep and yoga each have a room of their own.",
       "A longer watch with a sentence lives in Christos. Yoga restore and Dreams evening sit next door. The sit is still this timer.",
     ],
     quiz: [
@@ -22,7 +22,7 @@ export const MEDITATION_CHAPTERS: Chapter[] = [
       {
         id: "w2",
         prompt: "Thoughts stopping is:",
-        choices: ["The grade", "Not the promise", "Required for XP", "How you pass"],
+        choices: ["The grade", "Unlikely, and that is normal", "Required for XP", "How you pass"],
         answer: 1,
         why: "Stay, then note.",
       },
@@ -48,8 +48,8 @@ export const MEDITATION_CHAPTERS: Chapter[] = [
     minutes: 6,
     passScore: 75,
     lesson: [
-      "Arrive is the first minute. Feel the seat. One longer exhale. Name the room you are actually in. The phone is not the sit.",
-      "If you need to move a limb, move it once, then stay. Fidget as a hobby is how arrive never ends.",
+      "Arrive is the first minute. Feel the seat. Take one longer exhale. Name the room you are in, and put the phone out of reach.",
+      "If you need to move a limb, move it once, then stay.",
       "Eyes open or closed is your choice. If closing the eyes makes you swim, keep a soft gaze on the floor.",
     ],
     quiz: [
@@ -77,7 +77,7 @@ export const MEDITATION_CHAPTERS: Chapter[] = [
       {
         id: "a4",
         prompt: "The phone during arrive is:",
-        choices: ["The sit", "Not the sit", "A reality check", "How you raise light"],
+        choices: ["The sit", "A distraction", "A reality check", "How you raise light"],
         answer: 1,
         why: "Put it down.",
       },
@@ -89,9 +89,9 @@ export const MEDITATION_CHAPTERS: Chapter[] = [
     minutes: 7,
     passScore: 75,
     lesson: [
-      "Stay is the rest of the sit. When the mind leaves, you notice that it left, and you come back to breath or sound. That return is the work, not a failure.",
-      "Do not chase a special feeling. Pleasant is not a grade. Dull is not a fail. Counting breaths is allowed. Forcing a blank mind is not.",
-      "Pain that is injury: end the sit. Discomfort that is restlessness: stay a little, then you still may end. Heroics are not the house.",
+      "Stay is the rest of the sit. When your mind wanders, notice it and come back to breath or sound. That return is the work.",
+      "Pleasant sits and dull sits both count. You can count breaths if it helps.",
+      "If you feel pain from an injury, end the sit. If you only feel restless, stay a little longer, then stop when you are ready.",
     ],
     quiz: [
       {
@@ -104,7 +104,7 @@ export const MEDITATION_CHAPTERS: Chapter[] = [
       {
         id: "s2",
         prompt: "A special feeling is:",
-        choices: ["The score", "Not a grade", "Required for Ember", "Proof of powers"],
+        choices: ["The score", "A passing extra", "Required for Ember", "Proof of powers"],
         answer: 1,
         why: "Stay anyway.",
       },
@@ -118,7 +118,7 @@ export const MEDITATION_CHAPTERS: Chapter[] = [
       {
         id: "s4",
         prompt: "A blank mind is:",
-        choices: ["The only success", "Not required", "How gates work", "A diagnosis"],
+        choices: ["The only success", "Optional", "How gates work", "A diagnosis"],
         answer: 1,
         why: "Notice and return.",
       },
@@ -131,7 +131,7 @@ export const MEDITATION_CHAPTERS: Chapter[] = [
     passScore: 75,
     lesson: [
       "Note is thirty seconds. Name one thing that was true of the sit. Restless. Warm hands. Traffic. Blank. That line is enough.",
-      "Do not write a novel. Do not grade the sit as good or bad. The log is a record, not a report card you show a teacher.",
+      "Keep the note to one line. Write what happened and leave the grading out.",
       "If you skip the note, the sit still counted. The note just makes the next sit less of a fog.",
     ],
     quiz: [
@@ -147,7 +147,7 @@ export const MEDITATION_CHAPTERS: Chapter[] = [
         prompt: "Grading the sit as good or bad:",
         choices: ["Is the point", "Misses the log", "Raises Crown", "Is required"],
         answer: 1,
-        why: "Record, not a report card.",
+        why: "The log records what happened.",
       },
       {
         id: "n3",
@@ -171,22 +171,22 @@ export const MEDITATION_CHAPTERS: Chapter[] = [
     minutes: 6,
     passScore: 75,
     lesson: [
-      "Five minutes is a sit. Ten is a sit. Twenty is a sit. An hour you cannot keep is not more holy than five you finish.",
-      "Add time when five is easy, not when you are proving something to the board. The honor board is not for sits.",
-      "Falling asleep is information: you needed sleep. Do not fight the body into insomnia and call it practice.",
+      "Five minutes is a sit. So are ten and twenty. Five minutes you finish beats an hour you give up on.",
+      "Add time when five minutes feels easy. Sits stay off the public board.",
+      "Falling asleep means you needed sleep. Go to bed and sit tomorrow.",
     ],
     quiz: [
       {
         id: "l1",
         prompt: "Five finished minutes versus an hour you abandon:",
-        choices: ["The hour wins", "The five you finish is the sit", "Neither counts", "Only twenty counts"],
+        choices: ["The hour wins", "The five you finish is the sit", "Both are wasted", "Only twenty counts"],
         answer: 1,
         why: "Finish.",
       },
       {
         id: "l2",
         prompt: "Sits on the honor board:",
-        choices: ["Required", "Not the point of the board", "How Crown works", "A gate"],
+        choices: ["Required", "Private, so they stay off it", "How Crown works", "A gate"],
         answer: 1,
         why: "Keep the sit.",
       },
@@ -213,21 +213,21 @@ export const MEDITATION_CHAPTERS: Chapter[] = [
     passScore: 75,
     lesson: [
       "Breathwork is rhythm and holds. Yoga is shape. Attention is looking at one object. Dreams is the night. Christos is a watch with a sentence. This room is the plain sit.",
-      "Do not stack all of them in a panic to fill You. One sit, or one hold, or one evening sentence is a night.",
-      "If panic, grief, or trauma is running the sit, this house is not your clinician. Get living help.",
+      "One practice is enough for a day: one sit, one hold or one evening sentence.",
+      "If panic, grief or trauma comes up strongly, stop and talk to a therapist or someone you trust.",
     ],
     quiz: [
       {
         id: "b1",
         prompt: "This room compared to breathwork is:",
-        choices: ["The same", "The plain sit, not the rhythm machine", "The oil", "The law"],
+        choices: ["The same", "The quiet sit beside the guided breathing", "The oil", "The law"],
         answer: 1,
         why: "Neighbors.",
       },
       {
         id: "b2",
         prompt: "Stacking every room in a panic:",
-        choices: ["Is Crown", "Is a tour, not the night", "Is required", "Is a gate"],
+        choices: ["Is Crown", "Is a rush; one is enough", "Is required", "Is a gate"],
         answer: 1,
         why: "One practice.",
       },
@@ -236,14 +236,14 @@ export const MEDITATION_CHAPTERS: Chapter[] = [
         prompt: "Trauma running the sit belongs with:",
         choices: ["A longer sit", "Living help", "The board", "A louder bell"],
         answer: 1,
-        why: "Not a clinic.",
+        why: "A trained person can help with that.",
       },
       {
         id: "b4",
         prompt: "Attention next door is:",
         choices: ["The same timer", "Looking at one object on purpose", "A dream sign", "A sell"],
         answer: 1,
-        why: "Object, not the seat-only sit.",
+        why: "Attention gives you an object to study.",
       },
     ],
   },
@@ -253,15 +253,15 @@ export const MEDITATION_CHAPTERS: Chapter[] = [
     minutes: 5,
     passScore: 75,
     lesson: [
-      "A sit most days beats a heroic weekend. The log on this device is a streak of dates, not a personality.",
-      "Miss a day. Sit the next. The house does not punish you. You do not owe a makeup hour.",
+      "A short sit most days beats one long weekend.",
+      "If you miss a day, sit the next day.",
       "Then go to You if you need the map. Degrees of light still come from showing up, including this room once a day.",
     ],
     quiz: [
       {
         id: "d1",
         prompt: "The better pattern is:",
-        choices: ["One heroic weekend", "Most days, shorter if needed", "Never missing even in injury", "Only Crown sits"],
+        choices: ["One heroic weekend", "Most days, shorter if needed", "Every day, even through injury", "Only Crown sits"],
         answer: 1,
         why: "Repeat.",
       },

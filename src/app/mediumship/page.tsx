@@ -37,7 +37,6 @@ export default function MediumshipPage() {
         <PathGates
           pathId="mediumship"
           chapters={MEDIUM_CHAPTERS}
-          disclaimer="Not therapy, not a church, not proof of an afterlife. Do not guess a death. Do not sit a stranger in crisis. Gates measure study."
         />
       ) : (
         <Sitting />
@@ -87,7 +86,7 @@ function Sitting() {
         steps={[
           "Eight minutes. Empty boxes are honest.",
           "Fill: name, relationship, object, sensory, one risky specific.",
-          "Do not fish in the boxes. Questions belong in a later talk, marked as questions.",
+          "Write statements in the boxes. Save questions for afterward.",
           "When the bell of the timer ends, stop. Ordinary aftercare — water, walk.",
         ]}
       />
@@ -130,7 +129,7 @@ function Sitting() {
             onChange={(e) => setSpecific(e.target.value)}
             rows={3}
             className={field}
-            placeholder="A checkable fact. Leave blank if you do not have one."
+            placeholder="A checkable fact. Leave blank if nothing comes."
           />
         </label>
       </div>

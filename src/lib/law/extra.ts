@@ -16,18 +16,18 @@ type ExtraModule = {
   passScore: number;
 };
 
-/** Extra gates. Still not a lawyer. */
+/** Extra lessons. */
 export const EXTRA_MODULES: ExtraModule[] = [
   {
     id: "proc-appeal",
     branch: "procedure",
-    title: "Appeal is not a do-over",
+    title: "What an appeal is for",
     minutes: 8,
     passScore: 75,
     lesson: [
-      "An appeal asks a higher court whether the lower court made a legal error, on a record that already exists. It is not a fresh trial because you disliked the outcome.",
-      "Deadlines are short and strict in most places. Missing one is often the end of that path, not a vibe.",
-      "This module does not tell you how to file in your state. If the case is live, counsel.",
+      "An appeal asks a higher court whether the lower court made a legal error, using the record that already exists.",
+      "Deadlines are short and strict in most places. Missing one usually ends the appeal.",
+      "Filing rules differ by state. If you have a live case, talk to a lawyer about the deadline first.",
     ],
     quiz: [
       {
@@ -52,16 +52,16 @@ export const EXTRA_MODULES: ExtraModule[] = [
       {
         id: "a3",
         prompt: "This module:",
-        choices: ["Files your appeal", "Does not file for you — get counsel if it is live", "Replaces the court", "Creates jurisdiction"],
+        choices: ["Files your appeal", "Explains how appeals work", "Replaces the court", "Creates jurisdiction"],
         answer: 1,
         why: "Literacy.",
       },
       {
         id: "a4",
         prompt: "Disliking the outcome, without a legal error, is:",
-        choices: ["Usually enough", "Not what an appeal is for", "Equity magic", "A common-law right to retry"],
+        choices: ["Usually enough", "Too little; an appeal needs an error", "Equity magic", "A common-law right to retry"],
         answer: 1,
-        why: "Error, not mood.",
+        why: "Appeals correct legal errors.",
       },
     ],
   },
@@ -73,8 +73,8 @@ export const EXTRA_MODULES: ExtraModule[] = [
     passScore: 75,
     lesson: [
       "Some deals must be in writing to be enforceable — often land, and some promises that cannot be performed within a year. The exact list is the statute of the place you are in.",
-      "A writing is not automatically a wise deal. It is evidence of the deal the law will listen to.",
-      "Handshake culture still exists. Do not confuse a moral expectation with what a court will enforce.",
+      "A written contract is evidence of the deal. You still have to judge whether it is a good one.",
+      "People still make handshake deals. Check which promises a court would enforce where you live.",
     ],
     quiz: [
       {
@@ -99,9 +99,9 @@ export const EXTRA_MODULES: ExtraModule[] = [
       {
         id: "w3",
         prompt: "A signed paper is always a wise deal:",
-        choices: ["True", "False — it is evidence, not wisdom", "True in equity", "True if notarized in Comic Sans"],
+        choices: ["True", "False: it only proves the deal", "True in equity", "True if notarized in Comic Sans"],
         answer: 1,
-        why: "Enforceable is not wise.",
+        why: "A bad deal can still be enforceable.",
       },
       {
         id: "w4",
@@ -115,35 +115,35 @@ export const EXTRA_MODULES: ExtraModule[] = [
   {
     id: "prop-possess",
     branch: "property",
-    title: "Possession is not the whole title",
+    title: "Possession and title",
     minutes: 8,
     passScore: 75,
     lesson: [
-      "Holding a thing and having title are related and not identical. A thief can possess. A owner can be out of possession.",
-      "Adverse possession, if it exists where you are, is a long, open, hostile occupation under a statute — not a weekend camping trip and a flag.",
-      "Do not take someone’s house because a video said possession is nine-tenths. That slogan is not a deed.",
+      "Holding a thing and having title are related but separate. A thief can possess something. An owner can be out of possession.",
+      "Adverse possession, where it exists, requires long, open and hostile occupation under a statute. It usually takes years.",
+      "“Possession is nine-tenths of the law” is a saying. Courts look at deeds, statutes and records.",
     ],
     quiz: [
       {
         id: "h1",
         prompt: "Possession and title:",
-        choices: ["Are always the same", "Are related and not identical", "Are both magic words", "Are equity oil"],
+        choices: ["Are always the same", "Are related but separate", "Are both magic words", "Are equity oil"],
         answer: 1,
         why: "A thief can hold.",
       },
       {
         id: "h2",
         prompt: "A weekend on land with a flag:",
-        choices: ["Is usually adverse possession", "Is not a deed or a statute by itself", "Voids the owner", "Is a trust"],
+        choices: ["Is usually adverse possession", "Falls far short of a deed or a statute", "Voids the owner", "Is a trust"],
         answer: 1,
-        why: "Slogans are not title.",
+        why: "Title comes from deeds and statutes.",
       },
       {
         id: "h3",
         prompt: "“Nine-tenths of the law” as a filing strategy:",
-        choices: ["Sound", "A slogan, not a deed", "Required in common law", "How Crown works"],
+        choices: ["Sound", "A saying a court will ignore", "Required in common law", "How Crown works"],
         answer: 1,
-        why: "Cite a source, not a proverb.",
+        why: "Cite a statute, a case or a deed.",
       },
       {
         id: "h4",
@@ -161,9 +161,9 @@ export const EXTRA_MODULES: ExtraModule[] = [
     minutes: 7,
     passScore: 75,
     lesson: [
-      "Equity historically asked whether the person seeking a conscience remedy had clean hands in the same affair. It is not a personality test of your whole life.",
-      "It is also not a spell you cast on an opponent by calling them unclean on the internet.",
-      "Merged courts still do equity. The maxims are guides, not a second constitution you print.",
+      "Equity asks whether the person seeking a remedy acted fairly in the same matter. The rest of their life is left out of it.",
+      "The other side has to prove unclean hands with facts about this dispute.",
+      "Merged courts still do equity. The maxims guide judges, and the facts decide the case.",
     ],
     quiz: [
       {
@@ -181,14 +181,14 @@ export const EXTRA_MODULES: ExtraModule[] = [
       {
         id: "c2",
         prompt: "Calling someone unclean online:",
-        choices: ["Wins the injunction", "Is not the doctrine", "Is a deed", "Funds title"],
+        choices: ["Wins the injunction", "Proves nothing in court", "Is a deed", "Funds title"],
         answer: 1,
-        why: "Not a spell.",
+        why: "A court needs facts about this dispute.",
       },
       {
         id: "c3",
         prompt: "Equity maxims are:",
-        choices: ["A second constitution", "Guides in a tradition, not a homemade charter", "Always statutes", "Oil"],
+        choices: ["A second constitution", "Traditional guides for judges", "Always statutes", "Oil"],
         answer: 1,
         why: "Guides.",
       },
@@ -208,9 +208,9 @@ export const EXTRA_MODULES: ExtraModule[] = [
     minutes: 7,
     passScore: 75,
     lesson: [
-      "The holding is the rule the court needed to decide this dispute on these facts. Dicta are remarks along the way. Both can be useful. They are not the same weight.",
+      "The holding is the rule the court needed to decide this dispute on these facts. Dicta are remarks along the way. Both can be useful, and the holding carries more weight.",
       "Quote the facts that tied the rule. A slogan stripped of facts is how people lie with cases.",
-      "You still need the jurisdiction that actually binds the court you are in. A beautiful case from elsewhere is persuasion, not command, unless it is.",
+      "Check which decisions bind the court you are in. A good case from somewhere else can still persuade.",
     ],
     quiz: [
       {

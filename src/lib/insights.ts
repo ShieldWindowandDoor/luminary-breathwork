@@ -292,7 +292,7 @@ export function buildInsights(data: StatsPayload, extra: { level: number; xp: nu
     { id: "rhythm-breaths-best", label: "Most breaths in a set", value: longestRhythmBreaths ? `${longestRhythmBreaths}` : "—", hint: "Single Rhythm session" },
     { id: "rhythm-cycle", label: "Favorite cycle", value: favoriteCycle ? favoriteCycle[0].replace(/-/g, " / ") : "—", hint: favoriteCycle ? `${favoriteCycle[1]} sessions` : "Inhale / hold / exhale / hold" },
     { id: "hold-max", label: "Max breath hold", value: bestHold ? formatClock(bestHold) : "—", hint: "Single longest apnea" },
-    { id: "hold-avg5", label: "Last 5 holds avg", value: recentHolds.length ? formatClock(avg(recentHolds)) : "—", hint: "Recent form, not a one-off" },
+    { id: "hold-avg5", label: "Last 5 holds avg", value: recentHolds.length ? formatClock(avg(recentHolds)) : "—", hint: "Your recent form" },
     { id: "hold-avg", label: "Lifetime hold avg", value: holdValues.length ? formatClock(avgHold) : "—", hint: `${holdValues.length} holds logged` },
     { id: "hold-volume", label: "Hold volume", value: holdVolume ? formatDuration(holdVolume) : "—", hint: "Sum of every timed hold" },
     { id: "hold-gain", label: "Hold gain vs first", value: holdValues.length > 1 ? `+${formatClock(Math.max(0, holdGain))}` : "—", hint: "Improvement since first mark" },

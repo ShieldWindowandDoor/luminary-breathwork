@@ -54,10 +54,8 @@ export default function LawApp({
     return (
       <div>
         <p className={`mb-6 max-w-2xl ${dusk.mute}`}>
-          True law, in this house, means sources you can cite and duties a
-          court would recognize — not a secret status. Equity is not the same
-          as trust law: trusts are equity’s most famous child. Pass Foundations
-          first, then open a branch. Not legal advice.
+          Learn where law comes from, how courts use it, and how to read it for
+          yourself. Pass Foundations first, then open a branch.
         </p>
         <div className="grid gap-4 sm:grid-cols-2">
           {BRANCHES.map((b) => {
@@ -169,10 +167,6 @@ export default function LawApp({
       </aside>
 
       <section className="space-y-8">
-        <p className="rounded-2xl border border-[#8a6230] bg-[#3a3733] px-4 py-3 text-sm text-[#eee9e1]">
-          Not legal advice. Gates measure study. The desk reviews drafts as
-          literacy, not as a lawyer or a filing machine.
-        </p>
 
         {unlocked ? (
           <>
@@ -239,8 +233,7 @@ export default function LawApp({
           <article className={`space-y-3 ${dusk.card}`}>
             <h3 className="text-xl font-medium">Document desk</h3>
             <p className={`text-sm ${dusk.mute}`}>
-              Paste a draft you are studying. Do not paste a scheme to deceive a
-              court or hide assets. Reviews stay on this device in a short log.
+              Paste a draft you are studying. Reviews stay on this device in a short log.
             </p>
             <textarea
               value={doc}

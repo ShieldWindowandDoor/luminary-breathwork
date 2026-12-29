@@ -17,7 +17,7 @@ export const BRANCHES: LawBranch[] = [
   {
     id: "foundations",
     title: "Foundations",
-    blurb: "How this room works, how to name a source, and what this is not. Not legal advice.",
+    blurb: "How the course works, and how to find and name the source of a rule.",
   },
   {
     id: "common",
@@ -27,12 +27,12 @@ export const BRANCHES: LawBranch[] = [
   {
     id: "equity",
     title: "Equity",
-    blurb: "The other half of the old dual court: conscience, injunctions, specific performance. Trusts were born here. They are not another word for equity.",
+    blurb: "The other half of the old dual court: conscience, injunctions, specific performance. Trusts were born here.",
   },
   {
     id: "trusts",
     title: "Trust law",
-    blurb: "Settlor, trustee, beneficiary, and funding. A working trust is a relationship with property, not a label.",
+    blurb: "Settlor, trustee, beneficiary, and funding. How a trust holds real property for a real person.",
   },
   {
     id: "procedure",
@@ -47,7 +47,7 @@ export const BRANCHES: LawBranch[] = [
   {
     id: "property",
     title: "Property",
-    blurb: "What it means to own, hold, and transfer. Title is not a slogan.",
+    blurb: "What it means to own, hold, and transfer. How title is proven.",
   },
 ];
 

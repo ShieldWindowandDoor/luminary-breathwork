@@ -27,10 +27,10 @@ export const MODULES: Module[] = [
     minutes: 8,
     passScore: 75,
     lesson: [
-      "This studio is legal literacy: how to read sources, name parties, and notice what a document is doing. It is not a lawyer, not a filing service, and not permission to skip licensed counsel for real disputes.",
-      "The room is called Law. True law here means public rules you can cite — constitutions, statutes, cases, and the honest duties they create — not a secret status, a magic phrase, or a homemade filing that claims to put you above a court.",
+      "This course teaches legal literacy: how to read sources, name parties, and notice what a document is doing. For a real dispute, hire a licensed lawyer.",
+      "The room is called Law. True law here means public rules you can cite: constitutions, statutes, cases, and the duties they create.",
       "You move forward by passing a short gate. The point is that you can explain the idea in your own words.",
-      "If someone promises that a private trust or a homemade paper will erase debts or put you beyond the court, treat that as a warning sign, not a curriculum.",
+      "If someone promises that a private trust or a homemade paper will erase debts or put you beyond the court, treat it as a warning sign.",
     ],
     quiz: [
       {
@@ -43,7 +43,7 @@ export const MODULES: Module[] = [
           "Teaching a secret status that courts must obey",
         ],
         answer: 1,
-        why: "Literacy and gated study. Not a substitute for counsel or a scheme.",
+        why: "You read, answer questions, and unlock the next section.",
       },
       {
         id: "o2",
@@ -67,7 +67,7 @@ export const MODULES: Module[] = [
           "A judge must accept your filing",
         ],
         answer: 1,
-        why: "Gates measure study, not legal power.",
+        why: "A gate shows you learned the lesson.",
       },
       {
         id: "o4",
@@ -91,8 +91,8 @@ export const MODULES: Module[] = [
     passScore: 75,
     lesson: [
       "Law in the United States is stacked: constitutions, statutes passed by legislatures, regulations from agencies, and case law from courts. Treaties and local ordinances also matter in their lanes.",
-      "When you read a rule, name its source. A blog post is not a statute. A statute is not a holding. A holding is bound to facts.",
-      "True law, in this room, is whatever a competent court would have to take seriously because it is an actual source — not because it was posted in all caps.",
+      "When you read a rule, name its source. Statutes come from legislatures. Holdings come from courts and are tied to the facts of a case. A blog post is only a pointer to one of those.",
+      "True law, in this room, is whatever a competent court would have to take seriously because it is an actual source.",
     ],
     quiz: [
       {
@@ -133,7 +133,7 @@ export const MODULES: Module[] = [
       },
       {
         id: "s4",
-        prompt: "A blog post that cites no court and no statute is:",
+        prompt: "A blog post that cites neither a court nor a statute is:",
         choices: [
           "Binding in every county",
           "Opinion until you find a real source",
@@ -153,7 +153,7 @@ export const MODULES: Module[] = [
     passScore: 75,
     lesson: [
       "Common law is the body of judge-made principle that fills gaps and interprets texts. It grew in the royal courts of England and still sits beside constitutions and statutes in the United States.",
-      "It is not a secret club you join by saying a sentence. It is not a membership that lets you opt out of statutes. It is public, written, and argued from precedent.",
+      "Common law is public, written, and argued from precedent. It works alongside statutes, and everyone in the jurisdiction is under both.",
       "When people say “I am common law,” they usually mean a story. When a lawyer says “the common law of contracts,” they mean a body of cases you can cite.",
     ],
     quiz: [
@@ -161,8 +161,8 @@ export const MODULES: Module[] = [
         id: "cw1",
         prompt: "“Common law” in ordinary legal study means:",
         choices: [
-          "You are not subject to statutes if you say so",
-          "Judge-made and customary principles that sit with statutes, not instead of the whole legal system",
+          "Statutes stop applying if you say so",
+          "Judge-made and customary principles that work alongside statutes",
           "A membership card",
           "Admiralty only",
         ],
@@ -186,12 +186,12 @@ export const MODULES: Module[] = [
         prompt: "Saying “I am common law” in a caption usually:",
         choices: [
           "Removes the court’s jurisdiction automatically",
-          "Does not, by itself, change the forum or the statutes that apply",
+          "Leaves the forum and the statutes exactly as they were",
           "Creates a new country",
           "Is required in every complaint",
         ],
         answer: 1,
-        why: "Labels are not jurisdiction.",
+        why: "Jurisdiction comes from law and facts.",
       },
       {
         id: "cw4",
@@ -214,9 +214,9 @@ export const MODULES: Module[] = [
     minutes: 12,
     passScore: 75,
     lesson: [
-      "A holding is the rule the court needed to decide this case on these facts. Dicta is extra talk. Later courts are bound, if at all, by holdings of courts above them — not by every sentence in an opinion.",
+      "A holding is the rule the court needed to decide this case on these facts. Dicta is extra discussion. Later courts are bound by the holdings of courts above them.",
       "Stare decisis means later courts usually follow earlier ones in the same system. They can distinguish facts. Sometimes they overrule.",
-      "If someone quotes a line from 1791 with no court, no reporter, and no facts, you do not yet have a holding.",
+      "If someone quotes a line from 1791, ask for the court, the reporter and the facts. You need all three before you have a holding.",
     ],
     quiz: [
       {
@@ -236,12 +236,12 @@ export const MODULES: Module[] = [
         prompt: "Dicta is:",
         choices: [
           "Always binding nationwide",
-          "Commentary the court did not need to decide the case",
+          "Commentary beyond what the court needed to decide the case",
           "A type of statute",
           "A trust party",
         ],
         answer: 1,
-        why: "Extra talk is not the holding.",
+        why: "Dicta is the extra discussion.",
       },
       {
         id: "cp3",
@@ -276,9 +276,9 @@ export const MODULES: Module[] = [
     minutes: 12,
     passScore: 75,
     lesson: [
-      "England ran two kinds of royal courts for a long time. Common-law courts gave money damages and a short list of writs. The Chancellor’s court of equity could order a person to do or not do a thing when money was not enough, and it developed trusts.",
-      "Equity is not the same as trust law. Trust law is a major child of equity. Equity also covers injunctions, specific performance, restitution, undue influence, and unconscionable bargains.",
-      "Most American states merged law and equity into one court. The judge can still give an equitable remedy. You still have to ask for the right one and show the facts equity cares about — including that legal damages are not adequate, in many injunction cases.",
+      "England ran two kinds of royal courts for a long time. Common-law courts gave money damages and used a short list of writs. The Chancellor’s court of equity could order a person to act or to stop when money fell short, and it developed trusts.",
+      "Trust law is one branch of equity. Equity also covers injunctions, specific performance, restitution, undue influence, and unconscionable bargains.",
+      "Most American states merged law and equity into one court. The judge can still give an equitable remedy. You have to ask for the right one and show the facts equity cares about. For many injunctions, that includes showing that money would be inadequate.",
     ],
     quiz: [
       {
@@ -298,7 +298,7 @@ export const MODULES: Module[] = [
         prompt: "Historically, equity courts were known for:",
         choices: [
           "Only criminal juries",
-          "Orders to do or not do a thing, and for administering trusts",
+          "Orders to act or to stop, and for administering trusts",
           "Printing money",
           "Admiralty flags",
         ],
@@ -321,7 +321,7 @@ export const MODULES: Module[] = [
         id: "eq4",
         prompt: "A typical reason to ask for an injunction is:",
         choices: [
-          "Money damages will not fix the harm in time",
+          "Money damages will come too late to fix the harm",
           "You like the word injunction",
           "You want to avoid serving the other side",
           "You are above the court",
@@ -338,9 +338,9 @@ export const MODULES: Module[] = [
     minutes: 12,
     passScore: 75,
     lesson: [
-      "Damages pay for a loss. Specific performance orders a party to perform a contract, often for unique land. An injunction orders someone to stop or to act. A constructive trust is a remedy the court uses to keep someone from keeping what they should not keep — it is not a trust you invent on a PDF to hide a house.",
-      "Equity is said to act in personam: on the person, not by pretending the world has already changed. That is why duties, clean hands, and coming to equity with a straight story still matter.",
-      "Maxims (clean hands, equity follows the law, equity regards as done what ought to be done) are teaching tools. They are not a spell. Courts use them as reasons, not as a substitute for facts.",
+      "Damages pay for a loss. Specific performance orders a party to perform a contract, often for unique land. An injunction orders someone to stop or to act. A constructive trust is a remedy a court imposes to take back property someone gained unfairly.",
+      "Equity is said to act in personam, which means on the person. That is why duties, clean hands, and coming to equity with a straight story still matter.",
+      "Maxims (clean hands, equity follows the law, equity regards as done what ought to be done) are short statements of principle. Courts use them as reasons, and they still need facts.",
     ],
     quiz: [
       {
@@ -360,21 +360,21 @@ export const MODULES: Module[] = [
         prompt: "A constructive trust is:",
         choices: [
           "A DIY filing that makes you judgment-proof",
-          "A remedy a court may impose so someone does not keep ill-gotten property",
+          "A remedy a court may impose to take back ill-gotten property",
           "The same as an express family trust you funded",
           "A notary stamp",
         ],
         answer: 1,
-        why: "It is a court remedy, not a homemade shield.",
+        why: "A court imposes it.",
       },
       {
         id: "er3",
         prompt: "“Clean hands” in equity means roughly:",
         choices: [
           "You washed before court",
-          "You should not ask equity for help while you are acting unfairly about the same matter",
+          "You should be acting fairly in the same matter you bring to equity",
           "You must be a member of a private society",
-          "The other side cannot have a lawyer",
+          "The other side loses the right to a lawyer",
         ],
         answer: 1,
         why: "Equity cares about the asker’s conduct.",
@@ -386,10 +386,10 @@ export const MODULES: Module[] = [
           "A password that wins every case",
           "Short reasons that still need facts and a real claim",
           "A replacement for service of process",
-          "Proof you are not a person",
+          "Proof that you are above the court",
         ],
         answer: 1,
-        why: "Reasons, not spells.",
+        why: "They are reasons, and reasons need facts.",
       },
     ],
   },
@@ -402,8 +402,8 @@ export const MODULES: Module[] = [
     lesson: [
       "A trust, in ordinary law, is a relationship: a settlor transfers property to a trustee to hold for beneficiaries, under duties the law and the instrument define.",
       "That relationship is an equity device. Studying trusts without equity is like studying a leaf and calling it the tree. Studying equity without trusts still leaves injunctions, mistake, and unconscionability.",
-      "If there is no identifiable property, no trustee who actually holds it, and no beneficiary, you do not have a working trust. You have a label.",
-      "Trustees owe loyalty and care. Using a “trust” to hide assets from lawful creditors or to pretend you do not own what you still control is how people walk into fraud and void transfers.",
+      "A working trust needs identifiable property, a trustee who actually holds it, and a beneficiary.",
+      "Trustees owe loyalty and care. Using a “trust” to hide assets from lawful creditors, or to disown property you still control, can lead to fraud claims and void transfers.",
     ],
     quiz: [
       {
@@ -428,7 +428,7 @@ export const MODULES: Module[] = [
           "Automatic in every state",
         ],
         answer: 1,
-        why: "Funding is not optional in a real trust.",
+        why: "A trust needs property in it.",
       },
       {
         id: "t3",
@@ -463,9 +463,9 @@ export const MODULES: Module[] = [
     minutes: 12,
     passScore: 75,
     lesson: [
-      "Funding means the asset is actually retitled or assigned so the trustee holds it. A house still in your name is not in the trust because a PDF says so.",
-      "This studio can review text you paste: missing parties, vague property, no successor trustee, duties that contradict themselves. That review is a study aid. It does not create a trust and it does not replace a drafting lawyer.",
-      "Pass this gate, then use the document desk. Bring papers you are willing to study in the open — not a plan to deceive a court or a creditor.",
+      "Funding means the asset is actually retitled or assigned so the trustee holds it. A house with a deed in your name still belongs to you until that deed changes.",
+      "The document desk can review text you paste and point out missing parties, vague property, a missing successor trustee, or duties that contradict each other. Have a lawyer draft or check anything you plan to sign.",
+      "Pass this gate, then use the document desk with papers you want to understand.",
     ],
     quiz: [
       {
@@ -485,7 +485,7 @@ export const MODULES: Module[] = [
         prompt: "The document desk in this app:",
         choices: [
           "Makes your papers court-proof",
-          "Reviews text as a study aid and is not legal advice",
+          "Reviews text to help you study it",
           "Files for you",
           "Creates an EIN automatically",
         ],
@@ -496,7 +496,7 @@ export const MODULES: Module[] = [
         id: "f3",
         prompt: "A successor trustee is useful because:",
         choices: [
-          "Someone can step in if the first trustee cannot serve",
+          "Someone can step in if the first trustee is unable to serve",
           "It looks official",
           "It hides the settlor",
           "Courts fear the word successor",
@@ -506,7 +506,7 @@ export const MODULES: Module[] = [
       },
       {
         id: "f4",
-        prompt: "You should not use this desk to:",
+        prompt: "The desk will refuse to:",
         choices: [
           "Study a draft and list gaps",
           "Ask what a clause seems to do",
@@ -514,7 +514,7 @@ export const MODULES: Module[] = [
           "Check whether parties are named",
         ],
         answer: 2,
-        why: "No help for deceptive schemes.",
+        why: "The desk is for honest study.",
       },
     ],
   },
@@ -526,8 +526,8 @@ export const MODULES: Module[] = [
     passScore: 75,
     lesson: [
       "Jurisdiction is the court’s power over this kind of case and these parties. Standing is whether this plaintiff is the one the law lets complain about this injury.",
-      "Procedure is not optional theater. Deadlines, service, and the form of papers are how the other side and the court get fair notice.",
-      "You do not get a better result by insulting the caption or denying that you are a person. You get a better result by knowing what the court is deciding and answering that question.",
+      "Procedure matters. Deadlines, service, and the form of papers are how the other side and the court get fair notice.",
+      "You get a better result by knowing what the court is deciding and answering that question.",
     ],
     quiz: [
       {
@@ -552,7 +552,7 @@ export const MODULES: Module[] = [
           "Gold fringe as a secret code",
         ],
         answer: 0,
-        why: "Power over case and parties — not flag lore.",
+        why: "Jurisdiction is power over the case and the parties.",
       },
       {
         id: "c3",
@@ -576,7 +576,7 @@ export const MODULES: Module[] = [
           "Admiralty because of a fringe",
         ],
         answer: 1,
-        why: "Read the forum; do not mythologize the stationery.",
+        why: "The caption tells you which court and which rules.",
       },
     ],
   },
@@ -589,7 +589,7 @@ export const MODULES: Module[] = [
     lesson: [
       "Ask four questions of any paper: Who is speaking? Who is bound? What act is this (notice, contract, pleading, letter)? What does it demand, and by when?",
       "A notice tells. A contract bargains. A pleading asks a court. Mixing those jobs is how people get hurt.",
-      "Templates are starting points. They are not valid because they are pretty. Validity depends on law, facts, signatures, capacity, and often recording or service.",
+      "Templates are starting points. Validity depends on law, facts, signatures, capacity, and often recording or service.",
     ],
     quiz: [
       {
@@ -638,7 +638,7 @@ export const MODULES: Module[] = [
           "Add thumbprints",
         ],
         answer: 1,
-        why: "Debt discharge is a legal result, not a slogan.",
+        why: "Discharge follows from law and your contract.",
       },
     ],
   },
@@ -649,9 +649,9 @@ export const MODULES: Module[] = [
     minutes: 12,
     passScore: 75,
     lesson: [
-      "A contract is a bargain the law will enforce. In the classic common-law picture you need a serious offer, an acceptance that matches it, and consideration — each side giving something the law counts as a bargain, not a gift slogan.",
-      "Many deals are also covered by statute (the UCC for many goods). Saying “this is common law” does not erase the UCC if the UCC applies.",
-      "Breach means a party did not do what the contract required, without a legal excuse. The usual remedy is damages. Equity may order specific performance when the subject is unique, especially land.",
+      "A contract is a bargain the law will enforce. In the classic common-law picture you need a serious offer, an acceptance that matches it, and consideration, which means each side gives something of legal value.",
+      "Many deals are also covered by statute, such as the UCC for sales of goods. When the UCC applies, read it first.",
+      "Breach means a party failed to do what the contract required and has no legal excuse. The usual remedy is damages. Equity may order specific performance when the subject is unique, especially land.",
     ],
     quiz: [
       {
@@ -664,7 +664,7 @@ export const MODULES: Module[] = [
           "A trust name",
         ],
         answer: 1,
-        why: "Bargain, not manners.",
+        why: "Each side gives something of value.",
       },
       {
         id: "k2",
@@ -673,7 +673,7 @@ export const MODULES: Module[] = [
           "You may ignore it by saying common law",
           "The UCC still has to be read",
           "Only equity applies",
-          "No contract is possible",
+          "A contract is impossible",
         ],
         answer: 1,
         why: "Statutes in their lane still apply.",
@@ -692,10 +692,10 @@ export const MODULES: Module[] = [
       },
       {
         id: "k4",
-        prompt: "An offer that was never accepted is:",
+        prompt: "An offer still waiting for acceptance is:",
         choices: [
           "A finished contract",
-          "Not yet a contract",
+          "Still only an offer",
           "A trust",
           "A judgment",
         ],
@@ -711,9 +711,9 @@ export const MODULES: Module[] = [
     minutes: 12,
     passScore: 75,
     lesson: [
-      "Property is a bundle of rights the law will protect against other people: possess, use, exclude, transfer. The bundle is not unlimited. Zoning, taxes, mortgages, and other people’s rights sit on the same land.",
-      "Title is the story of who the law treats as owner, usually proven by deeds, recording, and possession — not by a new name you gave yourself on a form.",
-      "A trustee can hold legal title for beneficiaries. That is trust law inside property. You still have to actually transfer the asset. Writing “I hold this in trust for myself as beneficiary under a private status” while you keep the deed in your own name is a story, not a transfer.",
+      "Property is a bundle of rights the law will protect against other people: possess, use, exclude, transfer. Zoning, taxes, mortgages, and other people’s rights limit the bundle.",
+      "Title is the record of who the law treats as owner, usually proven by deeds, recording, and possession.",
+      "A trustee can hold legal title for beneficiaries. That is trust law inside property. The asset still has to be transferred, so the deed has to change to the trustee’s name.",
     ],
     quiz: [
       {
@@ -754,10 +754,10 @@ export const MODULES: Module[] = [
       },
       {
         id: "p4",
-        prompt: "If the deed still names you and no transfer happened:",
+        prompt: "If the deed still names you and the transfer never happened:",
         choices: [
           "A PDF trust still owns the house",
-          "You still have not funded that house into a trust",
+          "The house is still outside the trust",
           "The county must obey the PDF",
           "Equity has already transferred it",
         ],

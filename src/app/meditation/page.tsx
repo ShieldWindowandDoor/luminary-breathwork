@@ -76,8 +76,7 @@ export default function MeditationPage() {
   return (
     <StudioShell title="Meditation" hero="/house/lum-hero-meditation.jpg">
       <p className="mb-4 max-w-xl text-[#b7b0a6]">
-        Three beats: arrive, stay, note. No course, no voiceover. A bell at the
-        end. A longer watch with a sentence lives in{" "}
+        Three parts: arrive, stay, note. Quiet until the bell at the end. A longer watch with a sentence lives in{" "}
         <Link href="/christos" className="text-[#b4aee0]">
           Christos
         </Link>
@@ -105,7 +104,6 @@ export default function MeditationPage() {
         <PathGates
           pathId="meditation"
           chapters={MEDITATION_CHAPTERS}
-          disclaimer="A timed sit. Not a clinic. Not a replacement for sleep. If panic or trauma is running the sit, get living help."
         />
       ) : (
         <>

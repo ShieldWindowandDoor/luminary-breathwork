@@ -83,7 +83,7 @@ export const STUDIOS: Studio[] = [
     href: "/mediumship",
     title: "Mediumship",
     kicker: "Inner",
-    blurb: "Evidence sittings and ethics. Protocol, not a show.",
+    blurb: "How a sitting works, what counts as evidence, and a sheet to practice with.",
     status: "live",
   },
   {
@@ -97,7 +97,7 @@ export const STUDIOS: Studio[] = [
     href: "/puzzles",
     title: "Puzzles",
     kicker: "Mind",
-    blurb: "Two pattern sets in the family of IQ items — not a licensed exam.",
+    blurb: "Two sets of number, letter, shape and logic puzzles.",
     status: "live",
   },
   {
@@ -118,7 +118,7 @@ export const STUDIOS: Studio[] = [
     href: "/law",
     title: "Law",
     kicker: "True Law",
-    blurb: "Common law, equity, trusts, procedure, contracts, property. Gates, not a lawyer.",
+    blurb: "Common law, equity, trusts, procedure, contracts and property.",
     status: "alpha",
   },
   {

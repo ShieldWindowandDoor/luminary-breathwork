@@ -38,7 +38,6 @@ export default function ChristosPage() {
         <PathGates
           pathId="christos"
           chapters={CHRISTOS_CHAPTERS}
-          disclaimer="Not a parish, a clinic, or a recipe."
         />
       ) : (
         <Watch />
@@ -81,7 +80,7 @@ function Watch() {
       <HowToPlay
         steps={[
           "Twelve minutes. Sit. Name the room you are in.",
-          "The sentence is: I am not making oil. I am keeping watch.",
+          "The sentence is: I am keeping watch.",
           "Write one line when the clock ends. Empty is honest.",
           "Stop if you panic. Eat. Walk. Neighbor rooms exist.",
         ]}

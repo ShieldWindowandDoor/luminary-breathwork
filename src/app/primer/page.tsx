@@ -14,14 +14,13 @@ export default function PrimerPage() {
       <HowToPlay
         steps={[
           "Read a chapter. Pass the gate. The next one opens.",
-          "Then go practice in a room. The primer is a map, not the walk.",
+          "Then go practice in a room.",
           "When you are lost, come back here or open You.",
         ]}
       />
       <PathGates
         pathId="primer"
         chapters={PRIMER_CHAPTERS}
-        disclaimer="This is a map of the house. It is not legal, medical, or spiritual advice. Passing a gate does not make you a lawyer, a clinician, or gifted."
       />
     </StudioShell>
   );

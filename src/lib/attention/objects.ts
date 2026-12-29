@@ -22,7 +22,7 @@ export const ATTENTION_PROMPTS: AttentionPrompt[] = [
     id: "window",
     kind: "look",
     title: "Window",
-    line: "Dirt, sky, one edge of the frame. Do not invent the street’s story.",
+    line: "Dirt, sky, one edge of the frame. Stay with what the glass shows.",
   },
   {
     id: "plant",
@@ -34,13 +34,13 @@ export const ATTENTION_PROMPTS: AttentionPrompt[] = [
     id: "cloth",
     kind: "look",
     title: "Cloth",
-    line: "Weave, a loose thread, the color in this light not in memory.",
+    line: "Weave, a loose thread, the color as it looks in this light.",
   },
   {
     id: "book",
     kind: "look",
     title: "Closed book",
-    line: "Spine, wear, the smell if you open it once. Do not start reading.",
+    line: "Spine, wear, the smell if you open it once. Leave the words for later.",
   },
   {
     id: "lamp",
@@ -70,7 +70,7 @@ export const ATTENTION_PROMPTS: AttentionPrompt[] = [
     id: "far",
     kind: "sound",
     title: "Farthest sound",
-    line: "Name it. Do not follow the story of who made it.",
+    line: "Name it. Stay with the shape and the surface.",
   },
   {
     id: "near",
@@ -88,7 +88,7 @@ export const ATTENTION_PROMPTS: AttentionPrompt[] = [
     id: "own",
     kind: "sound",
     title: "Your own sound",
-    line: "Swallow, breath, a shift of weight. Not a performance.",
+    line: "Swallow, breath, a shift of weight.",
   },
   {
     id: "seat",
@@ -106,13 +106,13 @@ export const ATTENTION_PROMPTS: AttentionPrompt[] = [
     id: "mouth",
     kind: "body",
     title: "Mouth",
-    line: "Tongue, teeth, air. Do not turn it into a medical note.",
+    line: "Tongue, teeth, air. Plain sensations.",
   },
   {
     id: "feet",
     kind: "body",
     title: "Feet",
-    line: "Floor, sock, shoe, or air. Pressure, not a diagnosis.",
+    line: "Floor, sock, shoe, or air. Feel the pressure.",
   },
 ];
 

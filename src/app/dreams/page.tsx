@@ -36,9 +36,9 @@ export default function DreamsPage() {
   return (
     <StudioShell title="Dreams" hero="/house/lum-hero-meditation.jpg">
       <p className="mb-4 max-w-2xl text-[#b7b0a6]">
-        A staircase you walk every night. Gates in order. The last mark is
-        lucid dreaming — noticing, while asleep, that you are dreaming. Sleep
-        first. Not a diploma of powers. Restore shapes live in{" "}
+        Remember your dreams, spot the signs, and learn to notice that you are
+        dreaming while you are still asleep. For poses that help you wind down,
+        see{" "}
         <Link href="/yoga" className="text-[#b4aee0]">
           yoga
         </Link>
@@ -70,7 +70,6 @@ export default function DreamsPage() {
         <PathGates
           pathId="dreams"
           chapters={DREAM_CHAPTERS}
-          disclaimer="Not a sleep clinic. Not a cure for nightmares. Not a claim of powers. If sleep is breaking you, see a living professional. Gates measure study. The night is the practice."
         />
       ) : tab === "night" ? (
         <Night />
@@ -113,7 +112,7 @@ function Night() {
           "Evening: one sentence. Save it before you sleep.",
           "Morning: sensory line. Color, place, object, motion. Write none if there is none.",
           "Mark lucid only if you knew, while asleep, that you were dreaming.",
-          "Every night. The staircase does not end when you pass the last gate.",
+          "Do this every night, even after you finish the lessons.",
         ]}
       />
       <p className="mb-4 text-sm text-[#b7b0a6]">
@@ -304,7 +303,7 @@ function Signs() {
         steps={[
           "A sign is a glitch you actually meet in sleep: extra fingers, a page that changes, a house with extra rooms.",
           "By day, use that sign as a check. By morning, tap it if it showed up.",
-          "Your top signs are the ones to hunt. This is not a prophecy list.",
+          "Your top signs are the ones to look for during the day.",
         ]}
       />
       {mine.length > 0 && (
