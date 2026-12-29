@@ -88,7 +88,7 @@ export default function PathGates({
             </article>
             <article className="space-y-4 rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
               <h3 className="text-xl font-medium">Check</h3>
-              <p className="text-sm text-[#b7b0a6]">Two questions on what you just read.</p>
+              <p className="text-sm text-[#b7b0a6]">{chapter.quiz.length} questions on what you just read.</p>
               {chapter.quiz.map((q) => (
                 <fieldset key={q.id} className="space-y-2">
                   <legend className="font-medium">{q.prompt}</legend>
