@@ -305,13 +305,13 @@ export const PRIMER_CHAPTERS: Chapter[] = [
   },
   {
     id: "nightly",
-    title: "What to do tonight",
+    title: "A simple daily routine",
     minutes: 5,
     passScore: 75,
     lesson: [
       "Pick one body room or one sit. Pick one mind drill or one card of speech. Evening sentence in Dreams before sleep. Morning line when you wake.",
       "Do not collect rooms like stamps. A streak of one honest night beats a tour of the hub.",
-      "When you are lost, open You. The Tonight card, the paths, and the ladder are the map.",
+      "When you are not sure what to do next, open You. It shows your dream log, your courses and your level.",
     ],
     quiz: [
       {
@@ -336,7 +336,7 @@ export const PRIMER_CHAPTERS: Chapter[] = [
       {
         id: "n3",
         prompt: "The dream evening sentence is for:",
-        choices: ["SEO", "Tonight, before sleep", "The board", "A lawyer"],
+        choices: ["SEO", "Just before sleep", "The board", "A lawyer"],
         answer: 1,
         why: "Nightly.",
       },

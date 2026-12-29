@@ -299,20 +299,6 @@ PAGES = [
             "Memory next door still has span and names",
         ],
     },
-    {
-        "file": "tonight.html",
-        "kicker": "Mind",
-        "title": "Tonight",
-        "hero": "lum-hero-house.jpg",
-        "blurb": "The short list. Evening sentence, morning line, a sit, one object, one spoken minute. Do not tour the hub.",
-        "path": "/tonight",
-        "cta": "Open Tonight",
-        "points": [
-            "A checklist, not a new religion",
-            "Links into Dreams, Meditation, Attention, Conversation",
-            "The primer is the map if you are lost",
-        ],
-    },
 ]
 
 
@@ -439,11 +425,6 @@ ARTICLES = {
     <h2>A shelf you can walk</h2>
     <p>A memory palace is a place you know. Front door, hall, kitchen, a chair. Five to twelve stops. One sticky image per stop — large, silly, in contact with the furniture. Walk it the same day and the next morning.</p>
     <p>Do not steal a video mansion. Do not encode other people’s shame. Do not store passwords you cannot afford to leak. Memory next door still has digit span and names.</p>
-""",
-    "tonight.html": """
-    <h2>Do not tour the hub</h2>
-    <p>Tonight is a short list. Evening sentence. Morning line. A sit. One object. One spoken minute. Evening yoga if the body wants a down sequence. The primer if you are lost.</p>
-    <p>A streak of one honest night beats a screenshot of every studio. Degrees of light still live on You.</p>
 """,
     "breathwork.html": """
     <h2>Rhythm, hold, test, log</h2>

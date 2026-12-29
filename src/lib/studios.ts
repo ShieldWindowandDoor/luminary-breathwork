@@ -135,11 +135,4 @@ export const STUDIOS: Studio[] = [
     blurb: "Ask, sell, boundaries, listen, repair. Out loud. Sixty seconds. A path of speech.",
     status: "live",
   },
-  {
-    href: "/library",
-    title: "Stacks",
-    kicker: "Library",
-    blurb: "Public-domain PDFs: psychic, mediumship, telepathy, chi, plasma, esoteric, and law.",
-    status: "live",
-  },
 ];

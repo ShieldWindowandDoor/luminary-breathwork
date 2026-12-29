@@ -22,7 +22,6 @@ const LIVE = [
   "/primer",
   "/attention",
   "/loci",
-  "/library",
 ];
 
 export default function StudioHubPage() {
@@ -65,7 +64,7 @@ export default function StudioHubPage() {
         </div>
       </section>
       <div className="mx-auto max-w-5xl px-4 pb-16">
-        {["Body", "Mind", "Inner", "True Law", "Speech", "Library"].map((wing) => {
+        {["Body", "Mind", "Inner", "True Law", "Speech"].map((wing) => {
           const rooms = STUDIOS.filter(
             (studio) => LIVE.includes(studio.href) && studio.kicker === wing
           );

@@ -20,10 +20,8 @@ export const STUDIO_ART: Record<string, string> = {
   "/dreams": "/house/lum-hero-meditation.jpg",
   "/puzzles": "/house/lum-hero-memory.jpg",
   "/primer": HOUSE_HERO,
-  "/tonight": HOUSE_HERO,
   "/attention": "/house/lum-hero-meditation.jpg",
   "/loci": "/house/lum-hero-memory.jpg",
-  "/library": HOUSE_HERO,
   "/you": HOUSE_HERO,
   "/board": HOUSE_HERO,
 };

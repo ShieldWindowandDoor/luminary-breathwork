@@ -49,19 +49,13 @@ export default function YouPage() {
       <LightLadder xp={xp.xp} level={xp.level} />
       <div className="my-6 rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
         <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#b4aee0]">
-          Tonight
+          Dream log
         </p>
         <p className="mt-2 text-sm text-[#eee9e1]">
-          Evening sentence: {tonight.evening ? "set" : "not set"}. Morning line:{" "}
+          Tonight’s sentence: {tonight.evening ? "set" : "not set"}. Morning line:{" "}
           {tonight.morning ? "written" : "not written"}. Streak: {tonight.streak}.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Link
-            href="/tonight"
-            className="inline-flex rounded-full bg-[#8b85d1] px-3 py-1.5 text-sm text-white"
-          >
-            Tonight
-          </Link>
           <Link
             href="/dreams"
             className="inline-flex rounded-full border border-[#524e48] px-3 py-1.5 text-sm hover:border-[#8b85d1]"
@@ -115,9 +109,6 @@ export default function YouPage() {
           </Link>
           <Link href="/persuasion" className="rounded-full border border-[#524e48] px-3 py-1.5 hover:border-[#8b85d1]">
             Conversation
-          </Link>
-          <Link href="/tonight" className="rounded-full border border-[#524e48] px-3 py-1.5 hover:border-[#8b85d1]">
-            Tonight
           </Link>
           <Link href="/attention" className="rounded-full border border-[#524e48] px-3 py-1.5 hover:border-[#8b85d1]">
             Attention
