@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import {
   digits,
   FACES,
+  FACES_MEN,
+  FACES_WOMEN,
   isWoman,
   nbackStream,
   NBACK_MATCHES,
@@ -13,6 +15,7 @@ import {
   type Person,
   type Who,
 } from "@/lib/memory/banks";
+import { PICTURES, type Picture } from "@/lib/memory/pictures";
 import { drawWords, recalled, type WordKind } from "@/lib/memory/words";
 import { loadMemoryBests, saveMemoryBest, type MemoryId } from "@/lib/memory/scores";
 import { grantXp } from "@/lib/xp";
@@ -25,10 +28,8 @@ const darkChoice =
 const seg = (on: boolean) =>
   `rounded-[8px] px-3.5 py-1.5 text-sm font-semibold ${on ? "bg-white text-ink" : "text-white/80 hover:text-white"}`;
 
-type Mode = Exclude<MemoryId, "pairs">;
-
 type Drill = {
-  id: Mode;
+  id: MemoryId;
   name: string;
   best: (n: number) => string;
   how: string;
@@ -70,17 +71,25 @@ const DRILLS: Drill[] = [
     aim: `There are ${NBACK_MATCHES} matches in a round. A wrong tap takes one off your score.`,
   },
   {
+    id: "pairs",
+    name: "Pairs",
+    best: (n) => `${n / 2} pairs`,
+    how: "All the cards start face down. Turn over two at a time. If they match they stay up, and if they don’t they turn back. Find every pair.",
+    tip: "Turn over a card you haven’t seen first. If you know where its partner is, take it.",
+    aim: "Eight pairs in under 20 turns is good. Even a perfect memory needs about 12.",
+  },
+  {
     id: "grid",
     name: "Grid",
     best: (n) => `${n} squares`,
-    how: "Squares light up, then go dark. Tap the same ones. In Pairs, turn over two cards at a time and find every match.",
+    how: "Squares light up, then go dark. Tap the same ones.",
     tip: "See the lights as one shape, like a letter or an arrow.",
     aim: "The board grows from five squares to seven, then ten.",
   },
 ];
 
 export default function MemoryApp() {
-  const [mode, setMode] = useState<Mode>("span");
+  const [mode, setMode] = useState<MemoryId>("span");
   const [bests, setBests] = useState<Record<MemoryId, number> | null>(null);
 
   useEffect(() => setBests(loadMemoryBests()), []);
@@ -94,8 +103,8 @@ export default function MemoryApp() {
 
   return (
     <div>
-      <div className="grid grid-cols-6 gap-2.5 sm:grid-cols-5 sm:gap-3" role="group" aria-label="Choose a drill">
-        {DRILLS.map((d, i) => {
+      <div className="grid grid-cols-3 gap-2.5 sm:gap-3 lg:grid-cols-6" role="group" aria-label="Choose a drill">
+        {DRILLS.map((d) => {
           const on = d.id === mode;
           const best = bests?.[d.id] ?? 0;
           return (
@@ -103,7 +112,7 @@ export default function MemoryApp() {
               key={d.id}
               onClick={() => setMode(d.id)}
               aria-pressed={on}
-              className={`rounded-2xl border p-3.5 text-left sm:col-span-1 sm:p-4 ${i < 3 ? "col-span-2" : "col-span-3"} ${
+              className={`rounded-2xl border p-3.5 text-left sm:p-4 ${
                 on
                   ? "border-iris bg-iris text-white"
                   : "border-line bg-white text-ink hover:border-iris"
@@ -131,12 +140,8 @@ export default function MemoryApp() {
           {mode === "nback" && <NBackDrill onBest={(n) => mark("nback", n)} />}
           {mode === "names" && <NamesDrill onBest={(n) => mark("names", n)} />}
           {mode === "words" && <WordsDrill onBest={(n) => mark("words", n)} />}
-          {mode === "grid" && (
-            <GridDrill
-              onBestLights={(n) => mark("grid", n)}
-              onBestPairs={(n) => mark("pairs", n)}
-            />
-          )}
+          {mode === "pairs" && <PairsDrill onBest={(n) => mark("pairs", n)} />}
+          {mode === "grid" && <GridDrill onBest={(n) => mark("grid", n)} />}
         </section>
 
         <aside className="flex flex-col gap-5 rounded-[20px] bg-sand p-6 text-body">
@@ -172,7 +177,7 @@ function Info({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function Mini({ id, on }: { id: Mode; on: boolean }) {
+function Mini({ id, on }: { id: MemoryId; on: boolean }) {
   const chip = on ? "bg-white/20" : "bg-sand";
   if (id === "span")
     return <span className="text-2xl font-bold tracking-[0.12em]">7294</span>;
@@ -203,6 +208,21 @@ function Mini({ id, on }: { id: Mode; on: boolean }) {
             className={`flex h-11 w-8 items-center justify-center rounded-md font-bold ${i === 1 ? chip : "bg-rust text-white"}`}
           >
             {l}
+          </span>
+        ))}
+      </>
+    );
+  if (id === "pairs")
+    return (
+      <>
+        {[0, 1, 2].map((i) => (
+          <span
+            key={i}
+            className={`flex h-11 w-8 items-center justify-center rounded-md ${
+              i === 1 ? (on ? "bg-white/20" : "bg-iris") : "border border-line bg-white"
+            }`}
+          >
+            {i !== 1 && <PictureIcon picture={PICTURES[1]} className="h-5 w-5" />}
           </span>
         ))}
       </>
@@ -1091,30 +1111,7 @@ function WordsDrill({ onBest }: { onBest: (n: number) => void }) {
 
 const lightsFor = (size: number) => (size <= 4 ? 5 : size === 5 ? 7 : 10);
 
-function GridDrill({
-  onBestLights,
-  onBestPairs,
-}: {
-  onBestLights: (n: number) => void;
-  onBestPairs: (n: number) => void;
-}) {
-  const [version, setVersion] = useState<"lights" | "pairs">("lights");
-  const toggle = (
-    <Segments
-      label="Game"
-      options={[["lights", "Lights"], ["pairs", "Pairs"]]}
-      value={version}
-      onPick={setVersion}
-    />
-  );
-  return version === "lights" ? (
-    <LightsDrill toggle={toggle} onBest={onBestLights} />
-  ) : (
-    <PairsDrill toggle={toggle} onBest={onBestPairs} />
-  );
-}
-
-function LightsDrill({ toggle, onBest }: { toggle: ReactNode; onBest: (n: number) => void }) {
+function GridDrill({ onBest }: { onBest: (n: number) => void }) {
   const [size, setSize] = useState(4);
   const [board, setBoard] = useState(4);
   const [lit, setLit] = useState<number[]>([]);
@@ -1162,7 +1159,6 @@ function LightsDrill({ toggle, onBest }: { toggle: ReactNode; onBest: (n: number
     <>
       <StageTop
         left={phase === "tap" ? `${picked.length} of ${need} tapped` : phase === "show" ? "Watch" : `${lightsFor(size)} squares next`}
-        right={toggle}
       />
       <div className="flex flex-1 items-center justify-center py-6">
         <div
@@ -1194,99 +1190,323 @@ function LightsDrill({ toggle, onBest }: { toggle: ReactNode; onBest: (n: number
   );
 }
 
-type PairCard = { id: number; key: string; value: string };
+type CardKind = "pictures" | "faces" | "numbers";
+type PairOptions = {
+  board: number;
+  cards: CardKind;
+  who: Who;
+  climb: boolean;
+  /** Seconds to see every card before they turn over. */
+  peek: number;
+  /** Seconds a wrong pair stays up. */
+  stay: number;
+  /** Fewest turns for each number of pairs. */
+  best: Record<string, number>;
+};
+type PairCard = { id: number; key: string; name: string; photo?: string; picture?: Picture };
 
-const PAIR_BOARDS: [number, number][] = [
-  [4, 4],
-  [4, 6],
-  [6, 6],
+/** Pairs on the board, then columns on a phone and on a wider screen. Every row is full. */
+const PAIR_BOARDS: [number, number, number][] = [
+  [6, 3, 4],
+  [8, 4, 4],
+  [10, 4, 5],
+  [12, 4, 6],
+  [15, 5, 6],
+  [18, 6, 9],
+  [20, 5, 8],
+  [24, 6, 8],
 ];
+const PAIRS_KEY = "lum-memory-pairs-v1";
+const PAIRS_DEFAULTS: PairOptions = {
+  board: 1,
+  cards: "pictures",
+  who: "both",
+  climb: true,
+  peek: 0,
+  stay: 1,
+  best: {},
+};
 
-function PairsDrill({ toggle, onBest }: { toggle: ReactNode; onBest: (n: number) => void }) {
-  const [kind, setKind] = useState<"number" | "photo">("photo");
-  const [level, setLevel] = useState(0);
+function loadPairOptions(): PairOptions {
+  const s = readOptions<PairOptions>(PAIRS_KEY);
+  const num = (v: unknown, fallback: number) => (Number.isFinite(v) ? Number(v) : fallback);
+  return {
+    board: clamp(Math.round(num(s.board, PAIRS_DEFAULTS.board)), 0, PAIR_BOARDS.length - 1),
+    cards: s.cards === "faces" || s.cards === "numbers" ? s.cards : "pictures",
+    who: s.who === "men" || s.who === "women" ? s.who : "both",
+    climb: s.climb ?? PAIRS_DEFAULTS.climb,
+    peek: clamp(num(s.peek, PAIRS_DEFAULTS.peek), 0, 20),
+    stay: clamp(num(s.stay, PAIRS_DEFAULTS.stay), 0.5, 4),
+    best: s.best && typeof s.best === "object" ? s.best : {},
+  };
+}
+
+function dealPairs(pairs: number, cards: CardKind, who: Who): PairCard[] {
+  const faces = who === "women" ? FACES_WOMEN : who === "men" ? FACES_MEN : FACES;
+  const values: Omit<PairCard, "id" | "key">[] =
+    cards === "pictures"
+      ? pick(PICTURES, pairs).map((picture) => ({ name: picture.name, picture }))
+      : cards === "faces"
+        ? pick(faces, pairs).map((photo, i) => ({ name: `face ${i + 1}`, photo }))
+        : pick(Array.from({ length: 99 }, (_, i) => i + 1), pairs).map((n) => ({ name: String(n) }));
+  const deck = values.flatMap((v, i) => [
+    { ...v, id: i * 2, key: `p${i}` },
+    { ...v, id: i * 2 + 1, key: `p${i}` },
+  ]);
+  return pick(deck, deck.length);
+}
+
+function PictureIcon({ picture, className }: { picture: Picture; className: string }) {
+  const { Icon, color } = picture;
+  return <Icon className={className} style={{ color }} fill="currentColor" fillOpacity={0.2} aria-hidden="true" />;
+}
+
+const clock = (ms: number) => {
+  const s = Math.round(ms / 1000);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+};
+
+function PairsDrill({ onBest }: { onBest: (n: number) => void }) {
+  const [settings, setSettings] = useState<PairOptions>(PAIRS_DEFAULTS);
+  const [board, setBoard] = useState(PAIRS_DEFAULTS.board);
+  /** The board in play. `board` is the next one. */
+  const [shown, setShown] = useState(PAIRS_DEFAULTS.board);
+  const [phase, setPhase] = useState<"idle" | "peek" | "play" | "done">("idle");
   const [deck, setDeck] = useState<PairCard[]>([]);
   const [up, setUp] = useState<number[]>([]);
-  const [done, setDone] = useState<string[]>([]);
-  const [moves, setMoves] = useState(0);
+  const [found, setFound] = useState<string[]>([]);
+  const [turns, setTurns] = useState(0);
+  const [note, setNote] = useState("");
   const { after, clear } = useTimer();
-  const cols = PAIR_BOARDS[level][0];
-  const cleared = deck.length > 0 && done.length === deck.length / 2;
+  const began = useRef(0);
+  const next = useRef<HTMLButtonElement>(null);
+  const pairs = PAIR_BOARDS[board][0];
+  const playing = phase === "peek" || phase === "play";
 
-  const start = (lv: number, k = kind) => {
+  useEffect(() => {
+    const saved = loadPairOptions();
+    setSettings(saved);
+    setBoard(saved.board);
+  }, []);
+
+  useEffect(() => {
+    if (phase === "done") next.current?.focus({ preventScroll: true });
+  }, [phase]);
+
+  const change = (patch: Partial<PairOptions>) => {
+    const updated = { ...settings, ...patch };
+    setSettings(updated);
+    writeOptions(PAIRS_KEY, updated);
+  };
+
+  const play = () => {
     clear();
-    const [c, r] = PAIR_BOARDS[lv];
-    const pairs = (c * r) / 2;
-    const values = k === "photo" ? pick(FACES, pairs) : Array.from({ length: pairs }, (_, i) => String(i + 1));
-    const cards = values.flatMap((value, i) => [
-      { id: i * 2, key: `p${i}`, value },
-      { id: i * 2 + 1, key: `p${i}`, value },
-    ]);
-    setLevel(lv);
-    setKind(k);
-    setDeck(pick(cards, cards.length));
+    began.current = performance.now();
+    setPhase("play");
+  };
+
+  const deal = () => {
+    clear();
+    setShown(board);
+    setDeck(dealPairs(pairs, settings.cards, settings.who));
     setUp([]);
-    setDone([]);
-    setMoves(0);
+    setFound([]);
+    setTurns(0);
+    setNote("");
+    if (settings.peek > 0) {
+      setPhase("peek");
+      after(settings.peek * 1000, play);
+    } else play();
+  };
+
+  const stop = () => {
+    clear();
+    setDeck([]);
+    setPhase("idle");
+  };
+
+  const finish = (count: number) => {
+    const size = deck.length / 2;
+    const before = settings.best[size];
+    const record = !before || count < before;
+    change({ best: { ...settings.best, [size]: record ? count : before } });
+    onBest(deck.length);
+    const up = settings.climb && shown < PAIR_BOARDS.length - 1 ? shown + 1 : shown;
+    setBoard(up);
+    setNote(
+      [
+        `All ${size} pairs in ${clock(performance.now() - began.current)}.`,
+        !before ? "" : record ? `A new best. It was ${before} turns.` : `Your best is ${before} turns.`,
+        up > shown ? `Next round: ${PAIR_BOARDS[up][0]} pairs.` : "",
+      ]
+        .filter(Boolean)
+        .join(" "),
+    );
+    // Leave the last pair in view for a moment.
+    after(900, () => setPhase("done"));
   };
 
   const flip = (card: PairCard) => {
-    if (up.length === 2 || up.includes(card.id) || done.includes(card.key)) return;
-    const next = [...up, card.id];
-    setUp(next);
-    if (next.length < 2) return;
-    setMoves((m) => m + 1);
-    const first = deck.find((d) => d.id === next[0]);
-    if (first?.key === card.key) {
-      const matched = [...done, card.key];
-      setDone(matched);
+    if (phase !== "play" || found.includes(card.key) || up.includes(card.id)) return;
+    if (up.length !== 1) {
+      // A wrong pair is still up: turn it back now and start the next turn.
+      clear();
+      setUp([card.id]);
+      return;
+    }
+    const count = turns + 1;
+    setTurns(count);
+    if (deck.find((d) => d.id === up[0])?.key === card.key) {
+      const all = [...found, card.key];
+      setFound(all);
       setUp([]);
-      if (matched.length === deck.length / 2) onBest(deck.length);
-    } else after(850, () => setUp([]));
+      if (all.length === deck.length / 2) finish(count);
+    } else {
+      setUp([up[0], card.id]);
+      after(settings.stay * 1000, () => setUp([]));
+    }
   };
+
+  const [, narrow, wide] = PAIR_BOARDS[shown];
 
   return (
     <>
       <StageTop
-        left={deck.length ? `${done.length} of ${deck.length / 2} pairs, ${moves} ${moves === 1 ? "turn" : "turns"}` : "Find the pairs"}
-        right={toggle}
+        left={
+          phase === "peek"
+            ? "Take a look"
+            : phase === "play"
+              ? `${found.length} of ${deck.length / 2} pairs, ${turns} ${turns === 1 ? "turn" : "turns"}`
+              : `${pairs} pairs next`
+        }
+        right={
+          playing && (
+            <button className={seg(false)} onClick={phase === "peek" ? play : stop}>
+              {phase === "peek" ? "I’m ready" : "Stop"}
+            </button>
+          )
+        }
       />
-      <div className="flex flex-1 flex-col items-center justify-center gap-5 py-6">
-        {deck.length === 0 ? (
-          <span className="text-5xl font-bold">Ready?</span>
-        ) : (
+      {phase === "peek" && <Countdown ms={settings.peek * 1000} />}
+
+      <div className="flex flex-1 items-center justify-center py-6">
+        {phase === "idle" && <span className="text-5xl font-bold">Ready?</span>}
+        {phase === "done" && <Result big={`${turns} turns`}>{note}</Result>}
+        {playing && (
           <div
-            className={`grid w-full gap-2 ${cols === 6 ? "max-w-md" : "max-w-72"}`}
-            style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+            className="grid w-full grid-cols-[repeat(var(--narrow),minmax(0,1fr))] gap-2 sm:grid-cols-[repeat(var(--wide),minmax(0,1fr))]"
+            style={{ "--narrow": narrow, "--wide": wide, maxWidth: wide * 104 } as CSSProperties}
           >
             {deck.map((card, i) => {
-              const open = up.includes(card.id) || done.includes(card.key);
+              const matched = found.includes(card.key);
+              const open = phase === "peek" || matched || up.includes(card.id);
               return (
                 <button
                   key={card.id}
                   onClick={() => flip(card)}
-                  aria-label={open ? `Card ${i + 1}, face up` : `Card ${i + 1}, face down`}
-                  className={`flex aspect-square items-center justify-center overflow-hidden rounded-lg text-xl font-bold ${
-                    open ? "bg-white text-ink" : "bg-iris hover:bg-[#5048c4]"
-                  } ${done.includes(card.key) ? "opacity-60" : ""}`}
+                  aria-label={`Card ${i + 1}, ${open ? card.name : "face down"}${matched ? ", matched" : ""}`}
+                  className="group aspect-square rounded-xl outline-none perspective-midrange focus-visible:ring-3 focus-visible:ring-gold"
                 >
-                  {open && (kind === "photo" ? <img src={card.value} alt="" className="h-full w-full object-cover" /> : card.value)}
+                  <span
+                    className={`relative block h-full w-full transition-transform duration-300 transform-3d motion-reduce:transition-none ${
+                      open ? "rotate-y-180" : ""
+                    }`}
+                  >
+                    <span className="absolute inset-0 flex items-center justify-center rounded-xl border-2 border-white/25 bg-iris backface-hidden group-hover:border-white">
+                      <span className="h-1/3 w-1/3 rotate-45 rounded-[4px] border-2 border-gold/80" />
+                    </span>
+                    <span
+                      className={`absolute inset-0 flex rotate-y-180 items-center justify-center overflow-hidden rounded-xl bg-white text-ink backface-hidden ${
+                        matched ? "border-4 border-[#2f9e68]" : ""
+                      }`}
+                    >
+                      {card.picture ? (
+                        <PictureIcon picture={card.picture} className="h-3/5 w-3/5" />
+                      ) : card.photo ? (
+                        <img src={card.photo} alt="" className="h-full w-full object-cover object-[50%_20%]" />
+                      ) : (
+                        <span className="text-2xl font-bold tabular-nums sm:text-3xl">{card.name}</span>
+                      )}
+                    </span>
+                  </span>
                 </button>
               );
             })}
           </div>
         )}
-        <Segments
-          label="Cards"
-          options={[["photo", "Faces"], ["number", "Numbers"]]}
-          value={kind}
-          onPick={(k) => (deck.length ? start(level, k) : setKind(k))}
-        />
       </div>
-      {(deck.length === 0 || cleared) && (
-        <button className={`${goldBtn} w-full py-4`} onClick={() => start(cleared ? Math.min(level + 1, 2) : 0)}>
-          {cleared ? (level < 2 ? "Next board" : "Play again") : "Start"}
-        </button>
+
+      {!playing && (
+        <>
+          <button ref={next} className={`${goldBtn} w-full py-4`} onClick={deal}>
+            {phase === "done" ? "Next round" : "Start"}
+          </button>
+          <fieldset className={optionsBox}>
+            <legend className="sr-only">Options</legend>
+            <OptionRow label="Cards">
+              <Segments
+                label="Cards"
+                options={[["pictures", "Pictures"], ["faces", "Faces"], ["numbers", "Numbers"]]}
+                value={settings.cards}
+                onPick={(cards) => change({ cards })}
+              />
+            </OptionRow>
+            {settings.cards === "faces" && (
+              <OptionRow label="Faces">
+                <Segments
+                  label="Faces"
+                  options={[["both", "Both"], ["women", "Women"], ["men", "Men"]]}
+                  value={settings.who}
+                  onPick={(who) => change({ who })}
+                />
+              </OptionRow>
+            )}
+            <Stepper
+              label="How many"
+              value={board}
+              text={`${pairs} pairs`}
+              min={0}
+              max={PAIR_BOARDS.length - 1}
+              onStep={(n) => {
+                setBoard(n);
+                change({ board: n });
+                setPhase("idle");
+              }}
+            />
+            <OptionRow label="When you find them all">
+              <Segments
+                label="When you find them all"
+                options={[["up", "Add more cards"], ["stay", "Stay at this number"]]}
+                value={settings.climb ? "up" : "stay"}
+                onPick={(v) => {
+                  change({ climb: v === "up", board });
+                  setPhase("idle");
+                }}
+              />
+            </OptionRow>
+            <TimeSlider
+              label="See all the cards first"
+              value={settings.peek}
+              text={settings.peek > 0 ? secs(settings.peek) : "Off"}
+              min={0}
+              max={20}
+              onChange={(peek) => change({ peek })}
+            />
+            <TimeSlider
+              label="Wrong pairs stay up for"
+              value={settings.stay}
+              text={secs(settings.stay)}
+              min={0.5}
+              max={4}
+              onChange={(stay) => change({ stay })}
+            />
+            {settings.best[pairs] > 0 && (
+              <p className="text-white/85">
+                Your best for {pairs} pairs is {settings.best[pairs]} turns.
+              </p>
+            )}
+          </fieldset>
+        </>
       )}
     </>
   );
