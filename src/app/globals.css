@@ -1,5 +1,74 @@
 @import "tailwindcss";
 
+@theme {
+  --color-paper: #faf6ee;
+  --color-sand: #efe6d6;
+  --color-line: #dccfb8;
+  --color-edge: #94866b;
+  --color-ink: #17140f;
+  --color-body: #3b352b;
+  --color-soft: #62594a;
+  --color-iris: #3d36a8;
+  --color-iris-deep: #2c2686;
+  --color-iris-soft: #e6e4fa;
+  --color-gold: #f2b84b;
+  --color-rust: #b4481e;
+  --font-display: var(--font-fraunces), Georgia, serif;
+}
+
+/* Rooms: light paper look, whatever the Breathwork day/night setting is */
+html:has(.lum) {
+  background: #faf6ee;
+}
+.lum {
+  color-scheme: light;
+}
+.lum h1,
+.lum h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.lum button {
+  cursor: pointer;
+}
+.lum button:disabled {
+  cursor: default;
+}
+.lum :focus-visible {
+  outline: 3px solid #f2b84b;
+  outline-offset: 2px;
+}
+/* The sign-in panel is shared with Breathwork, so it is recoloured here */
+html[data-theme] .lum .bg-slate-900 {
+  background-color: #ffffff !important;
+  border-color: #dccfb8 !important;
+}
+html[data-theme] .lum .bg-slate-800 {
+  background-color: #efe6d6 !important;
+  color: #17140f !important;
+}
+html[data-theme] .lum .bg-indigo-600 {
+  background-color: #3d36a8 !important;
+  color: #ffffff !important;
+}
+
+@keyframes lum-countdown {
+  from { width: 100%; }
+  to { width: 0; }
+}
+.lum-countdown {
+  animation: lum-countdown linear forwards;
+}
+@keyframes lum-letter {
+  0% { opacity: 0; }
+  10%, 85% { opacity: 1; }
+  100% { opacity: 0.15; }
+}
+.lum-letter {
+  animation: lum-letter 1900ms linear forwards;
+}
+
 html {
   color-scheme: dark;
 }

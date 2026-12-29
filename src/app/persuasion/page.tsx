@@ -19,7 +19,7 @@ export default function ConversationPage() {
 
   return (
     <StudioShell title="Conversation" hero="/house/lum-hero-conversation.jpg">
-      <p className="mb-4 max-w-xl text-[#b7b0a6]">
+      <p className="mb-4 max-w-xl text-soft">
         Practice out loud for sixty seconds, alone or with someone who agreed to
         listen. Asking, selling, boundaries, listening, repair, silence, leaving
         and praise.
@@ -35,7 +35,7 @@ export default function ConversationPage() {
           <button
             key={id}
             onClick={() => setTab(id)}
-            className={`rounded-full px-4 py-2 text-sm ${tab === id ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+            className={`rounded-[10px] px-4 py-2 text-sm ${tab === id ? "bg-iris text-white" : "border border-edge bg-white"}`}
           >
             {label}
           </button>
@@ -89,10 +89,9 @@ function Speak() {
     <div>
       <HowToPlay
         steps={[
-          "Pick a deck. Read the prompt and the hint.",
+          "Choose a topic and read the card.",
           "Press Speak and talk out loud for one minute.",
-          "With a live person, they have to agree to the drill first.",
-          "Then go to the next card.",
+          "If you practice with someone, tell them it is an exercise first.",
         ]}
       />
       <div className="mb-6 flex flex-wrap gap-2">
@@ -104,28 +103,28 @@ function Speak() {
               setI(0);
               setRunning(false);
             }}
-            className={`rounded-full px-4 py-2 text-sm ${
-              deck === d.id ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"
+            className={`rounded-[10px] px-4 py-2 text-sm ${
+              deck === d.id ? "bg-iris text-white" : "border border-edge bg-white"
             }`}
           >
             {d.name}
           </button>
         ))}
       </div>
-      <p className="mb-3 text-sm text-[#b7b0a6]">{DECK_META.find((d) => d.id === deck)?.line}</p>
-      <div className="rounded-3xl border border-[#524e48] bg-[#3a3733] p-8">
-        <p className="text-[10px] uppercase tracking-widest text-[#b4aee0]">
+      <p className="mb-3 text-sm text-soft">{DECK_META.find((d) => d.id === deck)?.line}</p>
+      <div className="rounded-3xl border border-line bg-white p-8">
+        <p className="text-[10px] text-iris">
           {i % cards.length + 1} / {cards.length}
         </p>
         <p className="mt-2 text-2xl font-light leading-snug">{card.line}</p>
-        <p className="mt-4 text-sm text-[#b7b0a6]">{card.hint}</p>
+        <p className="mt-4 text-sm text-soft">{card.hint}</p>
         <p className="mt-6 font-mono text-3xl">{running ? left : "1:00"}</p>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
         <button
           disabled={running}
           onClick={start}
-          className="rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white disabled:opacity-40"
+          className="rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white disabled:opacity-40"
         >
           Speak
         </button>
@@ -134,7 +133,7 @@ function Speak() {
             setI((n) => n + 1);
             setRunning(false);
           }}
-          className="rounded-full border border-[#524e48] px-5 py-2 text-sm"
+          className="rounded-[10px] border border-edge px-5 py-2 text-sm"
         >
           Next card
         </button>
@@ -152,21 +151,21 @@ function Log() {
 
   return (
     <div>
-      <p className="mb-4 text-sm text-[#b7b0a6]">
-        Minutes finished on this device: {rows.length}. Asking {speechCount(rows, "asking")} ·
+      <p className="mb-4 text-sm text-soft">
+        Minutes finished: {rows.length}. Asking {speechCount(rows, "asking")} ·
         listening {speechCount(rows, "listening")} · boundaries {speechCount(rows, "boundaries")}.
       </p>
       <ul className="space-y-2">
         {rows.slice(0, 20).map((r, i) => (
-          <li key={`${r.t}-${i}`} className="rounded-2xl border border-[#524e48] bg-[#3a3733] px-4 py-3 text-sm">
-            <p className="text-[10px] uppercase tracking-widest text-[#b4aee0]">
+          <li key={`${r.t}-${i}`} className="rounded-2xl border border-line bg-white px-4 py-3 text-sm">
+            <p className="text-[10px] text-iris">
               {r.t.slice(0, 10)} · {r.deck} · {r.seconds}s
             </p>
-            <p className="mt-1 text-[#b7b0a6]">{r.cardId}</p>
+            <p className="mt-1 text-soft">{r.cardId}</p>
           </li>
         ))}
       </ul>
-      {rows.length === 0 && <p className="text-[#b7b0a6]">Finish a minute. It will show here.</p>}
+      {rows.length === 0 && <p className="text-soft">Your finished minutes will show here.</p>}
     </div>
   );
 }

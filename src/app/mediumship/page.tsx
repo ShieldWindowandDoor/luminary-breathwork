@@ -14,21 +14,20 @@ export default function MediumshipPage() {
   const [tab, setTab] = useState<"chapters" | "sitting">("chapters");
 
   return (
-    <StudioShell title="Mediumship training" hero="/house/lum-hero-conversation.jpg">
-      <p className="mb-4 max-w-2xl text-[#eee9e1]">
-        Evidence sitting: names and objects a person can confirm or deny. Then
-        an eight-minute sheet.
+    <StudioShell title="Mediumship" hero="/house/lum-hero-conversation.jpg">
+      <p className="mb-4 max-w-2xl text-ink">
+        Learn how a sitting works, then practice with an eight-minute sheet.
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
         <button
           onClick={() => setTab("chapters")}
-          className={`rounded-full px-4 py-2 text-sm ${tab === "chapters" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+          className={`rounded-[10px] px-4 py-2 text-sm ${tab === "chapters" ? "bg-iris text-white" : "border border-edge bg-white"}`}
         >
           Chapters
         </button>
         <button
           onClick={() => setTab("sitting")}
-          className={`rounded-full px-4 py-2 text-sm ${tab === "sitting" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+          className={`rounded-[10px] px-4 py-2 text-sm ${tab === "sitting" ? "bg-iris text-white" : "border border-edge bg-white"}`}
         >
           Sitting
         </button>
@@ -78,16 +77,16 @@ function Sitting() {
   }, [on, sits]);
 
   const field =
-    "mt-1 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2 text-[#eee9e1]";
+    "mt-1 w-full rounded-xl border border-edge bg-paper px-3 py-2 text-ink";
 
   return (
     <div>
       <HowToPlay
         steps={[
-          "Eight minutes. Empty boxes are honest.",
-          "Fill: name, relationship, object, sensory, one risky specific.",
-          "Write statements in the boxes. Save questions for afterward.",
-          "When the bell of the timer ends, stop. Ordinary aftercare — water, walk.",
+          "Start the eight-minute timer and sit quietly.",
+          "Write down whatever comes to mind: a name, a relationship, an object, a sound or smell.",
+          "Add one specific detail the other person could confirm. Leave a box blank if nothing comes.",
+          "When the time is up, read it to them and ask what fits.",
         ]}
       />
       <p className="mb-4 font-mono text-3xl">
@@ -100,7 +99,7 @@ function Sitting() {
             end.current = Date.now() + 8 * 60 * 1000;
             setLeft(8 * 60);
           }}
-          className="mb-6 rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+          className="mb-6 rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white"
         >
           Begin sitting
         </button>
@@ -123,17 +122,17 @@ function Sitting() {
           <input value={sense} onChange={(e) => setSense(e.target.value)} className={field} />
         </label>
         <label className="text-sm md:col-span-2">
-          One risky specific
+          One specific detail
           <textarea
             value={specific}
             onChange={(e) => setSpecific(e.target.value)}
             rows={3}
             className={field}
-            placeholder="A checkable fact. Leave blank if nothing comes."
+            placeholder="Something they could confirm, like a street name or a job"
           />
         </label>
       </div>
-      <p className="mt-4 text-[#b7b0a6]">Sittings closed on this device: {sits}</p>
+      <p className="mt-4 text-soft">Sittings finished: {sits}</p>
     </div>
   );
 }

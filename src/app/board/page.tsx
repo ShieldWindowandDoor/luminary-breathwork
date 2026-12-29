@@ -27,20 +27,19 @@ export default function BoardPage() {
   }, [rows]);
 
   return (
-    <StudioShell title="House board" hero="/house/lum-hero-house.jpg">
-      <p className="mb-6 max-w-xl text-[#b7b0a6]">
-        Scores people have posted from their own practice. Reaction times under
-        90 ms count as early taps and are left out.
+    <StudioShell title="Scores" hero="/house/lum-hero-house.jpg">
+      <p className="mb-6 max-w-xl text-soft">
+        Best scores people have posted from their own practice.
       </p>
-      {error && <p className="mb-4 text-sm text-[#eee9e1]">{error}</p>}
+      {error && <p className="mb-4 text-sm text-ink">{error}</p>}
       {games.length === 0 && !error && (
-        <p className="text-[#b7b0a6]">Nothing posted yet. Sign in on You, then post.</p>
+        <p className="text-soft">Nobody has posted yet. Sign in on your page and post yours.</p>
       )}
       <div className="grid gap-4 sm:grid-cols-2">
         {games.map((g) => (
-          <div key={g.game} className="rounded-2xl border border-[#524e48] bg-[#3a3733] p-5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#b4aee0]">
-              {gameLabel(g.game)} {g.lower ? "· lower better" : ""}
+          <div key={g.game} className="rounded-2xl border border-line bg-white p-5">
+            <p className="text-sm font-semibold text-iris">
+              {gameLabel(g.game)} {g.lower ? "(lower is better)" : ""}
             </p>
             <ol className="mt-3 space-y-2">
               {g.list.map((row, i) => (

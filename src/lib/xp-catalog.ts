@@ -11,11 +11,11 @@ export const XP_RULES = [
   },
   {
     amount: 10,
-    when: "Finish a live chess game (loss still counts)",
+    when: "Finish a live chess game, even if you lose",
   },
   {
     amount: 25,
-    when: "Pass a knowledge gate (primer, law, psychic, mediumship, Christos, dreams, conversation, sit, attention, or palace)",
+    when: "Pass a chapter quiz in any course",
   },
   {
     amount: 15,
@@ -27,7 +27,7 @@ export const XP_RULES = [
   },
   {
     amount: 12,
-    when: "Beat a yoga hold mark on a pose (30s through 2, 30, 40, 50, and 60 minutes)",
+    when: "Reach a new time mark in a yoga pose",
   },
   {
     amount: 15,
@@ -35,11 +35,11 @@ export const XP_RULES = [
   },
   {
     amount: 10,
-    when: "Post scores to the house board (once per day, 10 XP per score)",
+    when: "Post scores to the scoreboard (once a day, 10 XP per score)",
   },
   {
     amount: 8,
-    when: "Practice a room (once per room per day)",
+    when: "Practice in a room (once per room per day)",
   },
 ] as const;
 

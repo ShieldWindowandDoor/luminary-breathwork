@@ -7,28 +7,28 @@ import { grantXp } from "@/lib/xp";
 import { dailyPracticeSource } from "@/lib/xp-catalog";
 
 const pill =
-  "rounded-full border border-[#524e48] px-3 py-1.5 text-sm hover:border-[#6d675f]";
-const pillOn = "rounded-full bg-[#8b85d1] px-3 py-1.5 text-sm font-semibold text-white";
+  "rounded-[10px] border border-edge px-3 py-1.5 text-sm hover:border-ink";
+const pillOn = "rounded-[10px] bg-iris px-3 py-1.5 text-sm font-semibold text-white";
 const btn =
-  "rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:bg-[#7a74c4]";
+  "rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white hover:bg-iris-deep";
 const ghost =
-  "rounded-full border border-[#524e48] bg-[#3a3733] px-5 py-2 text-sm text-[#eee9e1] hover:border-[#6d675f]";
+  "rounded-[10px] border border-edge bg-white px-5 py-2 text-sm text-ink hover:border-ink";
 
 type Mode = "zener" | "boxes" | "impressions";
 
 const HELP: Record<Mode, string[]> = {
   zener: [
-    "Pick one of the five marks. That locks your guess.",
-    "The computer then draws a mark. 1 in 5 is chance.",
-    "Your hit rate is compared to that. A few hits in a row is normal luck.",
+    "Pick one of the five symbols.",
+    "The computer then draws a card at random and shows you what it was.",
+    "Luck alone gets one in five. Do at least 25 before you read much into your score.",
   ],
   boxes: [
-    "Tap one of the four boxes. That locks your guess.",
-    "Then the box that had the mark lights up. Chance is 1 in 4.",
+    "Tap the box you think is hiding the mark.",
+    "The right box lights up. Luck alone gets one in four.",
   ],
   impressions: [
-    "Press Seal a target. Write whatever you get — color, shape, place.",
-    "Then press Open target and compare. Nothing is scored.",
+    "The computer picks a scene and keeps it hidden. Write down any colors, shapes or places that come to mind.",
+    "Then reveal the scene and compare.",
   ],
 };
 
@@ -36,7 +36,7 @@ function chanceLine(hits: number, trials: number, p: number) {
   if (!trials) return "Make your first guess.";
   const expected = trials * p;
   const rate = (hits / trials) * 100;
-  return `${hits} / ${trials} (${rate.toFixed(0)}%). Chance would be about ${expected.toFixed(1)}.`;
+  return `${hits} / ${trials} (${rate.toFixed(0)}%). Luck would get about ${expected.toFixed(1)}.`;
 }
 
 export default function EspApp() {
@@ -44,9 +44,8 @@ export default function EspApp() {
 
   return (
     <div>
-      <p className="mb-5 max-w-xl text-[#b7b0a6]">
-        A computer is useful here because it can hide the target until you lock
-        a guess. Your score is shown beside what luck alone would get.
+      <p className="mb-5 max-w-xl text-soft">
+        Guess what the computer is hiding. Your score is shown next to what luck alone would get.
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
         <button className={mode === "zener" ? pillOn : pill} onClick={() => setMode("zener")}>
@@ -81,8 +80,8 @@ function ZenerDrill() {
     setHits((h) => h + (ok ? 1 : 0));
     setLast(
       ok
-        ? `Hit. It was ${id}.`
-        : `Miss. You said ${id}; it was ${target}.`
+        ? `You got it: ${id}.`
+        : `It was ${target}. You picked ${id}.`
     );
     setTrial((t) => t + 1);
     void grantXp(dailyPracticeSource("esp"), 8);
@@ -90,23 +89,23 @@ function ZenerDrill() {
 
   return (
     <div>
-      <p className="mb-3 text-sm text-[#b7b0a6]">
-        Five marks. Chance is 1 in 5. Lock a guess; the card is drawn after.
+      <p className="mb-3 text-sm text-soft">
+        Which card comes next?
       </p>
       <div className="mb-4 grid grid-cols-5 gap-2">
         {ZENER.map((z) => (
           <button
             key={z.id}
             onClick={() => guess(z.id)}
-            className="aspect-square rounded-2xl border border-[#524e48] bg-[#3a3733] text-3xl hover:border-[#8b85d1]"
+            className="aspect-square rounded-2xl border border-line bg-white text-3xl hover:border-iris"
             aria-label={z.id}
           >
             {z.mark}
           </button>
         ))}
       </div>
-      <p className="text-[#b4aee0]">{chanceLine(hits, trial, 0.2)}</p>
-      {last && <p className="mt-2 text-[#eee9e1]">{last}</p>}
+      <p className="text-iris">{chanceLine(hits, trial, 0.2)}</p>
+      {last && <p className="mt-2 text-ink">{last}</p>}
     </div>
   );
 }
@@ -130,8 +129,8 @@ function BoxesDrill() {
 
   return (
     <div>
-      <p className="mb-3 text-sm text-[#b7b0a6]">
-        One of four holds the mark. Chance is 1 in 4.
+      <p className="mb-3 text-sm text-soft">
+        One of these boxes is hiding the mark.
       </p>
       <div className="grid max-w-md grid-cols-2 gap-3">
         {[0, 1, 2, 3].map((i) => (
@@ -140,15 +139,15 @@ function BoxesDrill() {
             onClick={() => flash == null && pick(i)}
             className={`h-28 rounded-2xl border text-xl ${
               flash === i
-                ? "border-[#8b85d1] bg-[#8b85d1] text-white"
-                : "border-[#524e48] bg-[#3a3733]"
+                ? "border-iris bg-iris text-white"
+                : "border-line bg-white"
             }`}
           >
             {flash === i ? "Here" : i + 1}
           </button>
         ))}
       </div>
-      <p className="mt-4 text-[#b4aee0]">{chanceLine(hits, trial, 0.25)}</p>
+      <p className="mt-4 text-iris">{chanceLine(hits, trial, 0.25)}</p>
     </div>
   );
 }
@@ -166,13 +165,12 @@ function ImpressionsDrill() {
 
   return (
     <div>
-      <p className="mb-3 text-sm text-[#b7b0a6]">
-        Write what you get — color, shape, place — then open the target and
-        compare. The computer picks when you press Seal.
+      <p className="mb-3 text-sm text-soft">
+        Describe a hidden scene, then see how close you were.
       </p>
       {!scene && (
         <button className={btn} onClick={seal}>
-          Seal a target
+          Hide a scene
         </button>
       )}
       {scene && !open && (
@@ -180,22 +178,22 @@ function ImpressionsDrill() {
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            className="min-h-32 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] p-3"
-            placeholder="Impressions…"
+            className="min-h-32 w-full rounded-xl border border-edge bg-paper p-3"
+            placeholder="Colors, shapes, places"
           />
           <button className={`${btn} mt-3`} onClick={() => setOpen(true)}>
-            Open target
+            Reveal the scene
           </button>
         </>
       )}
       {open && (
-        <div className="rounded-2xl border border-[#524e48] bg-[#3a3733] p-5">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#b4aee0]">
-            Target
+        <div className="rounded-2xl border border-line bg-white p-5">
+          <p className="text-sm font-semibold text-iris">
+            The scene
           </p>
           <p className="mt-2 text-lg">{scene}</p>
           {notes && (
-            <p className="mt-4 text-sm text-[#b7b0a6]">You wrote: {notes}</p>
+            <p className="mt-4 text-sm text-soft">You wrote: {notes}</p>
           )}
           <button className={`${ghost} mt-4`} onClick={seal}>
             Next

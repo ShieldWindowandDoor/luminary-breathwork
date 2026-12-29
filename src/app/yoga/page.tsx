@@ -29,20 +29,20 @@ export default function YogaPage() {
 
   return (
     <StudioShell title="Yoga" hero="/house/lum-hero-yoga.jpg">
-      <p className="mb-4 max-w-xl text-[#b7b0a6]">
+      <p className="mb-4 max-w-xl text-soft">
         Choose a pose by what it helps, such as stress, hamstrings or hips, then
         time your longest hold. Stop if anything hurts.
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
         <button
           onClick={() => setTab("holds")}
-          className={`rounded-full px-4 py-2 text-sm ${tab === "holds" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+          className={`rounded-[10px] px-4 py-2 text-sm ${tab === "holds" ? "bg-iris text-white" : "border border-edge bg-white"}`}
         >
           Max holds
         </button>
         <button
           onClick={() => setTab("sequence")}
-          className={`rounded-full px-4 py-2 text-sm ${tab === "sequence" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+          className={`rounded-[10px] px-4 py-2 text-sm ${tab === "sequence" ? "bg-iris text-white" : "border border-edge bg-white"}`}
         >
           Sequence
         </button>
@@ -121,10 +121,10 @@ function MaxHolds() {
     <div>
       <HowToPlay
         steps={[
-          "Pick a grouping, then a shape. Press Hold. The clock counts up.",
-          "When you come down, press Stop. Five seconds or more is a record.",
-          "A new personal best is saved on this device. Marks at 30s, then 1, 2, 3, 5, 20, 30, 40, 50, and 60 minutes write XP.",
-          "Stop if anything hurts. You earn badges at the long marks.",
+          "Choose a pose, get into it, and press Hold.",
+          "Press Stop when you come out. Holds of five seconds or more are saved.",
+          "You earn XP and badges as your holds get longer.",
+          "Come out of the pose if anything hurts.",
         ]}
       />
       <div className="mb-4 flex flex-wrap gap-2">
@@ -135,11 +135,11 @@ function MaxHolds() {
             setElapsed(0);
             setNote("");
           }}
-          className={`rounded-full px-3 py-1.5 text-xs ${
-            groupId === "all" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"
+          className={`rounded-[10px] px-3 py-1.5 text-xs ${
+            groupId === "all" ? "bg-iris text-white" : "border border-edge bg-white"
           }`}
         >
-          All shapes
+          All poses
         </button>
         {YOGA_GROUPS.map((g) => (
           <button
@@ -152,17 +152,16 @@ function MaxHolds() {
               setElapsed(0);
               setNote("");
             }}
-            className={`rounded-full px-3 py-1.5 text-xs ${
-              groupId === g.id ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"
+            className={`rounded-[10px] px-3 py-1.5 text-xs ${
+              groupId === g.id ? "bg-iris text-white" : "border border-edge bg-white"
             }`}
           >
-            {g.kind === "muscle" ? "Muscle · " : "For · "}
             {g.name}
           </button>
         ))}
       </div>
       {groupId !== "all" && (
-        <p className="mb-4 text-sm text-[#b7b0a6]">
+        <p className="mb-4 text-sm text-soft">
           {YOGA_GROUPS.find((g) => g.id === groupId)?.line}
         </p>
       )}
@@ -179,29 +178,28 @@ function MaxHolds() {
               }}
               className={`w-full rounded-2xl border px-3 py-3 text-left text-sm ${
                 p.id === pose.id
-                  ? "border-[#8b85d1] bg-[#8b85d1] text-white"
-                  : "border-[#524e48] bg-[#3a3733]"
+                  ? "border-iris bg-iris text-white"
+                  : "border-line bg-white"
               }`}
             >
               <div>{p.name}</div>
               <div className="text-[11px] italic opacity-80">{p.sanskrit}</div>
-              <span className="text-[10px] uppercase tracking-widest opacity-80">
-                max {holds[p.id] ? formatHold(holds[p.id]) : "—"}
+              <span className="text-[10px] opacity-80">
+                {holds[p.id] ? `best ${formatHold(holds[p.id])}` : "no hold yet"}
               </span>
             </button>
           ))}
         </aside>
-        <section className="rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b4aee0]">
+        <section className="rounded-3xl border border-line bg-white p-6">
+          <p className="text-sm font-semibold text-iris">
             {poseLabel(pose)}
           </p>
-          <p className="mt-2 text-[#b7b0a6]">{pose.cue}</p>
+          <p className="mt-2 text-soft">{pose.cue}</p>
           <p className="mt-6 font-mono text-6xl tracking-widest">
             {formatHold(on ? elapsed : elapsed || 0)}
           </p>
-          <p className="mt-2 text-sm text-[#b7b0a6]">
-            Best on this device: {max ? formatHold(max) : "none yet"}. Longest
-            any shape: {longestHold(holds) ? formatHold(longestHold(holds)) : "—"}.
+          <p className="mt-2 text-sm text-soft">
+            Your best: {max ? formatHold(max) : "none yet"}. Longest in any pose: {longestHold(holds) ? formatHold(longestHold(holds)) : "none yet"}.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             {!on ? (
@@ -213,27 +211,27 @@ function MaxHolds() {
                   setNote("");
                   setFresh([]);
                 }}
-                className="rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+                className="rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white"
               >
                 Hold
               </button>
             ) : (
               <button
                 onClick={() => void stop()}
-                className="rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+                className="rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white"
               >
                 Stop
               </button>
             )}
           </div>
-          {note && <p className="mt-4 text-[#eee9e1]">{note}</p>}
+          {note && <p className="mt-4 text-ink">{note}</p>}
           {fresh.length > 0 && (
-            <p className="mt-2 text-[#b4aee0]">Badge: {fresh.join(", ")}</p>
+            <p className="mt-2 text-iris">Badge: {fresh.join(", ")}</p>
           )}
         </section>
       </div>
       <div className="mt-8">
-        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#b4aee0]">
+        <p className="text-sm font-semibold text-iris">
           Badges
         </p>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -243,12 +241,12 @@ function MaxHolds() {
               <li
                 key={b.id}
                 className={`rounded-2xl border px-4 py-3 text-sm ${
-                  got ? "border-[#8b85d1] bg-[#8b85d1]/20" : "border-[#524e48] opacity-60"
+                  got ? "border-iris bg-iris-soft" : "border-line opacity-60"
                 }`}
               >
                 <div className="font-medium">{b.name}</div>
-                <p className="text-[#b7b0a6]">{b.line}</p>
-                <p className="mt-1 text-[10px] uppercase tracking-widest text-[#b4aee0]">
+                <p className="text-soft">{b.line}</p>
+                <p className="mt-1 text-[10px] text-iris">
                   {got ? "earned" : `${b.xp} XP when earned`}
                 </p>
               </li>
@@ -296,9 +294,9 @@ function Sequence() {
     <div>
       <HowToPlay
         steps={[
-          "Pick a sequence. Press Begin. Each shape has a countdown.",
-          "Read the cue, then look away from the screen.",
-          "Skip any pose that feels wrong today. The last hold is rest.",
+          "Choose a sequence and press Begin. Each pose has its own countdown.",
+          "Read the instruction, then look away from the screen and hold the pose.",
+          "Skip any pose that feels wrong today.",
         ]}
       />
       <div className="mb-6 flex flex-wrap gap-2">
@@ -312,22 +310,22 @@ function Sequence() {
               setLeft(s.steps[0].seconds);
               setOn(false);
             }}
-            className={`rounded-full px-4 py-2 text-sm ${
-              seqId === s.id ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"
+            className={`rounded-[10px] px-4 py-2 text-sm ${
+              seqId === s.id ? "bg-iris text-white" : "border border-edge bg-white"
             }`}
           >
             {s.name}
           </button>
         ))}
       </div>
-      <p className="mb-4 max-w-lg text-sm text-[#b7b0a6]">{seq.line}</p>
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b4aee0]">
+      <p className="mb-4 max-w-lg text-sm text-soft">{seq.line}</p>
+      <p className="text-sm font-semibold text-iris">
         {i + 1} / {seq.steps.length}
       </p>
       <h2 className="mt-2 text-3xl font-medium">
         {done ? "Sequence complete" : poseLabel(pose)}
       </h2>
-      <p className="mt-2 max-w-lg text-[#b7b0a6]">{pose.cue}</p>
+      <p className="mt-2 max-w-lg text-soft">{pose.cue}</p>
       <p className="mt-6 font-mono text-5xl tracking-widest">{on ? left : pose.seconds}</p>
       <div className="mt-6 flex flex-wrap gap-2">
         {!on && (
@@ -337,7 +335,7 @@ function Sequence() {
               setLeft(seq.steps[0].seconds);
               setOn(true);
             }}
-            className="rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+            className="rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white"
           >
             Begin
           </button>
@@ -355,13 +353,13 @@ function Sequence() {
                   void grantXp(dailyPracticeSource("yoga"), 8);
                 }
               }}
-              className="rounded-full border border-[#524e48] px-5 py-2 text-sm"
+              className="rounded-[10px] border border-edge px-5 py-2 text-sm"
             >
               Skip
             </button>
             <button
               onClick={() => setOn(false)}
-              className="rounded-full border border-[#524e48] px-5 py-2 text-sm"
+              className="rounded-[10px] border border-edge px-5 py-2 text-sm"
             >
               Pause
             </button>

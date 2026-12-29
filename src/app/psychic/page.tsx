@@ -16,21 +16,21 @@ export default function PsychicPage() {
   const [tab, setTab] = useState<"chapters" | "skills">("chapters");
 
   return (
-    <StudioShell title="Psychic training" hero="/house/lum-hero-esp.jpg">
-      <p className="mb-4 max-w-2xl text-[#eee9e1]">
+    <StudioShell title="Psychic" hero="/house/lum-hero-esp.jpg">
+      <p className="mb-4 max-w-2xl text-ink">
         The history, the methods and the odds, with exercises you can do at
         home. Then test yourself against chance.
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
         <button
           onClick={() => setTab("chapters")}
-          className={`rounded-full px-4 py-2 text-sm ${tab === "chapters" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+          className={`rounded-[10px] px-4 py-2 text-sm ${tab === "chapters" ? "bg-iris text-white" : "border border-edge bg-white"}`}
         >
           Chapters
         </button>
         <button
           onClick={() => setTab("skills")}
-          className={`rounded-full px-4 py-2 text-sm ${tab === "skills" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+          className={`rounded-[10px] px-4 py-2 text-sm ${tab === "skills" ? "bg-iris text-white" : "border border-edge bg-white"}`}
         >
           Guessing drill
         </button>
@@ -62,14 +62,14 @@ function Skills() {
     <div>
       <HowToPlay
         steps={[
-          "Choose color, shape or digit.",
-          "Tap the first one that comes to mind. The computer then draws at random and shows you.",
-          "Luck gets 1 in 6 colors, 1 in 5 shapes and 1 in 10 digits.",
+          "Choose color, shape or digit, then tap the first one that comes to mind.",
+          "The computer picks at random after you do and shows you its choice.",
+          "Luck alone gets 1 in 6 colors, 1 in 5 shapes and 1 in 10 digits.",
         ]}
       />
       <div className="mb-4 flex gap-2">
         <button
-          className={`rounded-full px-4 py-2 text-sm ${mode === "color" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+          className={`rounded-[10px] px-4 py-2 text-sm ${mode === "color" ? "bg-iris text-white" : "border border-edge bg-white"}`}
           onClick={() => {
             setMode("color");
             setLocked(false);
@@ -80,7 +80,7 @@ function Skills() {
           Hidden color
         </button>
         <button
-          className={`rounded-full px-4 py-2 text-sm ${mode === "shape" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+          className={`rounded-[10px] px-4 py-2 text-sm ${mode === "shape" ? "bg-iris text-white" : "border border-edge bg-white"}`}
           onClick={() => {
             setMode("shape");
             setLocked(false);
@@ -91,7 +91,7 @@ function Skills() {
           Hidden shape
         </button>
         <button
-          className={`rounded-full px-4 py-2 text-sm ${mode === "number" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+          className={`rounded-[10px] px-4 py-2 text-sm ${mode === "number" ? "bg-iris text-white" : "border border-edge bg-white"}`}
           onClick={() => {
             setMode("number");
             setLocked(false);
@@ -102,9 +102,10 @@ function Skills() {
           Hidden digit
         </button>
       </div>
-      <p className="mb-4 text-sm text-[#b7b0a6]">
-        {n ? `${hits} / ${n} hits.` : "Make your first guess."} Luck alone would average{" "}
-        {n ? expected.toFixed(1) : "—"}.
+      <p className="mb-4 text-sm text-soft">
+        {n
+          ? `${hits} right out of ${n}. Luck alone would average ${expected.toFixed(1)}.`
+          : "Make your first guess."}
       </p>
       {!locked ? (
         <div className="flex flex-wrap gap-2">
@@ -122,18 +123,18 @@ function Skills() {
                 setExpected((e) => e + 1 / pool.length);
                 void grantXp(dailyPracticeSource("psychic"), 8);
               }}
-              className="rounded-full border border-[#524e48] px-4 py-2 capitalize hover:border-[#8b85d1]"
+              className="rounded-[10px] border border-edge px-4 py-2 capitalize hover:border-iris"
             >
               {x}
             </button>
           ))}
         </div>
       ) : (
-        <div className="rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
+        <div className="rounded-3xl border border-line bg-white p-6">
           <p>
-            You said <span className="capitalize">{guess}</span>. Target was{" "}
+            You said <span className="capitalize">{guess}</span>. It was{" "}
             <span className="capitalize">{target}</span>.{" "}
-            {guess === target ? "Hit." : "Miss."}
+            {guess === target ? "You got it." : "Not this time."}
           </p>
           <button
             onClick={() => {
@@ -141,7 +142,7 @@ function Skills() {
               setGuess("");
               setTarget("");
             }}
-            className="mt-4 rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+            className="mt-4 rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white"
           >
             Next
           </button>

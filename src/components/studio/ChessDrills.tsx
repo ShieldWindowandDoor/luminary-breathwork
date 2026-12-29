@@ -14,18 +14,18 @@ import { dailyPracticeSource } from "@/lib/xp-catalog";
 const ROUND = 60;
 
 const PATH: { id: DrillId | "blindplay"; label: string; why: string }[] = [
-  { id: "color", label: "1. Color", why: "Name light or dark from memory." },
-  { id: "find", label: "2. Hear a square", why: "The square is spoken. You tap it. Coordinates become places." },
-  { id: "home", label: "3. Home pieces", why: "Who lives on a1, e1, d8 — from memory." },
-  { id: "knight", label: "4. Knight", why: "Tap every landing from a square. Empty board, full L." },
-  { id: "bishop", label: "5. Bishop", why: "Follow the full diagonals." },
-  { id: "rook", label: "6. Rook", why: "Files and ranks as rays." },
-  { id: "queen", label: "7. Queen", why: "Bishop plus rook in one picture." },
-  { id: "king", label: "8. King", why: "The one-step halo." },
-  { id: "pawn", label: "9. Pawn", why: "Only the capture squares. White and black face different ways." },
-  { id: "recall", label: "10. Flash list", why: "Hold four squares after they vanish." },
-  { id: "rebuild", label: "11. Hear a game", why: "Moves are spoken. You name what is left on a square." },
-  { id: "blindplay", label: "12. Play blind", why: "Computer game with the pieces gone. Speak or type. This is the point." },
+  { id: "color", label: "1. Color", why: "Is this square light or dark?" },
+  { id: "find", label: "2. Hear a square", why: "You hear a square. Tap it on the board." },
+  { id: "home", label: "3. Home pieces", why: "Which piece starts on this square?" },
+  { id: "knight", label: "4. Knight", why: "Tap every square the knight can jump to." },
+  { id: "bishop", label: "5. Bishop", why: "Tap every square on the bishop’s diagonals." },
+  { id: "rook", label: "6. Rook", why: "Tap every square in the rook’s row and column." },
+  { id: "queen", label: "7. Queen", why: "Tap every square the queen can reach." },
+  { id: "king", label: "8. King", why: "Tap every square next to the king." },
+  { id: "pawn", label: "9. Pawn", why: "Tap the squares the pawn can capture on." },
+  { id: "recall", label: "10. Flash list", why: "Four squares show, then hide. Type them back." },
+  { id: "rebuild", label: "11. Hear a game", why: "Listen to the moves, then say what is on a square." },
+  { id: "blindplay", label: "12. Play blind", why: "Play the computer with the pieces hidden. Speak or type your moves." },
 ];
 
 const TAP: DrillId[] = ["knight", "bishop", "rook", "queen", "king"];
@@ -40,8 +40,8 @@ export default function ChessDrills() {
   const [left, setLeft] = useState(ROUND);
   const [running, setRunning] = useState(false);
   const [score, setScore] = useState(0);
-  const [bests, setBests] = useState(loadBests);
-  const [sq, setSq] = useState(randomSquare);
+  const [bests, setBests] = useState<ReturnType<typeof loadBests> | null>(null);
+  const [sq, setSq] = useState("d4");
   const [homeSq, setHomeSq] = useState("e1");
   const [origin, setOrigin] = useState("d4");
   const [pawnColor, setPawnColor] = useState<"w" | "b">("w");
@@ -52,6 +52,7 @@ export default function ChessDrills() {
 
   useEffect(() => {
     setBests(loadBests());
+    setSq(randomSquare());
   }, []);
 
   useEffect(() => {
@@ -60,7 +61,7 @@ export default function ChessDrills() {
       setRunning(false);
       if (mode !== "blindplay") setBests(saveBest(mode, score));
       void grantXp(dailyPracticeSource("chess"), 8);
-      setMsg(`Time. ${score} this round.`);
+      setMsg(`Time’s up. You got ${score}.`);
       return;
     }
     const t = window.setTimeout(() => setLeft((n) => n - 1), 1000);
@@ -79,7 +80,7 @@ export default function ChessDrills() {
 
   const hit = (right: boolean, text: string) => {
     if (!running && mode !== "rebuild") {
-      setMsg("Start the clock first.");
+      setMsg("Press Start first.");
       return;
     }
     if (right) setScore((n) => n + 1);
@@ -92,9 +93,9 @@ export default function ChessDrills() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
+      <div className="rounded-3xl border border-line bg-white p-6">
         <h2 className="text-2xl font-medium tracking-tight">Learn to play without seeing the board</h2>
-        <p className="mt-3 text-[#b7b0a6]">
+        <p className="mt-3 text-soft">
           Start with the color of a square and work through the steps. The last one is a full game with the pieces hidden.
         </p>
       </div>
@@ -113,43 +114,43 @@ export default function ChessDrills() {
               setPawnColor(Math.random() < 0.5 ? "w" : "b");
               setOrigin(step.id === "pawn" ? randomPawnSq(Math.random() < 0.5 ? "w" : "b") : randomSquare());
             }}
-            className={`rounded-full px-3 py-1.5 text-sm ${
-              mode === step.id ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"
+            className={`rounded-[10px] px-3 py-1.5 text-sm ${
+              mode === step.id ? "bg-iris text-white" : "border border-edge bg-white"
             }`}
           >
             {step.label}
             {step.id !== "blindplay" ? (
-              <span className="ml-1 text-xs opacity-70">{bests[step.id]}</span>
+              <span className="ml-1 text-xs opacity-70">{bests?.[step.id] || ""}</span>
             ) : null}
           </button>
         ))}
       </div>
 
-      <p className="text-[#b7b0a6]">{PATH.find((s) => s.id === mode)?.why}</p>
+      <p className="text-soft">{PATH.find((s) => s.id === mode)?.why}</p>
       <HowToPlay
         steps={[
-          PATH.find((s) => s.id === mode)?.why || "",
-          "Start the 60s clock on timed steps. How to play is this list.",
-          "The last step is a real game with the pieces gone.",
-        ].filter(Boolean)}
+          "Most steps are one-minute rounds. Press Start and answer as many as you can.",
+          "Work through the steps in order. Each one builds the picture you need for the next.",
+          "The last step is a full game with the pieces hidden.",
+        ]}
       />
 
       {timed && (
         <div className="flex flex-wrap items-center gap-3">
-          <p className="text-lg text-[#eee9e1]">
-            {left}s · this round {score} · best {bests[mode]}
+          <p className="text-lg text-ink">
+            {left} seconds · score {score} · best {bests?.[mode] ?? 0}
           </p>
           <button
             onClick={begin}
-            className="rounded-full bg-[#8b85d1] px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+            className="rounded-[10px] bg-iris px-4 py-2 text-sm font-semibold text-white"
           >
-            Start 60s
+            Start
           </button>
         </div>
       )}
 
       {mode === "color" && (
-        <div className="rounded-3xl border border-[#524e48] bg-[#3a3733] p-8 text-center">
+        <div className="rounded-3xl border border-line bg-white p-8 text-center">
           <p className="text-6xl font-light tracking-widest">{sq}</p>
           <div className="mt-6 flex justify-center gap-3">
             <button
@@ -158,7 +159,7 @@ export default function ChessDrills() {
                 hit(right, right ? `${sq} yes.` : `${sq} is ${isLight(sq) ? "light" : "dark"}.`);
                 setSq(randomSquare());
               }}
-              className="rounded-full bg-[#eee9e1] px-6 py-2 text-[#2c2a27]"
+              className="rounded-[10px] bg-ink px-6 py-2 text-white"
             >
               Light
             </button>
@@ -168,7 +169,7 @@ export default function ChessDrills() {
                 hit(right, right ? `${sq} yes.` : `${sq} is ${isLight(sq) ? "light" : "dark"}.`);
                 setSq(randomSquare());
               }}
-              className="rounded-full border border-[#524e48] px-6 py-2"
+              className="rounded-[10px] border border-edge px-6 py-2"
             >
               Dark
             </button>
@@ -177,7 +178,7 @@ export default function ChessDrills() {
       )}
 
       {mode === "home" && (
-        <div className="rounded-3xl border border-[#524e48] bg-[#3a3733] p-8 text-center">
+        <div className="rounded-3xl border border-line bg-white p-8 text-center">
           <p className="text-6xl font-light tracking-widest">{homeSq}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
             {[...new Set(Object.values(START))].map((label) => (
@@ -189,7 +190,7 @@ export default function ChessDrills() {
                   const keys = Object.keys(START);
                   setHomeSq(keys[Math.floor(Math.random() * keys.length)]);
                 }}
-                className="rounded-full border border-[#524e48] px-3 py-2 text-sm hover:border-[#8b85d1]"
+                className="rounded-[10px] border border-edge px-3 py-2 text-sm hover:border-iris"
               >
                 {label}
               </button>
@@ -203,9 +204,9 @@ export default function ChessDrills() {
           key={`${tapKind}-${origin}-${score}`}
           origin={origin}
           want={pieceFrom(tapKind, origin)}
-          prompt={`Tap every square a ${tapKind} attacks from ${origin}. Origin is gold. Empty board.`}
+          prompt={`Tap every square a ${tapKind} attacks from ${origin}. The piece is on the gold square.`}
           onDone={(ok, want) => {
-            hit(ok, ok ? "Clean." : `From ${origin}: ${want.join(" ")}`);
+            hit(ok, ok ? "All correct." : `From ${origin}: ${want.join(" ")}`);
             setOrigin(randomSquare());
           }}
         />
@@ -216,9 +217,9 @@ export default function ChessDrills() {
           key={`pawn-${pawnColor}-${origin}-${score}`}
           origin={origin}
           want={pawnFrom(origin, pawnColor)}
-          prompt={`Tap the capture squares of a ${pawnColor === "w" ? "white" : "black"} pawn on ${origin}. Captures only. The board is empty.`}
+          prompt={`Tap the capture squares of a ${pawnColor === "w" ? "white" : "black"} pawn on ${origin}. The pawn is on the gold square.`}
           onDone={(ok, want) => {
-            hit(ok, ok ? "Clean." : `Captures from ${origin}: ${want.join(" ") || "none"}`);
+            hit(ok, ok ? "All correct." : `Captures from ${origin}: ${want.join(" ") || "none"}`);
             const next = Math.random() < 0.5 ? "w" : "b";
             setPawnColor(next);
             setOrigin(randomPawnSq(next));
@@ -227,14 +228,14 @@ export default function ChessDrills() {
       )}
 
       {mode === "recall" && (
-        <div className="rounded-3xl border border-[#524e48] bg-[#3a3733] p-8">
+        <div className="rounded-3xl border border-line bg-white p-8">
           <p className="mb-4 font-mono text-2xl tracking-widest">
             {hidden ? "····" : seen.join("  ") || "—"}
           </p>
           <button
             onClick={() => {
               if (!running) {
-                setMsg("Start the clock first.");
+                setMsg("Press Start first.");
                 return;
               }
               const list = [randomSquare(), randomSquare(), randomSquare(), randomSquare()];
@@ -243,7 +244,7 @@ export default function ChessDrills() {
               setPick("");
               window.setTimeout(() => setHidden(true), 2500);
             }}
-            className="rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+            className="rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white"
           >
             Flash four
           </button>
@@ -252,7 +253,7 @@ export default function ChessDrills() {
               <input
                 value={pick}
                 onChange={(e) => setPick(e.target.value)}
-                className="min-w-64 flex-1 rounded-full border border-[#524e48] bg-[#2c2a27] px-4 py-2"
+                className="min-w-64 flex-1 rounded-[10px] border border-edge bg-paper px-4 py-2"
                 placeholder="e4 d5 a1 h8"
               />
               <button
@@ -263,9 +264,9 @@ export default function ChessDrills() {
                     .map((s) => s.trim())
                     .filter((s) => /^[a-h][1-8]$/.test(s));
                   const n = seen.filter((s, i) => got[i] === s).length;
-                  hit(n === 4, `${n}/4 — ${seen.join(" ")}`);
+                  hit(n === 4, `${n} of 4. They were ${seen.join(" ")}.`);
                 }}
-                className="rounded-full border border-[#524e48] px-5 py-2"
+                className="rounded-[10px] border border-edge px-5 py-2"
               >
                 Check
               </button>
@@ -291,7 +292,7 @@ export default function ChessDrills() {
       )}
       {mode === "blindplay" && <ComputerGame startBlind />}
 
-      {msg && mode !== "find" && <p className="text-lg text-[#eee9e1]">{msg}</p>}
+      {msg && mode !== "find" && <p className="text-lg text-ink">{msg}</p>}
     </div>
   );
 }

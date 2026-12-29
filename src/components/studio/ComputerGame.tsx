@@ -330,7 +330,7 @@ export default function ComputerGame({ startBlind = false }: { startBlind?: bool
               tryUserMove(t);
             });
           }}
-          className={`rounded-full px-4 py-2 text-sm font-semibold ${listenOn ? "bg-[#eee9e1] text-[#2c2a27]" : "bg-[#8b85d1] text-white"}`}
+          className={`rounded-[10px] px-4 py-2 text-sm font-semibold ${listenOn ? "bg-ink text-white" : "bg-iris text-white"}`}
         >
           {listenOn ? "Listening" : "Speak your move"}
         </button>
@@ -340,12 +340,12 @@ export default function ComputerGame({ startBlind = false }: { startBlind?: bool
           onKeyDown={(e) => {
             if (e.key === "Enter") tryUserMove(typed);
           }}
-          className="min-w-40 flex-1 rounded-full border border-[#524e48] bg-[#2c2a27] px-4 py-2 text-sm"
+          className="min-w-40 flex-1 rounded-[10px] border border-edge bg-paper px-4 py-2 text-sm"
           placeholder="Or type: Nf3 / e2e4"
         />
         <button
           onClick={() => tryUserMove(typed)}
-          className="rounded-full border border-[#524e48] px-4 py-2 text-sm hover:border-[#8b85d1]"
+          className="rounded-[10px] border border-edge px-4 py-2 text-sm hover:border-iris"
         >
           Play
         </button>
@@ -387,7 +387,7 @@ export default function ComputerGame({ startBlind = false }: { startBlind?: bool
               setThemeId(id);
               saveTheme(id);
             }}
-            className="mt-1 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-edge bg-paper px-3 py-2"
           >
             {BOARD_THEMES.map((t) => (
               <option key={t.id} value={t.id}>
@@ -401,7 +401,7 @@ export default function ComputerGame({ startBlind = false }: { startBlind?: bool
           <select
             value={color}
             onChange={(e) => setColor(e.target.value as "w" | "b")}
-            className="mt-1 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-edge bg-paper px-3 py-2"
           >
             <option value="w">White</option>
             <option value="b">Black</option>
@@ -412,7 +412,7 @@ export default function ComputerGame({ startBlind = false }: { startBlind?: bool
           <select
             value={level}
             onChange={(e) => setLevel(e.target.value as LevelId)}
-            className="mt-1 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-edge bg-paper px-3 py-2"
           >
             {LEVELS.map((l) => (
               <option key={l.id} value={l.id}>
@@ -426,7 +426,7 @@ export default function ComputerGame({ startBlind = false }: { startBlind?: bool
           <select
             value={opening}
             onChange={(e) => setOpening(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-edge bg-paper px-3 py-2"
           >
             {OPENINGS.map((o) => (
               <option key={o.id} value={o.id}>
@@ -438,12 +438,12 @@ export default function ComputerGame({ startBlind = false }: { startBlind?: bool
         <button
           onClick={start}
           disabled={!ready}
-          className="rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white disabled:opacity-40"
+          className="rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white disabled:opacity-40"
         >
           New game
         </button>
-        <p className="text-[#eee9e1]">{status}</p>
-        <p className="font-mono text-xs leading-relaxed text-[#b7b0a6]">
+        <p className="text-ink">{status}</p>
+        <p className="font-mono text-xs leading-relaxed text-soft">
           {gameRef.current.history().join(" ") || "—"}
         </p>
       </div>

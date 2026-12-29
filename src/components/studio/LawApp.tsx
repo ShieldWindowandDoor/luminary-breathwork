@@ -15,10 +15,10 @@ import {
 import { grantXp } from "@/lib/xp";
 
 const dusk = {
-  card: "rounded-3xl border border-[#524e48] bg-[#3a3733] p-6",
-  mute: "text-[#b7b0a6]",
-  pill: "rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white",
-  ghost: "rounded-full border border-[#524e48] px-5 py-2 text-sm hover:border-[#6d675f]",
+  card: "rounded-3xl border border-line bg-white p-6",
+  mute: "text-soft",
+  pill: "rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white",
+  ghost: "rounded-[10px] border border-edge px-5 py-2 text-sm hover:border-ink",
 };
 
 export default function LawApp({
@@ -68,11 +68,11 @@ export default function LawApp({
                 href={open ? `/law/${b.id}` : "/law/foundations"}
                 className={`block rounded-2xl border p-5 ${
                   open
-                    ? "border-[#524e48] bg-[#3a3733] hover:border-[#6d675f]"
-                    : "border-[#524e48] bg-[#2c2a27] opacity-70"
+                    ? "border-line bg-white hover:border-ink"
+                    : "border-line bg-paper opacity-70"
                 }`}
               >
-                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#b4aee0]">
+                <p className="text-sm font-semibold text-iris">
                   {open ? `${n} / ${total} passed` : "Locked · finish Foundations"}
                 </p>
                 <h2 className="mt-2 text-2xl font-medium">{b.title}</h2>
@@ -97,7 +97,7 @@ export default function LawApp({
       setResult(`Passed at ${pct}%. Next section is open.`);
       await grantXp(`law:${mod.id}`, 25);
     } else {
-      setResult(`${pct}% — need ${mod.passScore}%. Read the lesson again, then retry.`);
+      setResult(`${pct}%. You need ${mod.passScore}% to pass. Read it again and have another go.`);
     }
   };
 
@@ -151,13 +151,13 @@ export default function LawApp({
               }}
               className={`w-full rounded-2xl border px-3 py-3 text-left text-sm ${
                 m.id === active
-                  ? "border-[#8b85d1] bg-[#8b85d1] text-white"
+                  ? "border-iris bg-iris text-white"
                   : open
-                    ? "border-[#524e48] bg-[#3a3733]"
-                    : "cursor-not-allowed border-[#524e48] bg-[#2c2a27] text-[#b7b0a6]"
+                    ? "border-line bg-white"
+                    : "cursor-not-allowed border-line bg-paper text-soft"
               }`}
             >
-              <span className="text-[10px] uppercase tracking-widest">
+              <span className="text-[10px]">
                 {done ? "passed" : open ? m.branch : "locked"} · {i + 1}
               </span>
               <div>{m.title}</div>
@@ -171,7 +171,7 @@ export default function LawApp({
         {unlocked ? (
           <>
             <article className={`space-y-3 ${dusk.card}`}>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#b4aee0]">
+              <p className="text-sm font-semibold text-iris">
                 {mod.branch} · {mod.minutes} min
               </p>
               <h2 className="text-3xl font-medium">{mod.title}</h2>
@@ -183,7 +183,7 @@ export default function LawApp({
             </article>
 
             <article className={`space-y-4 ${dusk.card}`}>
-              <h3 className="text-xl font-medium">Gate</h3>
+              <h3 className="text-xl font-medium">Quick quiz</h3>
               {mod.quiz.map((q) => (
                 <fieldset key={q.id} className="space-y-2">
                   <legend className="font-medium">{q.prompt}</legend>
@@ -201,9 +201,9 @@ export default function LawApp({
                 </fieldset>
               ))}
               <button onClick={submitGate} className={dusk.pill}>
-                Submit gate
+                Check my answers
               </button>
-              {result && <p className="text-[#eee9e1]">{result}</p>}
+              {result && <p className="text-ink">{result}</p>}
             </article>
 
             <article className={`space-y-3 ${dusk.card}`}>
@@ -212,7 +212,7 @@ export default function LawApp({
                 value={oral}
                 onChange={(e) => setOral(e.target.value)}
                 rows={4}
-                className="w-full rounded-xl border border-[#524e48] bg-[#2c2a27] p-3 text-sm"
+                className="w-full rounded-xl border border-edge bg-paper p-3 text-sm"
                 placeholder="Explain this section in your own words."
               />
               <button
@@ -226,7 +226,7 @@ export default function LawApp({
             </article>
           </>
         ) : (
-          <p className={dusk.mute}>Pass the previous gate to open this section.</p>
+          <p className={dusk.mute}>Pass the section before this one to open it.</p>
         )}
 
         {deskOpen && (
@@ -239,7 +239,7 @@ export default function LawApp({
               value={doc}
               onChange={(e) => setDoc(e.target.value)}
               rows={10}
-              className="w-full rounded-xl border border-[#524e48] bg-[#2c2a27] p-3 font-mono text-sm"
+              className="w-full rounded-xl border border-edge bg-paper p-3 font-mono text-sm"
             />
             <button
               disabled={busy || doc.trim().length < 20}

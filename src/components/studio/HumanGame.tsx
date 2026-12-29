@@ -230,11 +230,11 @@ export default function HumanGame({ initialCode }: { initialCode?: string }) {
       ? `${window.location.origin}/chess/live/${row.code}`
       : "";
 
-  if (!ready) return <p className="text-[#b7b0a6]">Checking your seat…</p>;
+  if (!ready) return <p className="text-soft">Checking your seat…</p>;
   if (!user) {
     return (
       <div className="max-w-xl space-y-4">
-        <p className="text-[#b7b0a6]">
+        <p className="text-soft">
           Sign in, then play another person who is signed in.
         </p>
         <AuthPanel />
@@ -247,9 +247,9 @@ export default function HumanGame({ initialCode }: { initialCode?: string }) {
     const theirs = open.filter((g) => g.white_id !== user.id && g.black_id !== user.id);
     return (
       <div className="space-y-8">
-        <p className="max-w-xl text-[#b7b0a6]">
+        <p className="max-w-xl text-soft">
           Create a table, share the code or link, and play when they sit. Clocks are 10
-          minutes each. XP lands on your house ledger when the game ends.
+          minutes each. You earn XP when the game ends.
         </p>
         <div className="flex flex-wrap gap-2">
           <button
@@ -261,7 +261,7 @@ export default function HumanGame({ initialCode }: { initialCode?: string }) {
               if (r.error) setNote(r.error);
               if (r.row) setRow(r.row);
             }}
-            className="rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white disabled:opacity-40"
+            className="rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white disabled:opacity-40"
           >
             Create as white
           </button>
@@ -274,7 +274,7 @@ export default function HumanGame({ initialCode }: { initialCode?: string }) {
               if (r.error) setNote(r.error);
               if (r.row) setRow(r.row);
             }}
-            className="rounded-full border border-[#524e48] px-5 py-2 text-sm hover:border-[#6d675f] disabled:opacity-40"
+            className="rounded-[10px] border border-edge px-5 py-2 text-sm hover:border-ink disabled:opacity-40"
           >
             Create as black
           </button>
@@ -284,7 +284,7 @@ export default function HumanGame({ initialCode }: { initialCode?: string }) {
             value={joinCode}
             onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
             placeholder="Join code"
-            className="min-w-40 flex-1 rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2 uppercase tracking-widest"
+            className="min-w-40 flex-1 rounded-xl border border-edge bg-paper px-3 py-2"
           />
           <button
             disabled={busy || joinCode.trim().length < 4}
@@ -295,32 +295,32 @@ export default function HumanGame({ initialCode }: { initialCode?: string }) {
               if (r.error) setNote(r.error);
               if (r.row) setRow(r.row);
             }}
-            className="rounded-full border border-[#524e48] px-5 py-2 text-sm hover:border-[#6d675f]"
+            className="rounded-[10px] border border-edge px-5 py-2 text-sm hover:border-ink"
           >
             Sit down
           </button>
         </div>
-        {note && <p className="text-sm text-[#eee9e1]">{note}</p>}
+        {note && <p className="text-sm text-ink">{note}</p>}
         <div>
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-xl font-medium">Open tables</h2>
-            <button onClick={refreshOpen} className="text-sm text-[#b4aee0]">
+            <button onClick={refreshOpen} className="text-sm text-iris">
               Refresh
             </button>
           </div>
           {theirs.length === 0 && mine.length === 0 ? (
-            <p className="text-[#b7b0a6]">None waiting. Make one.</p>
+            <p className="text-soft">None waiting. Make one.</p>
           ) : (
             <ul className="space-y-2">
               {mine.map((g) => (
                 <li
                   key={g.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#524e48] bg-[#3a3733] px-4 py-3"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-white px-4 py-3"
                 >
                   <span>
-                    Your table {g.code} — waiting for {g.white_id ? "black" : "white"}
+                    Your table {g.code}, waiting for {g.white_id ? "black" : "white"}
                   </span>
-                  <button className="text-sm text-[#b4aee0]" onClick={() => setRow(g)}>
+                  <button className="text-sm text-iris" onClick={() => setRow(g)}>
                     Open
                   </button>
                 </li>
@@ -328,14 +328,14 @@ export default function HumanGame({ initialCode }: { initialCode?: string }) {
               {theirs.map((g) => (
                 <li
                   key={g.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#524e48] bg-[#3a3733] px-4 py-3"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-white px-4 py-3"
                 >
                   <span>
                     {g.code} · {names[g.white_id || g.black_id || ""] || "Someone"} wants{" "}
                     {g.white_id ? "black" : "white"}
                   </span>
                   <button
-                    className="rounded-full bg-[#8b85d1] px-4 py-1 text-sm text-white"
+                    className="rounded-[10px] bg-iris px-4 py-1 text-sm text-white"
                     onClick={async () => {
                       const r = await joinLiveGame(g.code);
                       if (r.error) setNote(r.error);
@@ -364,27 +364,27 @@ export default function HumanGame({ initialCode }: { initialCode?: string }) {
         <Chessboard options={options} />
       </div>
       <div className="space-y-4">
-        <p className="font-mono text-2xl tracking-[0.3em] text-[#eee9e1]">{row.code}</p>
-        <p className="text-[#b7b0a6]">{statusText(row)}</p>
+        <p className="font-mono text-2xl tracking-[0.3em] text-ink">{row.code}</p>
+        <p className="text-soft">{statusText(row)}</p>
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={blind} onChange={(e) => setBlind(e.target.checked)} />
-          Blind board — tap from, then to. Pieces stay off the picture.
+          The pieces are hidden. Tap the square you are moving from, then the square you are moving to.
         </label>
         <div className="grid grid-cols-2 gap-3 text-sm">
-          <div className={`rounded-2xl border border-[#524e48] p-3 ${row.turn === "w" && row.status === "playing" ? "bg-[#3a3733]" : ""}`}>
-            <p className="text-[#b7b0a6]">White</p>
+          <div className={`rounded-2xl border border-line p-3 ${row.turn === "w" && row.status === "playing" ? "bg-white" : ""}`}>
+            <p className="text-soft">White</p>
             <p className="text-lg">{whiteName}</p>
             <p className="font-mono text-xl">{fmtClock(whiteClock)}</p>
           </div>
-          <div className={`rounded-2xl border border-[#524e48] p-3 ${row.turn === "b" && row.status === "playing" ? "bg-[#3a3733]" : ""}`}>
-            <p className="text-[#b7b0a6]">Black</p>
+          <div className={`rounded-2xl border border-line p-3 ${row.turn === "b" && row.status === "playing" ? "bg-white" : ""}`}>
+            <p className="text-soft">Black</p>
             <p className="text-lg">{blackName}</p>
             <p className="font-mono text-xl">{fmtClock(blackClock)}</p>
           </div>
         </div>
         {share && (
           <button
-            className="rounded-full border border-[#524e48] px-4 py-2 text-sm hover:border-[#6d675f]"
+            className="rounded-[10px] border border-edge px-4 py-2 text-sm hover:border-ink"
             onClick={() => {
               void navigator.clipboard.writeText(share);
               setNote("Link copied.");
@@ -396,7 +396,7 @@ export default function HumanGame({ initialCode }: { initialCode?: string }) {
         <div className="flex flex-wrap gap-2">
           {row.status === "waiting" && (
             <button
-              className="rounded-full border border-[#524e48] px-4 py-2 text-sm"
+              className="rounded-[10px] border border-edge px-4 py-2 text-sm"
               onClick={async () => {
                 await abortLiveGame(row.id);
                 setRow(null);
@@ -407,7 +407,7 @@ export default function HumanGame({ initialCode }: { initialCode?: string }) {
           )}
           {row.status === "playing" && color && (
             <button
-              className="rounded-full border border-[#524e48] px-4 py-2 text-sm"
+              className="rounded-[10px] border border-edge px-4 py-2 text-sm"
               onClick={async () => {
                 const r = await resignLiveGame(row, user.id);
                 if (r.error) setNote(r.error);
@@ -418,14 +418,14 @@ export default function HumanGame({ initialCode }: { initialCode?: string }) {
             </button>
           )}
           <button
-            className="rounded-full border border-[#524e48] px-4 py-2 text-sm"
+            className="rounded-[10px] border border-edge px-4 py-2 text-sm"
             onClick={() => setRow(null)}
           >
             Back to tables
           </button>
         </div>
-        {note && <p className="text-sm text-[#eee9e1]">{note}</p>}
-        <p className="font-mono text-xs leading-relaxed text-[#b7b0a6]">
+        {note && <p className="text-sm text-ink">{note}</p>}
+        <p className="font-mono text-xs leading-relaxed text-soft">
           {game.history().join(" ") || row.pgn || "—"}
         </p>
       </div>

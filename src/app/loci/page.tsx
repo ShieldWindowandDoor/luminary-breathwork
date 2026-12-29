@@ -15,23 +15,23 @@ export default function LociPage() {
 
   return (
     <StudioShell title="Memory palace" hero="/house/lum-hero-memory.jpg">
-      <p className="mb-4 max-w-2xl text-[#b7b0a6]">
-        A place you know, used as a shelf. Span and names live in{" "}
-        <Link href="/memory" className="text-[#b4aee0]">
+      <p className="mb-4 max-w-2xl text-soft">
+        Store a list along a route through a place you know. For number and name drills, go to{" "}
+        <Link href="/memory" className="text-iris">
           Memory
         </Link>
-        . Here you build a route and walk it.
+        .
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
         <button
           onClick={() => setTab("walk")}
-          className={`rounded-full px-4 py-2 text-sm ${tab === "walk" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+          className={`rounded-[10px] px-4 py-2 text-sm ${tab === "walk" ? "bg-iris text-white" : "border border-edge bg-white"}`}
         >
           Walk
         </button>
         <button
           onClick={() => setTab("chapters")}
-          className={`rounded-full px-4 py-2 text-sm ${tab === "chapters" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+          className={`rounded-[10px] px-4 py-2 text-sm ${tab === "chapters" ? "bg-iris text-white" : "border border-edge bg-white"}`}
         >
           Chapters
         </button>
@@ -70,9 +70,9 @@ function Walk() {
     <div>
       <HowToPlay
         steps={[
-          "Name the place and the ten stops in order.",
-          "Put one sticky image on each stop. Large, silly, in contact.",
-          "Hide images. Walk. Type what you remember. Repair the blanks.",
+          "Name a place you know well and list ten stops, in the order you would walk past them.",
+          "Put one thing you want to remember at each stop. Big, silly pictures stick best.",
+          "Press Hide and recall, walk the route in your head, and type what was at each stop.",
         ]}
       />
       <label className="block text-sm">
@@ -80,12 +80,12 @@ function Walk() {
         <input
           value={palace.place}
           onChange={(e) => update({ ...palace, place: e.target.value })}
-          className="mt-1 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2"
+          className="mt-1 w-full rounded-xl border border-edge bg-paper px-3 py-2"
         />
       </label>
       <ol className="mt-6 space-y-3">
         {palace.stops.map((s, i) => (
-          <li key={s.i} className="rounded-2xl border border-[#524e48] bg-[#3a3733] p-4">
+          <li key={s.i} className="rounded-2xl border border-line bg-white p-4">
             <div className="grid gap-2 sm:grid-cols-2">
               <input
                 value={s.name}
@@ -95,7 +95,7 @@ function Walk() {
                   );
                   update({ ...palace, stops });
                 }}
-                className="rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2 text-sm"
+                className="rounded-xl border border-edge bg-paper px-3 py-2 text-sm"
               />
               {hide ? (
                 <input
@@ -106,7 +106,7 @@ function Walk() {
                     setRecall(next);
                   }}
                   placeholder="What was here?"
-                  className="rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2 text-sm"
+                  className="rounded-xl border border-edge bg-paper px-3 py-2 text-sm"
                 />
               ) : (
                 <input
@@ -116,8 +116,8 @@ function Walk() {
                     images[i] = e.target.value;
                     update({ ...palace, images });
                   }}
-                  placeholder="Sticky image"
-                  className="rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2 text-sm"
+                  placeholder="What you put here"
+                  className="rounded-xl border border-edge bg-paper px-3 py-2 text-sm"
                 />
               )}
             </div>
@@ -130,7 +130,7 @@ function Walk() {
             setHide((h) => !h);
             if (!hide) void grantXp(dailyPracticeSource("loci"), 8);
           }}
-          className="rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+          className="rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white"
         >
           {hide ? "Show images" : "Hide and recall"}
         </button>

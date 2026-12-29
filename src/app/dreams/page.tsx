@@ -35,16 +35,12 @@ export default function DreamsPage() {
 
   return (
     <StudioShell title="Dreams" hero="/house/lum-hero-meditation.jpg">
-      <p className="mb-4 max-w-2xl text-[#b7b0a6]">
+      <p className="mb-4 max-w-2xl text-soft">
         Remember your dreams, spot the signs, and learn to notice that you are
         dreaming while you are still asleep. For poses that help you wind down,
-        see{" "}
-        <Link href="/yoga" className="text-[#b4aee0]">
+        try{" "}
+        <Link href="/yoga" className="text-iris">
           yoga
-        </Link>
-        . Degrees of light live on{" "}
-        <Link href="/you" className="text-[#b4aee0]">
-          You
         </Link>
         .
       </p>
@@ -60,7 +56,7 @@ export default function DreamsPage() {
           <button
             key={id}
             onClick={() => setTab(id)}
-            className={`rounded-full px-4 py-2 text-sm ${tab === id ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+            className={`rounded-[10px] px-4 py-2 text-sm ${tab === id ? "bg-iris text-white" : "border border-edge bg-white"}`}
           >
             {label}
           </button>
@@ -84,7 +80,7 @@ export default function DreamsPage() {
 
 function Night() {
   const [nights, setNights] = useState<DreamNight[]>([]);
-  const [evening, setEve] = useState("Tonight I notice I am dreaming.");
+  const [evening, setEve] = useState("Tonight I will notice when I am dreaming.");
   const [line, setLine] = useState("");
   const [lucid, setLucid] = useState(false);
   const [badges, setBadges] = useState<string[]>([]);
@@ -96,7 +92,7 @@ function Night() {
     setBadges(loadDreamBadges());
     const today = rows.find((n) => n.day === dayKey());
     if (today) {
-      setEve(today.evening || "Tonight I notice I am dreaming.");
+      setEve(today.evening || "Tonight I will notice when I am dreaming.");
       setLine(today.line);
       setLucid(today.lucid);
     }
@@ -109,13 +105,12 @@ function Night() {
     <div>
       <HowToPlay
         steps={[
-          "Evening: one sentence. Save it before you sleep.",
-          "Morning: sensory line. Color, place, object, motion. Write none if there is none.",
-          "Mark lucid only if you knew, while asleep, that you were dreaming.",
-          "Do this every night, even after you finish the lessons.",
+          "Before bed, write one sentence about what you want to notice, and save it.",
+          "When you wake, write down anything you remember: colors, places, people, objects.",
+          "Tick the box if you knew you were dreaming while it was happening.",
         ]}
       />
-      <p className="mb-4 text-sm text-[#b7b0a6]">
+      <p className="mb-4 text-sm text-soft">
         Streak {streak} {streak === 1 ? "night" : "nights"} with a morning line.
         Lucid nights marked: {lucids}.
       </p>
@@ -126,12 +121,12 @@ function Night() {
             title={d.day}
             className={`flex h-12 w-12 flex-col items-center justify-center rounded-2xl border text-[11px] ${
               d.lucid
-                ? "border-[#8b85d1] bg-[#8b85d1]/30"
+                ? "border-iris bg-iris/30"
                 : d.morning
-                  ? "border-[#8b85d1] bg-[#8b85d1]/10"
+                  ? "border-iris bg-iris/10"
                   : d.evening
-                    ? "border-[#524e48] bg-[#3a3733]"
-                    : "border-[#524e48] opacity-50"
+                    ? "border-line bg-white"
+                    : "border-line opacity-50"
             }`}
           >
             <span>{d.short}</span>
@@ -140,36 +135,36 @@ function Night() {
         ))}
       </ol>
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b4aee0]">
+        <div className="rounded-3xl border border-line bg-white p-6">
+          <p className="text-sm font-semibold text-iris">
             Evening
           </p>
           <textarea
             value={evening}
             onChange={(e) => setEve(e.target.value)}
             rows={3}
-            className="mt-3 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2 text-[#eee9e1]"
+            className="mt-3 w-full rounded-xl border border-edge bg-paper px-3 py-2 text-ink"
           />
           <button
             onClick={() => {
-              setNights(setEvening(evening.trim() || "Tonight I notice I am dreaming."));
+              setNights(setEvening(evening.trim() || "Tonight I will notice when I am dreaming."));
               void grantXp(dailyPracticeSource("dreams-evening"), 8);
             }}
-            className="mt-4 rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+            className="mt-4 rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white"
           >
-            Set tonight
+            Save for tonight
           </button>
         </div>
-        <div className="rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b4aee0]">
+        <div className="rounded-3xl border border-line bg-white p-6">
+          <p className="text-sm font-semibold text-iris">
             Morning
           </p>
           <textarea
             value={line}
             onChange={(e) => setLine(e.target.value)}
             rows={3}
-            className="mt-3 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2 text-[#eee9e1]"
-            placeholder="Blue hallway, wet floor, a key. Or none."
+            className="mt-3 w-full rounded-xl border border-edge bg-paper px-3 py-2 text-ink"
+            placeholder="A blue hallway, a wet floor, a key"
           />
           <label className="mt-3 flex items-center gap-2 text-sm">
             <input type="checkbox" checked={lucid} onChange={(e) => setLucid(e.target.checked)} />
@@ -189,25 +184,25 @@ function Night() {
               }
               void grantXp(dailyPracticeSource("dreams"), 8);
             }}
-            className="mt-4 rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+            className="mt-4 rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white"
           >
             Save morning
           </button>
         </div>
       </div>
       {fresh.length > 0 && (
-        <p className="mt-4 text-[#b4aee0]">Badge: {fresh.join(", ")}</p>
+        <p className="mt-4 text-iris">Badge: {fresh.join(", ")}</p>
       )}
       <ul className="mt-8 grid gap-2 sm:grid-cols-2">
         {DREAM_BADGES.map((b) => (
           <li
             key={b.id}
             className={`rounded-2xl border px-4 py-3 text-sm ${
-              badges.includes(b.id) ? "border-[#8b85d1] bg-[#8b85d1]/20" : "border-[#524e48] opacity-60"
+              badges.includes(b.id) ? "border-iris bg-iris-soft" : "border-line opacity-60"
             }`}
           >
             <div className="font-medium">{b.name}</div>
-            <p className="text-[#b7b0a6]">{b.line}</p>
+            <p className="text-soft">{b.line}</p>
           </li>
         ))}
       </ul>
@@ -216,13 +211,13 @@ function Night() {
           .filter((n) => n.line || n.evening)
           .slice(0, 14)
           .map((n) => (
-            <li key={n.day} className="rounded-2xl border border-[#524e48] bg-[#3a3733] px-4 py-3 text-sm">
-              <p className="text-[10px] uppercase tracking-widest text-[#b4aee0]">
+            <li key={n.day} className="rounded-2xl border border-line bg-white px-4 py-3 text-sm">
+              <p className="text-[10px] text-iris">
                 {n.day}
                 {n.lucid ? " · lucid" : ""}
               </p>
-              {n.evening && <p className="mt-1 italic text-[#b7b0a6]">{n.evening}</p>}
-              {n.line && <p className="mt-1 text-[#eee9e1]">{n.line}</p>}
+              {n.evening && <p className="mt-1 italic text-soft">{n.evening}</p>}
+              {n.line && <p className="mt-1 text-ink">{n.line}</p>}
             </li>
           ))}
       </ul>
@@ -242,25 +237,25 @@ function Checks() {
     <div>
       <HowToPlay
         steps={[
-          "Press Ask. Mean it: am I dreaming?",
-          "Look at your hands. Look at a line of text. Look at a light.",
-          "In the day, they stay. In a dream, they often glitch. That is the tell.",
-          "Ten honest checks beat a hundred empty ones. Tie them to doors and kettles.",
+          "Ask yourself whether you are dreaming, and take the question seriously.",
+          "Look at your hands, then read a line of text twice.",
+          "In a dream, hands often look wrong and text often changes. Awake, both stay the same.",
+          "Do it about ten times a day. Tie it to something you already do, like walking through a door.",
         ]}
       />
-      <p className="mb-4 text-sm text-[#b7b0a6]">Checks meant on this device: {n}</p>
+      <p className="mb-4 text-sm text-soft">Checks done: {n}</p>
       {!asked ? (
         <button
           onClick={() => setAsked(true)}
-          className="rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+          className="rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white"
         >
           Ask: am I dreaming?
         </button>
       ) : (
-        <div className="rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
+        <div className="rounded-3xl border border-line bg-white p-6">
           <p className="text-2xl font-medium">Look.</p>
-          <p className="mt-2 text-[#b7b0a6]">
-            Hands. A word on a page. A switch. Do they stay?
+          <p className="mt-2 text-soft">
+            Look at your hands, then read something twice. Did anything change?
           </p>
           <button
             onClick={() => {
@@ -270,7 +265,7 @@ function Checks() {
               setAsked(false);
               void grantXp(dailyPracticeSource("dreams-check"), 8);
             }}
-            className="mt-6 rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+            className="mt-6 rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white"
           >
             I looked
           </button>
@@ -301,20 +296,20 @@ function Signs() {
     <div>
       <HowToPlay
         steps={[
-          "A sign is a glitch you actually meet in sleep: extra fingers, a page that changes, a house with extra rooms.",
-          "By day, use that sign as a check. By morning, tap it if it showed up.",
-          "Your top signs are the ones to look for during the day.",
+          "A dream sign is something odd that shows up in your dreams, like extra fingers or a house with extra rooms.",
+          "Each morning, tap any sign that appeared.",
+          "Your most common signs are the best ones to watch for during the day.",
         ]}
       />
       {mine.length > 0 && (
-        <p className="mb-4 text-sm text-[#b7b0a6]">
-          Your loudest signs: {mine.map((s) => `${s.name} (${s.hits})`).join(" · ")}
+        <p className="mb-4 text-sm text-soft">
+          Your most common signs: {mine.map((s) => `${s.name} (${s.hits})`).join(" · ")}
         </p>
       )}
       <div className="mb-4 flex flex-wrap gap-2">
         <button
           onClick={() => setKind("all")}
-          className={`rounded-full px-3 py-1.5 text-sm ${kind === "all" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+          className={`rounded-[10px] px-3 py-1.5 text-sm ${kind === "all" ? "bg-iris text-white" : "border border-edge bg-white"}`}
         >
           All
         </button>
@@ -322,7 +317,7 @@ function Signs() {
           <button
             key={k.id}
             onClick={() => setKind(k.id)}
-            className={`rounded-full px-3 py-1.5 text-sm ${kind === k.id ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+            className={`rounded-[10px] px-3 py-1.5 text-sm ${kind === k.id ? "bg-iris text-white" : "border border-edge bg-white"}`}
           >
             {k.name}
           </button>
@@ -330,35 +325,35 @@ function Signs() {
       </div>
       <ul className="grid gap-2 sm:grid-cols-2">
         {listed.map((s) => (
-          <li key={s.id} className="rounded-2xl border border-[#524e48] bg-[#3a3733] p-4">
-            <p className="text-[10px] uppercase tracking-widest text-[#b4aee0]">{s.kind}</p>
+          <li key={s.id} className="rounded-2xl border border-line bg-white p-4">
+            <p className="text-[10px] text-iris">{s.kind}</p>
             <div className="mt-1 font-medium">{s.name}</div>
-            <p className="mt-1 text-sm text-[#b7b0a6]">{s.line}</p>
-            <p className="mt-2 text-sm text-[#eee9e1]">{s.check}</p>
+            <p className="mt-1 text-sm text-soft">{s.line}</p>
+            <p className="mt-2 text-sm text-ink">{s.check}</p>
             <button
               onClick={() => setHits(bumpSign(s.id, s.name))}
-              className="mt-3 rounded-full border border-[#524e48] px-3 py-1 text-sm hover:border-[#8b85d1]"
+              className="mt-3 rounded-[10px] border border-edge px-3 py-1 text-sm hover:border-iris"
             >
-              It showed · {hits[s.id]?.hits || 0}
+              Seen · {hits[s.id]?.hits || 0}
             </button>
           </li>
         ))}
       </ul>
-      <div className="mt-8 rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b4aee0]">
+      <div className="mt-8 rounded-3xl border border-line bg-white p-6">
+        <p className="text-sm font-semibold text-iris">
           A sign of your own
         </p>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Name"
-          className="mt-3 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2"
+          className="mt-3 w-full rounded-xl border border-edge bg-paper px-3 py-2"
         />
         <input
           value={line}
           onChange={(e) => setLine(e.target.value)}
           placeholder="What it looks like"
-          className="mt-2 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2"
+          className="mt-2 w-full rounded-xl border border-edge bg-paper px-3 py-2"
         />
         <button
           onClick={() => {
@@ -367,7 +362,7 @@ function Signs() {
             setName("");
             setLine("");
           }}
-          className="mt-3 rounded-full bg-[#8b85d1] px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+          className="mt-3 rounded-[10px] bg-iris px-4 py-2 text-sm font-semibold text-white"
         >
           Save sign
         </button>
@@ -375,7 +370,7 @@ function Signs() {
           {custom.map((c) => (
             <li key={c.id}>
               <span className="font-medium">{c.name}</span>
-              <span className="text-[#b7b0a6]"> — {c.line}</span>
+              <span className="text-soft">: {c.line}</span>
             </li>
           ))}
         </ul>

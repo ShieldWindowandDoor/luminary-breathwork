@@ -1,60 +1,63 @@
 import Link from "next/link";
-import { LayoutDashboard } from "lucide-react";
 import type { ReactNode } from "react";
 import HouseMark from "@/components/HouseMark";
 
+const NAV = [
+  { href: "/", label: "All rooms" },
+  { href: "/board", label: "Scores" },
+  { href: "/you", label: "You" },
+];
+
+export function TopBar() {
+  return (
+    <div className="border-b border-line bg-paper">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
+        <Link href="/" aria-label="Luminaries home" className="flex items-center gap-2.5 font-semibold text-ink">
+          <HouseMark size={32} />
+          <span className="hidden sm:inline">Luminaries</span>
+        </Link>
+        <nav className="flex items-center gap-1">
+          {NAV.map((n) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              className="rounded-[10px] px-3 py-2 text-sm font-medium text-ink hover:bg-sand"
+            >
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </div>
+  );
+}
+
 export default function StudioShell({
   title,
+  lead,
   hero,
   children,
 }: {
   title: string;
+  lead?: ReactNode;
   hero?: string;
   children: ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-[#2c2a27] text-[#eee9e1]">
-      <header className="relative overflow-hidden border-b border-[#524e48] bg-[#2c2a27]">
+    <div className="lum min-h-screen bg-paper text-ink">
+      <TopBar />
+      <header className="relative overflow-hidden bg-sand">
         {hero && (
-          <div className="pointer-events-none absolute inset-0">
-            <img
-              src={hero}
-              alt=""
-              className="h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#1a1816] via-[#1a1816]/85 to-[#1a1816]/40" />
-          </div>
+          <img
+            src={hero}
+            alt=""
+            className="h-28 w-full object-cover md:absolute md:inset-y-0 md:right-0 md:h-full md:w-[42%]"
+          />
         )}
-        <div className="relative mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
-          <div className="flex items-center gap-3">
-            <HouseMark size={36} />
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#b4aee0]">
-                Luminaries
-              </p>
-              <h1 className="text-lg font-semibold tracking-tight">{title}</h1>
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              href="/you"
-              className="rounded-full border border-[#524e48] bg-[#2c2a27]/70 px-3 py-2 text-sm hover:border-[#6d675f]"
-            >
-              You · light
-            </Link>
-            <Link
-              href="/board"
-              className="rounded-full border border-[#524e48] bg-[#2c2a27]/70 px-3 py-2 text-sm hover:border-[#6d675f]"
-            >
-              Board
-            </Link>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 rounded-full border border-[#524e48] bg-[#3a3733]/90 px-4 py-2 text-sm text-[#eee9e1] hover:border-[#6d675f]"
-            >
-              <LayoutDashboard className="h-4 w-4" />
-              Studios
-            </Link>
+        <div className="relative mx-auto flex max-w-5xl flex-col justify-center px-4 py-7 md:min-h-44">
+          <div className="md:max-w-[52%]">
+            <h1 className="text-4xl leading-tight md:text-5xl">{title}</h1>
+            {lead && <p className="mt-3 text-body">{lead}</p>}
           </div>
         </div>
       </header>

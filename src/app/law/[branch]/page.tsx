@@ -24,7 +24,7 @@ export default async function LawBranchPage({
           : "/house/lum-hero-law.jpg"
       }
     >
-      <p className="mb-6 max-w-2xl text-[#b7b0a6]">{meta.blurb}</p>
+      <p className="mb-6 max-w-2xl text-soft">{meta.blurb}</p>
       <LawApp branch={meta.id as LawBranchId} />
     </StudioShell>
   );

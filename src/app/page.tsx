@@ -1,5 +1,5 @@
 import Link from "next/link";
-import HouseMark from "@/components/HouseMark";
+import { TopBar } from "@/components/studio/StudioShell";
 import { STUDIOS } from "@/lib/studios";
 import { HOUSE_HERO, studioArt } from "@/lib/house-art";
 
@@ -24,74 +24,71 @@ const LIVE = [
   "/loci",
 ];
 
+const WINGS: [string, string][] = [
+  ["Mind", "Mind"],
+  ["Body", "Body"],
+  ["Inner", "Inner"],
+  ["True Law", "Law"],
+  ["Speech", "Speech"],
+];
+
 export default function StudioHubPage() {
   return (
-    <div className="min-h-screen bg-[#2c2a27] text-[#eee9e1]">
-      <section className="relative overflow-hidden">
+    <div className="lum min-h-screen bg-paper text-ink">
+      <TopBar />
+      <header className="relative overflow-hidden bg-sand">
         <img
           src={HOUSE_HERO}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover"
+          className="h-40 w-full object-cover md:absolute md:inset-y-0 md:right-0 md:h-full md:w-[46%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-[#1a1816]/70 to-[#2c2a27]" />
-        <div className="relative mx-auto max-w-5xl px-4 pb-12 pt-16 md:pt-24">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b4aee0]">
-            Luminaries
-          </p>
-          <div className="mt-4 flex items-center gap-3">
-            <HouseMark size={44} />
-            <h1 className="text-4xl font-medium tracking-tight md:text-5xl">
-              One house. Many rooms.
-            </h1>
-          </div>
-          <p className="mt-4 max-w-xl text-lg text-[#eee9e1]">
-            Sign in. Pick a room. Practice.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <Link
-              href="/you"
-              className="rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
-            >
-              You · light
-            </Link>
-            <Link
-              href="/board"
-              className="rounded-full border border-[#524e48] bg-[#3a3733]/80 px-5 py-2 text-sm"
-            >
-              House board
-            </Link>
+        <div className="relative mx-auto flex max-w-5xl flex-col justify-center px-4 py-10 md:min-h-80">
+          <div className="md:max-w-[48%]">
+            <h1 className="text-5xl leading-[1.05] md:text-6xl">Pick a room and practice</h1>
+            <p className="mt-4 text-lg text-body">
+              Short drills and courses. Sign in to earn XP and post your scores.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/you"
+                className="rounded-[10px] bg-iris px-6 py-3 font-semibold text-white hover:bg-iris-deep"
+              >
+                Sign in
+              </Link>
+              <Link
+                href="/board"
+                className="rounded-[10px] border border-edge bg-white px-6 py-3 font-semibold hover:border-ink"
+              >
+                See the scores
+              </Link>
+            </div>
           </div>
         </div>
-      </section>
-      <div className="mx-auto max-w-5xl px-4 pb-16">
-        {["Body", "Mind", "Inner", "True Law", "Speech"].map((wing) => {
+      </header>
+      <main className="mx-auto max-w-5xl px-4 py-12">
+        {WINGS.map(([wing, label]) => {
           const rooms = STUDIOS.filter(
             (studio) => LIVE.includes(studio.href) && studio.kicker === wing
           );
           if (!rooms.length) return null;
           return (
             <section key={wing} className="mb-12">
-              <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.22em] text-[#b4aee0]">
-                {wing}
-              </p>
+              <h2 className="mb-4 text-3xl">{label}</h2>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {rooms.map((studio) => (
                   <Link
                     key={studio.href}
                     href={studio.href}
-                    className="overflow-hidden rounded-2xl border border-[#524e48] bg-[#3a3733] hover:border-[#6d675f]"
+                    className="grid grid-cols-[104px_1fr] overflow-hidden rounded-2xl border border-line bg-white hover:border-iris sm:block"
                   >
                     <img
                       src={studioArt(studio.href)}
                       alt=""
-                      className="h-40 w-full object-cover"
+                      className="h-full w-full object-cover sm:h-36"
                     />
-                    <div className="p-5">
-                      <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#b4aee0]">
-                        {studio.status === "alpha" ? "alpha" : "live"}
-                      </p>
-                      <h2 className="mt-2 text-2xl font-medium">{studio.title}</h2>
-                      <p className="mt-2 text-sm leading-relaxed text-[#b7b0a6]">
+                    <div className="p-4 sm:p-5">
+                      <h3 className="text-xl font-bold">{studio.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-soft">
                         {studio.blurb}
                       </p>
                     </div>
@@ -101,7 +98,7 @@ export default function StudioHubPage() {
             </section>
           );
         })}
-      </div>
+      </main>
     </div>
   );
 }

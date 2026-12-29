@@ -19,7 +19,7 @@ export default function PuzzlesPage() {
 
   return (
     <StudioShell title="Puzzles" hero="/house/lum-hero-memory.jpg">
-      <p className="mb-4 max-w-xl text-[#b7b0a6]">
+      <p className="mb-4 max-w-xl text-soft">
         Number, letter, analogy, shape and logic puzzles, in the style of classic
         IQ questions. Finishing a set earns XP.
       </p>
@@ -28,8 +28,8 @@ export default function PuzzlesPage() {
           <button
             key={s.id}
             onClick={() => setSetId(s.id)}
-            className={`rounded-full px-4 py-2 text-sm ${
-              setId === s.id ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"
+            className={`rounded-[10px] px-4 py-2 text-sm ${
+              setId === s.id ? "bg-iris text-white" : "border border-edge bg-white"
             }`}
           >
             {s.name}
@@ -81,22 +81,20 @@ function SetRun({
     <div>
       <HowToPlay
         steps={[
-          `${pack.items.length} items. Pick one answer each.`,
-          "Take your time. Accuracy is what counts.",
-          `Score is hits out of ${pack.items.length}. Chance is about a quarter.`,
-          "Best stays on this device until you post from You.",
+          `${pack.items.length} questions, one answer each. There is no time limit.`,
+          "Your score shows at the end. Guessing gets about one in four.",
         ]}
       />
       {done ? (
-        <div className="rounded-3xl border border-[#524e48] bg-[#3a3733] p-8">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b4aee0]">
+        <div className="rounded-3xl border border-line bg-white p-8">
+          <p className="text-sm font-semibold text-iris">
             {pack.name} complete
           </p>
           <p className="mt-2 text-4xl font-light">
             {score} / {pack.items.length}
           </p>
-          <p className="mt-2 text-[#b7b0a6]">
-            Best on this device: {best} / {pack.items.length}. Guessing
+          <p className="mt-2 text-soft">
+            Your best: {best} / {pack.items.length}. Guessing
             gets about one in four.
           </p>
           <button
@@ -106,14 +104,14 @@ function SetRun({
               setDone(false);
               setPick(null);
             }}
-            className="mt-6 rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+            className="mt-6 rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white"
           >
             Again
           </button>
         </div>
       ) : (
-        <div className="rounded-3xl border border-[#524e48] bg-[#3a3733] p-8">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b4aee0]">
+        <div className="rounded-3xl border border-line bg-white p-8">
+          <p className="text-sm font-semibold text-iris">
             {item.kind} · {i + 1} / {pack.items.length}
           </p>
           <h2 className="mt-3 text-2xl font-medium leading-snug">{item.prompt}</h2>
@@ -123,7 +121,7 @@ function SetRun({
                 key={c}
                 onClick={() => setPick(n)}
                 className={`rounded-2xl border px-4 py-3 text-left ${
-                  pick === n ? "border-[#8b85d1] bg-[#8b85d1]/20" : "border-[#524e48]"
+                  pick === n ? "border-iris bg-iris-soft" : "border-line"
                 }`}
               >
                 {c}
@@ -133,9 +131,9 @@ function SetRun({
           <button
             disabled={pick == null}
             onClick={() => pick != null && next(pick)}
-            className="mt-6 rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white disabled:opacity-40"
+            className="mt-6 rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white disabled:opacity-40"
           >
-            Lock in
+            Next
           </button>
         </div>
       )}

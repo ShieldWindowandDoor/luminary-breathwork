@@ -66,9 +66,23 @@ export function digits(n: number) {
   return Array.from({ length: n }, () => Math.floor(Math.random() * 10)).join("");
 }
 
-export function letters(n: number) {
-  const A = "BCDFGHKLMNPRSTVW";
-  return Array.from({ length: n }, () => A[Math.floor(Math.random() * A.length)]);
+const LETTERS = [..."BCDFGHKLMNPRSTVW"];
+
+export const NBACK_MATCHES = 6;
+
+/** 20 scored letters after the lead-in, with exactly NBACK_MATCHES repeats n steps back. */
+export function nbackStream(n: number): string[] {
+  const total = 20 + n;
+  const repeats = new Set(
+    pick(Array.from({ length: total - n }, (_, i) => i + n), NBACK_MATCHES)
+  );
+  const out: string[] = [];
+  for (let i = 0; i < total; i++) {
+    out.push(
+      repeats.has(i) ? out[i - n] : pick(LETTERS.filter((l) => l !== out[i - n]), 1)[0]
+    );
+  }
+  return out;
 }
 
 export type Person = { id: string; first: string; last: string; photo: string };

@@ -67,8 +67,8 @@ export default function ChessTapVision({
       </div>
       <div className="space-y-4">
         <p className="text-3xl font-light tracking-widest">{origin}</p>
-        <p className="text-[#b7b0a6]">{prompt}</p>
-        <p className="font-mono text-sm text-[#eee9e1]">{picked.join(" ") || "Tap squares."}</p>
+        <p className="text-soft">{prompt}</p>
+        <p className="font-mono text-sm text-ink">{picked.join(" ") || "Tap squares."}</p>
         <button
           onClick={() => {
             const got = [...picked].sort();
@@ -77,7 +77,7 @@ export default function ChessTapVision({
             onDone(ok, need);
             setPicked([]);
           }}
-          className="rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+          className="rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white"
         >
           Check
         </button>

@@ -61,8 +61,8 @@ export default function ChessRebuild({
   };
 
   return (
-    <div className="space-y-5 rounded-3xl border border-[#524e48] bg-[#3a3733] p-6">
-      <p className="text-[#b7b0a6]">
+    <div className="space-y-5 rounded-3xl border border-line bg-white p-6">
+      <p className="text-soft">
         Listen to a real game, then answer from the picture in your head.
       </p>
       <label className="block text-sm">
@@ -73,13 +73,13 @@ export default function ChessRebuild({
           max={16}
           value={plies}
           onChange={(e) => setPlies(Number(e.target.value) || 6)}
-          className="mt-1 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2"
+          className="mt-1 w-full rounded-xl border border-edge bg-paper px-3 py-2"
         />
       </label>
       <div className="flex flex-wrap gap-2">
         <button
           onClick={speakLine}
-          className="rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+          className="rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white"
         >
           Speak the game
         </button>
@@ -90,12 +90,12 @@ export default function ChessRebuild({
             setMsg("");
             setQ(0);
           }}
-          className="rounded-full border border-[#524e48] px-5 py-2 text-sm"
+          className="rounded-[10px] border border-edge px-5 py-2 text-sm"
         >
           New line
         </button>
       </div>
-      <p className="font-mono text-sm leading-relaxed text-[#eee9e1]">
+      <p className="font-mono text-sm leading-relaxed text-ink">
         {heard ? line.join("  ") : "Moves stay hidden until you listen (or reveal)."}
       </p>
       {heard && (
@@ -118,7 +118,7 @@ export default function ChessRebuild({
                     );
                     setQ((n) => n + 1);
                   }}
-                  className="rounded-full border border-[#524e48] px-3 py-1.5 text-sm hover:border-[#8b85d1]"
+                  className="rounded-[10px] border border-edge px-3 py-1.5 text-sm hover:border-iris"
                 >
                   {label}
                 </button>
@@ -127,7 +127,7 @@ export default function ChessRebuild({
           </div>
         </div>
       )}
-      {msg && <p className="text-[#eee9e1]">{msg}</p>}
+      {msg && <p className="text-ink">{msg}</p>}
     </div>
   );
 }

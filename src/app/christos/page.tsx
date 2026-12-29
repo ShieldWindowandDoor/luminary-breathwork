@@ -16,22 +16,21 @@ export default function ChristosPage() {
 
   return (
     <StudioShell title="Christos" hero="/house/lum-hero-meditation.jpg">
-      <p className="mb-4 max-w-2xl text-[#eee9e1]">
-        What “anointed” meant in Greek and Hebrew, what churches actually do
-        with chrism, and the later spine story — then a twelve-minute watch.
+      <p className="mb-4 max-w-2xl text-ink">
+        What “anointed” meant in Greek and Hebrew, how churches use chrism, and where the later spine teaching came from. Then a twelve-minute meditation.
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
         <button
           onClick={() => setTab("chapters")}
-          className={`rounded-full px-4 py-2 text-sm ${tab === "chapters" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+          className={`rounded-[10px] px-4 py-2 text-sm ${tab === "chapters" ? "bg-iris text-white" : "border border-edge bg-white"}`}
         >
           Chapters
         </button>
         <button
           onClick={() => setTab("watch")}
-          className={`rounded-full px-4 py-2 text-sm ${tab === "watch" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+          className={`rounded-[10px] px-4 py-2 text-sm ${tab === "watch" ? "bg-iris text-white" : "border border-edge bg-white"}`}
         >
-          The watch
+          Meditation
         </button>
       </div>
       {tab === "chapters" ? (
@@ -79,13 +78,12 @@ function Watch() {
     <div>
       <HowToPlay
         steps={[
-          "Twelve minutes. Sit. Name the room you are in.",
-          "The sentence is: I am keeping watch.",
-          "Write one line when the clock ends. Empty is honest.",
-          "Stop if you panic. Eat. Walk. Neighbor rooms exist.",
+          "Sit comfortably and start the twelve-minute timer.",
+          "Repeat one short phrase to yourself, such as: I am keeping watch.",
+          "When the bell rings, write a line about what you noticed.",
+          "If you feel panicky, stop, stand up and walk around.",
         ]}
       />
-      <p className="mb-2 italic text-[#b7b0a6]">I am not making oil. I am keeping watch.</p>
       <p className="mb-4 font-mono text-3xl">
         {on ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}` : "12:00"}
       </p>
@@ -96,22 +94,22 @@ function Watch() {
             end.current = Date.now() + 12 * 60 * 1000;
             setLeft(12 * 60);
           }}
-          className="mb-6 rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+          className="mb-6 rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white"
         >
-          Begin watch
+          Start
         </button>
       )}
       <label className="block text-sm">
-        One line
+        What you noticed
         <textarea
           value={note}
           onChange={(e) => setNote(e.target.value)}
           rows={3}
-          className="mt-1 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2 text-[#eee9e1]"
-          placeholder="Heat, restlessness, a picture, boredom. Or blank."
+          className="mt-1 w-full rounded-xl border border-edge bg-paper px-3 py-2 text-ink"
+          placeholder="Warmth, restlessness, a picture, boredom"
         />
       </label>
-      <p className="mt-4 text-[#b7b0a6]">Watches closed on this device: {n}</p>
+      <p className="mt-4 text-soft">Sessions finished: {n}</p>
     </div>
   );
 }

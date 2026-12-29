@@ -16,15 +16,11 @@ export default function AttentionPage() {
 
   return (
     <StudioShell title="Attention" hero="/house/lum-hero-meditation.jpg">
-      <p className="mb-4 max-w-2xl text-[#b7b0a6]">
-        One ordinary thing. Sixty seconds. Write what is there. The seat-only
-        sit lives in{" "}
-        <Link href="/meditation" className="text-[#b4aee0]">
-          meditation
-        </Link>
-        . Hunches before you look live in{" "}
-        <Link href="/psychic" className="text-[#b4aee0]">
-          psychic
+      <p className="mb-4 max-w-2xl text-soft">
+        Look closely at one ordinary thing for a minute, then write down what
+        you noticed. For a timer with your eyes closed, try{" "}
+        <Link href="/meditation" className="text-iris">
+          Meditation
         </Link>
         .
       </p>
@@ -39,7 +35,7 @@ export default function AttentionPage() {
           <button
             key={id}
             onClick={() => setTab(id)}
-            className={`rounded-full px-4 py-2 text-sm ${tab === id ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+            className={`rounded-[10px] px-4 py-2 text-sm ${tab === id ? "bg-iris text-white" : "border border-edge bg-white"}`}
           >
             {label}
           </button>
@@ -86,9 +82,9 @@ function Look() {
     <div>
       <HowToPlay
         steps={[
-          "Pick look, sound, or body. One object in reach, or one sound.",
-          "Press a minute. Write five facts a stranger could check.",
-          "Stick to facts: color, shape, sound, texture.",
+          "Choose something to look at, a sound to listen to, or a feeling in your body.",
+          "Start the minute and pay attention only to that.",
+          "Write five facts about it, such as color, shape, sound or texture.",
         ]}
       />
       <div className="mb-4 flex flex-wrap gap-2">
@@ -99,16 +95,16 @@ function Look() {
               setKind(id);
               setI(0);
             }}
-            className={`rounded-full px-4 py-2 text-sm capitalize ${
-              kind === id ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"
+            className={`rounded-[10px] px-4 py-2 text-sm capitalize ${
+              kind === id ? "bg-iris text-white" : "border border-edge bg-white"
             }`}
           >
             {id}
           </button>
         ))}
       </div>
-      <div className="rounded-3xl border border-[#524e48] bg-[#3a3733] p-8">
-        <p className="text-[10px] uppercase tracking-widest text-[#b4aee0]">
+      <div className="rounded-3xl border border-line bg-white p-8">
+        <p className="text-[10px] text-iris">
           {prompt.title} · {i % list.length + 1} / {list.length}
         </p>
         <p className="mt-2 text-2xl font-light">{prompt.line}</p>
@@ -118,13 +114,13 @@ function Look() {
         <button
           disabled={running}
           onClick={start}
-          className="rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white disabled:opacity-40"
+          className="rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white disabled:opacity-40"
         >
           A minute
         </button>
         <button
           onClick={() => setI((n) => n + 1)}
-          className="rounded-full border border-[#524e48] px-5 py-2 text-sm"
+          className="rounded-[10px] border border-edge px-5 py-2 text-sm"
         >
           Next
         </button>
@@ -134,7 +130,7 @@ function Look() {
         onChange={(e) => setLine(e.target.value)}
         rows={3}
         placeholder="Blue glaze, chip on the rim, warm, light on the left, heavy base."
-        className="mt-6 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2"
+        className="mt-6 w-full rounded-xl border border-edge bg-paper px-3 py-2"
       />
       <button
         onClick={() => {
@@ -143,7 +139,7 @@ function Look() {
           setLine("");
           void grantXp(dailyPracticeSource("attention"), 8);
         }}
-        className="mt-3 rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+        className="mt-3 rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white"
       >
         Save line
       </button>
@@ -158,10 +154,10 @@ function Log() {
   }, []);
   return (
     <ul className="space-y-2">
-      {rows.length === 0 && <p className="text-[#b7b0a6]">Save a line after a minute.</p>}
+      {rows.length === 0 && <p className="text-soft">Save a line after a minute.</p>}
       {rows.map((r) => (
-        <li key={r.t} className="rounded-2xl border border-[#524e48] bg-[#3a3733] px-4 py-3 text-sm">
-          <p className="text-[10px] uppercase tracking-widest text-[#b4aee0]">
+        <li key={r.t} className="rounded-2xl border border-line bg-white px-4 py-3 text-sm">
+          <p className="text-[10px] text-iris">
             {r.t.slice(0, 10)} · {ATTENTION_PROMPTS.find((p) => p.id === r.promptId)?.title || r.promptId}
           </p>
           <p className="mt-1">{r.line}</p>

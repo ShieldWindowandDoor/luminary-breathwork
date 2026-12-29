@@ -75,36 +75,35 @@ export default function ReactionPage() {
 
   return (
     <StudioShell title="Reaction" hero="/house/lum-hero-reaction.jpg">
-      <p className="mb-4 text-[#b7b0a6]">
-        Wait for green. Click or tap. Early clicks count as a false start.
+      <p className="mb-4 text-soft">
+        Tap the moment the pad turns green. Most people land between 200 and 300 ms.
       </p>
       <HowToPlay
         steps={[
-          "Press the pad. It turns amber. Wait.",
-          "When it turns green, tap as soon as you can.",
-          "Times under 90 ms count as early taps and are left out.",
-          "Best and last eight valid times stay on this device until you post from You.",
+          "Press Start and wait. The pad turns amber.",
+          "Tap as soon as it turns green.",
+          "Anything under 90 ms counts as a guess and is left out.",
         ]}
       />
       <button
         onClick={phase === "idle" || phase === "done" || phase === "early" ? arm : tap}
-        className={`flex h-64 w-full items-center justify-center rounded-3xl text-2xl font-light ${
+        className={`flex h-64 w-full items-center justify-center rounded-3xl text-3xl font-bold ${
           phase === "go"
-            ? "bg-[#3d9a6a] text-white"
+            ? "bg-[#1f7a4d] text-white"
             : phase === "wait"
-              ? "bg-[#8a6230] text-white"
-              : "border border-[#524e48] bg-[#3a3733]"
+              ? "bg-gold text-ink"
+              : "bg-ink text-white"
         }`}
       >
         {phase === "idle" && "Start"}
         {phase === "wait" && "Wait…"}
-        {phase === "go" && "Now"}
-        {phase === "early" && "Too soon — again"}
-        {phase === "done" && `${ms} ms — again`}
+        {phase === "go" && "Tap!"}
+        {phase === "early" && "Too soon. Tap to try again"}
+        {phase === "done" && `${ms} ms. Tap to go again`}
       </button>
-      {note && <p className="mt-3 text-[#eee9e1]">{note}</p>}
-      <p className="mt-4 text-[#eee9e1]">Best on this device: {best ?? "—"} ms</p>
-      <p className="text-[#b7b0a6]">Last eight average: {avg ?? "—"} ms</p>
+      {note && <p className="mt-3 text-ink">{note}</p>}
+      <p className="mt-4 text-ink">Your best: {best == null ? "none yet" : `${best} ms`}</p>
+      <p className="text-soft">Average of your last eight: {avg == null ? "none yet" : `${avg} ms`}</p>
     </StudioShell>
   );
 }

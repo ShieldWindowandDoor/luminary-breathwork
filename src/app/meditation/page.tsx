@@ -64,38 +64,34 @@ export default function MeditationPage() {
 
   const label =
     phase === "arrive"
-      ? "Arrive"
+      ? "Settle in"
       : phase === "stay"
-        ? "Stay"
+        ? "Follow your breath"
         : phase === "note"
-          ? "Note"
+          ? "Notice one thing"
           : phase === "done"
             ? "Done"
-            : "Sit";
+            : "Ready";
 
   return (
     <StudioShell title="Meditation" hero="/house/lum-hero-meditation.jpg">
-      <p className="mb-4 max-w-xl text-[#b7b0a6]">
-        Three parts: arrive, stay, note. Quiet until the bell at the end. A longer watch with a sentence lives in{" "}
-        <Link href="/christos" className="text-[#b4aee0]">
-          Christos
-        </Link>
-        . Looking at one object lives in{" "}
-        <Link href="/attention" className="text-[#b4aee0]">
-          attention
+      <p className="mb-4 max-w-xl text-soft">
+        A simple timer with a bell at the start and end, plus short lessons. To practice with your eyes open, try{" "}
+        <Link href="/attention" className="text-iris">
+          Attention
         </Link>
         .
       </p>
       <div className="mb-6 flex flex-wrap gap-2">
         <button
           onClick={() => setTab("sit")}
-          className={`rounded-full px-4 py-2 text-sm ${tab === "sit" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+          className={`rounded-[10px] px-4 py-2 text-sm ${tab === "sit" ? "bg-iris text-white" : "border border-edge bg-white"}`}
         >
-          Sit
+          Timer
         </button>
         <button
           onClick={() => setTab("chapters")}
-          className={`rounded-full px-4 py-2 text-sm ${tab === "chapters" ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"}`}
+          className={`rounded-[10px] px-4 py-2 text-sm ${tab === "chapters" ? "bg-iris text-white" : "border border-edge bg-white"}`}
         >
           Chapters
         </button>
@@ -109,10 +105,10 @@ export default function MeditationPage() {
         <>
       <HowToPlay
         steps={[
-          "Pick a length. Sit so you can see the timer without hunting for it.",
-          "Arrive is the first minute. Feel the seat. One longer breath.",
-          "Stay is the rest of the sit. When the mind leaves, come back to breath or sound.",
-          "Note is thirty seconds. Name one thing that was true of the sit. Then you are done.",
+          "Choose a length and sit comfortably. A bell rings at the start and end.",
+          "For the first minute, settle in and take one slow breath.",
+          "After that, follow your breath. When your mind wanders, come back to it.",
+          "In the last thirty seconds, think of one thing you noticed. You can write it down afterward.",
         ]}
       />
       <div className="mb-6 flex flex-wrap gap-2">
@@ -121,16 +117,16 @@ export default function MeditationPage() {
             key={n}
             disabled={phase !== "idle" && phase !== "done"}
             onClick={() => setMinutes(n)}
-            className={`rounded-full px-4 py-2 text-sm ${
-              minutes === n ? "bg-[#8b85d1] text-white" : "border border-[#524e48]"
+            className={`rounded-[10px] px-4 py-2 text-sm ${
+              minutes === n ? "bg-iris text-white" : "border border-edge bg-white"
             }`}
           >
             {n} min
           </button>
         ))}
       </div>
-      <div className="flex h-64 w-full flex-col items-center justify-center rounded-3xl border border-[#524e48] bg-[#3a3733]">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b4aee0]">{label}</p>
+      <div className="flex h-64 w-full flex-col items-center justify-center rounded-3xl bg-ink text-white">
+        <p className="font-semibold text-gold">{label}</p>
         <p className="mt-3 font-mono text-5xl tracking-widest">
           {phase === "idle" || phase === "done"
             ? `${minutes}:00`
@@ -146,9 +142,9 @@ export default function MeditationPage() {
               end.current = Date.now() + 60 * 1000;
               setLeft(60);
             }}
-            className="rounded-full bg-[#8b85d1] px-5 py-2 text-sm font-semibold uppercase tracking-wide text-white"
+            className="rounded-[10px] bg-iris px-5 py-2 text-sm font-semibold text-white"
           >
-            Begin sit
+            Start
           </button>
         )}
         {phase !== "idle" && phase !== "done" && (
@@ -157,7 +153,7 @@ export default function MeditationPage() {
               setPhase("idle");
               setLeft(0);
             }}
-            className="rounded-full border border-[#524e48] px-5 py-2 text-sm"
+            className="rounded-[10px] border border-edge px-5 py-2 text-sm"
           >
             End early
           </button>
@@ -165,7 +161,7 @@ export default function MeditationPage() {
       </div>
       {phase === "done" && (
         <label className="mt-6 block max-w-xl text-sm">
-          One true thing about the sit
+          One thing you noticed
           <textarea
             value={note}
             onChange={(e) => {
@@ -173,23 +169,23 @@ export default function MeditationPage() {
               setLog(updateLatestNote(e.target.value));
             }}
             rows={3}
-            className="mt-1 w-full rounded-xl border border-[#524e48] bg-[#2c2a27] px-3 py-2 text-[#eee9e1]"
-            placeholder="Restless. Warm hands. The traffic. Or blank."
+            className="mt-1 w-full rounded-xl border border-edge bg-paper px-3 py-2 text-ink"
+            placeholder="Restless at first, warm hands, traffic outside"
           />
         </label>
       )}
-      <p className="mt-4 text-[#eee9e1]">
-        Sits finished on this device: {sits}. Minutes in the log: {sitMinutesTotal(log)}.
+      <p className="mt-4 text-ink">
+        Sessions finished: {sits}. Total minutes: {sitMinutesTotal(log)}.
         Streak: {sitStreak(log)} {sitStreak(log) === 1 ? "day" : "days"}.
       </p>
       {log.length > 0 && (
         <ul className="mt-6 space-y-2">
           {log.slice(0, 8).map((r) => (
-            <li key={r.t} className="rounded-2xl border border-[#524e48] bg-[#3a3733] px-4 py-3 text-sm">
-              <p className="text-[10px] uppercase tracking-widest text-[#b4aee0]">
+            <li key={r.t} className="rounded-2xl border border-line bg-white px-4 py-3 text-sm">
+              <p className="text-[10px] text-iris">
                 {r.t.slice(0, 10)} · {r.minutes} min
               </p>
-              {r.note && <p className="mt-1 text-[#b7b0a6]">{r.note}</p>}
+              {r.note && <p className="mt-1 text-soft">{r.note}</p>}
             </li>
           ))}
         </ul>
