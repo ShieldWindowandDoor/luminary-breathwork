@@ -64,7 +64,8 @@ export default function FibonacciBreathing({ onBack }: { onBack?: () => void }) 
       }
       
       if (audioCtxRef.current.state === 'suspended') {
-          audioCtxRef.current.resume();
+          // Rejects if the exercise closes before the browser has allowed sound.
+          audioCtxRef.current.resume().catch(() => {});
       }
   };
 
