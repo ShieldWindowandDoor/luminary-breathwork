@@ -31,13 +31,6 @@ export const STUDIOS: Studio[] = [
     status: "live",
   },
   {
-    href: "/loci",
-    title: "Memory palace",
-    kicker: "Mind",
-    blurb: "Remember a list by placing it along a route you know.",
-    status: "live",
-  },
-  {
     href: "/meditation",
     title: "Meditation",
     kicker: "Mind",
@@ -62,7 +55,7 @@ export const STUDIOS: Studio[] = [
     href: "/memory",
     title: "Memory",
     kicker: "Mind",
-    blurb: "Five short drills for numbers, names, words, letters and places.",
+    blurb: "Seven games, from phone numbers and names to matching pairs and a memory palace.",
     status: "live",
   },
   {

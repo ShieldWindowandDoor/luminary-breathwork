@@ -7,7 +7,7 @@ export default function MemoryPage() {
   return (
     <StudioShell
       title="Memory"
-      lead="Five short drills for numbers, names, words, letters and places. Each takes a minute or two."
+      lead="Seven games for numbers, names, words, letters, pictures and places. Each takes a minute or two."
       hero="/house/lum-hero-memory.jpg"
     >
       <MemoryApp />

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Armchair, BedDouble, CookingPot, DoorOpen } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   digits,
   FACES,
@@ -18,15 +19,13 @@ import {
 import { PICTURES, type Picture } from "@/lib/memory/pictures";
 import { drawWords, recalled, type WordKind } from "@/lib/memory/words";
 import { loadMemoryBests, saveMemoryBest, type MemoryId } from "@/lib/memory/scores";
+import PalaceDrill from "@/components/studio/PalaceDrill";
+import {
+  clamp, clock, Countdown, darkChoice, goldBtn, Info, OptionRow, optionsBox, readOptions, Result, secs, seg,
+  Segments, StageTop, Stepper, TimeSlider, useTimer, writeOptions,
+} from "@/components/studio/stage";
 import { grantXp } from "@/lib/xp";
 import { dailyPracticeSource } from "@/lib/xp-catalog";
-
-const goldBtn =
-  "rounded-[10px] bg-gold px-7 py-3 font-bold text-ink hover:bg-[#ffcb68] disabled:cursor-default disabled:opacity-40";
-const darkChoice =
-  "rounded-[10px] border border-white/35 px-4 py-2.5 text-white hover:border-white";
-const seg = (on: boolean) =>
-  `rounded-[8px] px-3.5 py-1.5 text-sm font-semibold ${on ? "bg-white text-ink" : "text-white/80 hover:text-white"}`;
 
 type Drill = {
   id: MemoryId;
@@ -86,13 +85,26 @@ const DRILLS: Drill[] = [
     tip: "See the lights as one shape, like a letter or an arrow.",
     aim: "The board grows from five squares to seven, then ten.",
   },
+  {
+    id: "palace",
+    name: "Memory palace",
+    best: (n) => `${n} right`,
+    how: "Picture each thing at its stop on a route you know. When the list hides, walk the route in your head and type what was at each stop.",
+    tip: "Make each picture big and silly, and have it do something to the stop. A walrus stuck in the door beats a walrus near the door.",
+    aim: "Five of six is a good first walk. Then work up to all ten.",
+  },
 ];
 
 export default function MemoryApp() {
   const [mode, setMode] = useState<MemoryId>("span");
   const [bests, setBests] = useState<Record<MemoryId, number> | null>(null);
 
-  useEffect(() => setBests(loadMemoryBests()), []);
+  useEffect(() => {
+    setBests(loadMemoryBests());
+    const asked = new URLSearchParams(window.location.search).get("game");
+    const found = DRILLS.find((d) => d.id === asked);
+    if (found) setMode(found.id);
+  }, []);
 
   const mark = (id: MemoryId, score: number) => {
     setBests(saveMemoryBest(id, score));
@@ -103,7 +115,7 @@ export default function MemoryApp() {
 
   return (
     <div>
-      <div className="grid grid-cols-3 gap-2.5 sm:gap-3 lg:grid-cols-6" role="group" aria-label="Choose a drill">
+      <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3" role="group" aria-label="Choose a drill">
         {DRILLS.map((d) => {
           const on = d.id === mode;
           const best = bests?.[d.id] ?? 0;
@@ -112,7 +124,7 @@ export default function MemoryApp() {
               key={d.id}
               onClick={() => setMode(d.id)}
               aria-pressed={on}
-              className={`rounded-2xl border p-3.5 text-left sm:p-4 ${
+              className={`rounded-2xl border p-3.5 text-left last:col-span-3 sm:p-4 sm:last:col-span-2 ${
                 on
                   ? "border-iris bg-iris text-white"
                   : "border-line bg-white text-ink hover:border-iris"
@@ -142,18 +154,25 @@ export default function MemoryApp() {
           {mode === "words" && <WordsDrill onBest={(n) => mark("words", n)} />}
           {mode === "pairs" && <PairsDrill onBest={(n) => mark("pairs", n)} />}
           {mode === "grid" && <GridDrill onBest={(n) => mark("grid", n)} />}
+          {mode === "palace" && <PalaceDrill onBest={(n) => mark("palace", n)} />}
         </section>
 
         <aside className="flex flex-col gap-5 rounded-[20px] bg-sand p-6 text-body">
           <Info title="How it works">{drill.how}</Info>
           <Info title="What helps">{drill.tip}</Info>
           <Info title="What to aim for">{drill.aim}</Info>
-          <a
-            href="https://luminaries.love/memory/#methods"
-            className="font-semibold text-iris underline underline-offset-4 lg:mt-auto"
-          >
-            Learn the four memory methods
-          </a>
+          {mode === "palace" ? (
+            <Link href="/loci" className="font-semibold text-iris underline underline-offset-4 lg:mt-auto">
+              Take the memory palace course
+            </Link>
+          ) : (
+            <a
+              href="https://luminaries.love/memory/#methods"
+              className="font-semibold text-iris underline underline-offset-4 lg:mt-auto"
+            >
+              Learn the four memory methods
+            </a>
+          )}
         </aside>
       </div>
 
@@ -164,15 +183,6 @@ export default function MemoryApp() {
         </Link>
         .
       </p>
-    </div>
-  );
-}
-
-function Info({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div>
-      <h2 className="text-xl">{title}</h2>
-      <p className="mt-1.5">{children}</p>
     </div>
   );
 }
@@ -227,6 +237,16 @@ function Mini({ id, on }: { id: MemoryId; on: boolean }) {
         ))}
       </>
     );
+  if (id === "palace")
+    return (
+      <span className="flex items-center gap-1.5">
+        {[DoorOpen, Armchair, CookingPot, BedDouble].map((Icon, i) => (
+          <span key={i} className={`flex h-11 w-10 items-center justify-center rounded-md ${chip}`}>
+            <Icon className="h-6 w-6" />
+          </span>
+        ))}
+      </span>
+    );
   return (
     <span className="grid grid-cols-4 gap-[3px]">
       {Array.from({ length: 12 }, (_, i) => (
@@ -239,164 +259,11 @@ function Mini({ id, on }: { id: MemoryId; on: boolean }) {
   );
 }
 
-/** One pending timer per drill, cleared when the player leaves. */
-function useTimer() {
-  const id = useRef(0);
-  const clear = useCallback(() => window.clearTimeout(id.current), []);
-  const after = useCallback((ms: number, fn: () => void) => {
-    window.clearTimeout(id.current);
-    id.current = window.setTimeout(fn, ms);
-  }, []);
-  useEffect(() => clear, [clear]);
-  return { after, clear };
-}
-
-function StageTop({ left, right }: { left: ReactNode; right?: ReactNode }) {
-  return (
-    <div className="flex min-h-10 flex-wrap items-center justify-between gap-3 font-semibold text-gold">
-      <div>{left}</div>
-      <div>{right}</div>
-    </div>
-  );
-}
-
-function Segments<T extends string | number>({
-  options,
-  value,
-  onPick,
-  disabled,
-  label,
-}: {
-  options: [T, string][];
-  value: T;
-  onPick: (v: T) => void;
-  disabled?: boolean;
-  label: string;
-}) {
-  return (
-    <div role="group" aria-label={label} className="inline-flex gap-1 rounded-[11px] bg-white/12 p-1">
-      {options.map(([v, text]) => (
-        <button
-          key={v}
-          disabled={disabled}
-          aria-pressed={value === v}
-          onClick={() => onPick(v)}
-          className={`${seg(value === v)} disabled:opacity-50`}
-        >
-          {text}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-function Countdown({ ms }: { ms: number }) {
-  return (
-    <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/15">
-      <div className="lum-countdown h-full rounded-full bg-gold" style={{ animationDuration: `${ms}ms` }} />
-    </div>
-  );
-}
-
-function Stepper({
-  label,
-  value,
-  text,
-  min,
-  max,
-  onStep,
-}: {
-  label: string;
-  value: number;
-  text: string;
-  min: number;
-  max: number;
-  onStep: (n: number) => void;
-}) {
-  const btn = "h-10 w-10 rounded-[8px] bg-white/15 text-xl font-bold hover:bg-white/25 disabled:opacity-40";
-  return (
-    <OptionRow label={label}>
-      <span className="flex items-center gap-2">
-        <button type="button" aria-label={`${label}: less`} className={btn} disabled={value <= min} onClick={() => onStep(value - 1)}>
-          −
-        </button>
-        <span className="w-24 text-center font-bold tabular-nums">{text}</span>
-        <button type="button" aria-label={`${label}: more`} className={btn} disabled={value >= max} onClick={() => onStep(value + 1)}>
-          +
-        </button>
-      </span>
-    </OptionRow>
-  );
-}
-
-function OptionRow({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <span className="font-semibold">{label}</span>
-      {children}
-    </div>
-  );
-}
-
-function TimeSlider({
-  label,
-  value,
-  text,
-  min,
-  max,
-  onChange,
-}: {
-  label: string;
-  value: number;
-  text: string;
-  min: number;
-  max: number;
-  onChange: (n: number) => void;
-}) {
-  return (
-    <label className="block">
-      <span className="flex justify-between gap-3 font-semibold">
-        {label}
-        <span className="tabular-nums">{text}</span>
-      </span>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={0.5}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-1 h-8 w-full cursor-pointer accent-gold"
-      />
-    </label>
-  );
-}
-
-const optionsBox = "mt-6 space-y-4 border-t border-white/20 pt-5 disabled:opacity-50";
-
-function readOptions<T>(key: string): Partial<T> {
-  try {
-    return (JSON.parse(localStorage.getItem(key) || "{}") ?? {}) as Partial<T>;
-  } catch {
-    return {};
-  }
-}
-
-function writeOptions(key: string, value: unknown) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // Private browsing: the choice lasts until the page closes.
-  }
-}
-
 type SpanOptions = { start: number; climb: boolean; seconds: number; extra: number };
 const SPAN_KEY = "lum-memory-numbers-v1";
 const SPAN_DEFAULTS: SpanOptions = { start: 4, climb: true, seconds: 2.5, extra: 0.5 };
 const SPAN_MIN = 3;
 const SPAN_MAX = 20;
-const clamp = (n: number, low: number, high: number) => Math.min(high, Math.max(low, n));
-
 function loadSpanOptions(): SpanOptions {
   const s = readOptions<SpanOptions>(SPAN_KEY);
   return {
@@ -409,8 +276,6 @@ function loadSpanOptions(): SpanOptions {
 
 /** The time you set is for four digits. Each digit after that can add a little more. */
 const spanSeconds = (o: SpanOptions, len: number) => o.seconds + Math.max(0, len - 4) * o.extra;
-const secs = (n: number) => `${Number(n.toFixed(1))} s`;
-
 function SpanDrill({ onBest }: { onBest: (n: number) => void }) {
   const [opts, setOpts] = useState<SpanOptions>(SPAN_DEFAULTS);
   const [len, setLen] = useState(SPAN_DEFAULTS.start);
@@ -685,15 +550,6 @@ function NBackDrill({ onBest }: { onBest: (n: number) => void }) {
         {running ? "Match" : over ? "Play again" : "Start"}
       </button>
     </>
-  );
-}
-
-function Result({ big, children }: { big: string; children?: ReactNode }) {
-  return (
-    <div className="text-center" aria-live="polite">
-      <p className="font-display text-6xl font-semibold">{big}</p>
-      {children && <p className="mx-auto mt-4 max-w-md text-white/85">{children}</p>}
-    </div>
   );
 }
 
@@ -1260,11 +1116,6 @@ function PictureIcon({ picture, className }: { picture: Picture; className: stri
   const { Icon, color } = picture;
   return <Icon className={className} style={{ color }} fill="currentColor" fillOpacity={0.2} aria-hidden="true" />;
 }
-
-const clock = (ms: number) => {
-  const s = Math.round(ms / 1000);
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-};
 
 function PairsDrill({ onBest }: { onBest: (n: number) => void }) {
   const [settings, setSettings] = useState<PairOptions>(PAIRS_DEFAULTS);

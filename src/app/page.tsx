@@ -21,7 +21,6 @@ const LIVE = [
   "/puzzles",
   "/primer",
   "/attention",
-  "/loci",
 ];
 
 const WINGS: [string, string][] = [

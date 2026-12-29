@@ -56,7 +56,7 @@ const BANK: Record<WordKind, string[]> = {
 export const drawWords = (kind: WordKind, n: number) => pick(BANK[kind], n);
 
 /** How many single-letter changes turn one word into the other. */
-function distance(a: string, b: string) {
+export function distance(a: string, b: string) {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
     const next = [i];
