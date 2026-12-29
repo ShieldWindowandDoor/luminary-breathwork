@@ -39,7 +39,7 @@ const DRILLS: Drill[] = [
     id: "span",
     name: "Numbers",
     best: (n) => `${n} digits`,
-    how: "Digits appear, then hide. Type them back. Each correct answer adds one more digit.",
+    how: "Digits appear, then hide. Type them back and press Enter. Press Enter again for the next number.",
     tip: "Break them into twos or threes. 471936 is easier as 471 and 936.",
     aim: "Most adults reach about seven forward and five in reverse.",
   },
@@ -276,42 +276,107 @@ function Countdown({ ms }: { ms: number }) {
   );
 }
 
+type SpanOptions = { start: number; climb: boolean; seconds: number; extra: number };
+const SPAN_KEY = "lum-memory-numbers-v1";
+const SPAN_DEFAULTS: SpanOptions = { start: 4, climb: true, seconds: 2.5, extra: 0.5 };
+const SPAN_MIN = 3;
+const SPAN_MAX = 20;
+const clamp = (n: number, low: number, high: number) => Math.min(high, Math.max(low, n));
+
+function loadSpanOptions(): SpanOptions {
+  try {
+    const s = JSON.parse(localStorage.getItem(SPAN_KEY) || "{}") as Partial<SpanOptions>;
+    return {
+      start: clamp(Math.round(Number(s.start ?? SPAN_DEFAULTS.start)) || SPAN_DEFAULTS.start, SPAN_MIN, SPAN_MAX),
+      climb: s.climb ?? SPAN_DEFAULTS.climb,
+      seconds: clamp(Number(s.seconds ?? SPAN_DEFAULTS.seconds) || SPAN_DEFAULTS.seconds, 0.5, 20),
+      extra: [0, 0.5, 1, 2].includes(Number(s.extra)) ? Number(s.extra) : SPAN_DEFAULTS.extra,
+    };
+  } catch {
+    return SPAN_DEFAULTS;
+  }
+}
+
+/** The time you set is for four digits. Each digit after that can add a little more. */
+const spanSeconds = (o: SpanOptions, len: number) => o.seconds + Math.max(0, len - 4) * o.extra;
+const secs = (n: number) => `${Number(n.toFixed(1))} s`;
+
 function SpanDrill({ onBest }: { onBest: (n: number) => void }) {
-  const [len, setLen] = useState(4);
+  const [opts, setOpts] = useState<SpanOptions>(SPAN_DEFAULTS);
+  const [len, setLen] = useState(SPAN_DEFAULTS.start);
   const [back, setBack] = useState(false);
   const [secret, setSecret] = useState("");
   const [phase, setPhase] = useState<"idle" | "show" | "type" | "result">("idle");
   const [guess, setGuess] = useState("");
   const [note, setNote] = useState("");
   const [misses, setMisses] = useState(0);
+  const [tally, setTally] = useState({ right: 0, tries: 0 });
   const { after } = useTimer();
   const input = useRef<HTMLInputElement>(null);
+  const busy = phase === "show" || phase === "type";
+
+  useEffect(() => {
+    const saved = loadSpanOptions();
+    setOpts(saved);
+    setLen(saved.start);
+  }, []);
 
   useEffect(() => {
     if (phase === "type") input.current?.focus({ preventScroll: true });
   }, [phase]);
+
+  const change = (patch: Partial<SpanOptions>) => {
+    const next = { ...opts, ...patch };
+    setOpts(next);
+    try {
+      localStorage.setItem(SPAN_KEY, JSON.stringify(next));
+    } catch {
+      // Private browsing: the choice lasts until the page closes.
+    }
+  };
+
+  const startAgain = () => {
+    setMisses(0);
+    setTally({ right: 0, tries: 0 });
+    setPhase("idle");
+    setNote("");
+    setGuess("");
+  };
+
+  const setLength = (n: number) => {
+    const next = clamp(n, SPAN_MIN, SPAN_MAX);
+    setLen(next);
+    change({ start: next });
+    startAgain();
+  };
 
   const deal = () => {
     setSecret(digits(len));
     setGuess("");
     setNote("");
     setPhase("show");
-    after(900 + len * 350, () => setPhase("type"));
+    after(spanSeconds(opts, len) * 1000, () => setPhase("type"));
   };
 
   const check = () => {
     const got = guess.replace(/\D/g, "");
     if (phase !== "type" || !got) return;
     const want = back ? [...secret].reverse().join("") : secret;
+    const right = got === want;
     setPhase("result");
-    if (got === want) {
-      onBest(len);
-      setLen(len + 1);
-      setMisses(0);
-      setNote(`Correct. Next up: ${len + 1} digits.`);
+    setTally((s) => ({ right: s.right + (right ? 1 : 0), tries: s.tries + 1 }));
+    if (right) onBest(len);
+
+    if (!opts.climb) {
+      setNote(right ? "Correct." : `You typed ${got}.`);
       return;
     }
-    if (misses >= 1 && len > 3) {
+    if (right) {
+      const next = Math.min(SPAN_MAX, len + 1);
+      setLen(next);
+      setMisses(0);
+      setNote(`Correct. Next up: ${next} digits.`);
+    } else if (misses >= 1 && len > SPAN_MIN) {
       setLen(len - 1);
       setMisses(0);
       setNote(`You typed ${got}. Let’s go back to ${len - 1} digits.`);
@@ -321,29 +386,41 @@ function SpanDrill({ onBest }: { onBest: (n: number) => void }) {
     }
   };
 
+  const stepBtn =
+    "h-10 w-10 rounded-[8px] bg-white/15 text-xl font-bold hover:bg-white/25 disabled:opacity-40";
+
   return (
     <>
       <StageTop
-        left={phase === "show" || phase === "type" ? `${secret.length} digits` : `${len} digits next`}
+        left={
+          <>
+            {busy ? `${secret.length} digits` : `${len} digits next`}
+            {tally.tries > 0 && (
+              <span className="ml-3 font-medium text-white/85">
+                {tally.right} of {tally.tries} right
+              </span>
+            )}
+          </>
+        }
         right={
           <Segments
             label="Order"
             options={[["f", "Forward"], ["b", "Reverse"]]}
             value={back ? "b" : "f"}
-            disabled={phase === "show" || phase === "type"}
+            disabled={busy}
             onPick={(v) => {
               setBack(v === "b");
-              setLen(4);
-              setMisses(0);
-              setPhase("idle");
-              setNote("");
+              setLen(opts.start);
+              startAgain();
             }}
           />
         }
       />
       <div
         aria-live="polite"
-        className="flex flex-1 items-center justify-center break-all py-8 text-center text-5xl font-bold tabular-nums tracking-[0.14em] sm:text-6xl"
+        className={`flex flex-1 items-center justify-center break-all py-8 text-center font-bold tabular-nums tracking-[0.14em] ${
+          len > 12 ? "text-4xl sm:text-5xl" : "text-5xl sm:text-6xl"
+        }`}
       >
         {phase === "idle" ? "Ready?" : phase === "type" ? "•".repeat(secret.length) : secret}
       </div>
@@ -358,20 +435,83 @@ function SpanDrill({ onBest }: { onBest: (n: number) => void }) {
           else if (phase !== "show") deal();
         }}
       >
+        {/* Read-only between turns, not disabled, so Enter keeps working for the next number. */}
         <input
           ref={input}
           value={guess}
           onChange={(e) => setGuess(e.target.value)}
-          disabled={phase !== "type"}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && e.repeat) e.preventDefault();
+          }}
+          readOnly={phase !== "type"}
           aria-label="Type the digits"
           autoComplete="off"
           inputMode="numeric"
-          className="min-w-0 flex-1 rounded-[10px] bg-white px-4 py-3 text-xl tracking-[0.08em] text-ink outline-none focus:ring-3 focus:ring-gold disabled:bg-white/15 disabled:text-white/60"
+          className={`min-w-0 flex-1 rounded-[10px] px-4 py-3 text-xl tracking-[0.08em] outline-none focus:ring-3 focus:ring-gold ${
+            phase === "type" ? "bg-white text-ink" : "bg-white/15 text-white/70"
+          }`}
         />
         <button className={goldBtn} disabled={phase === "show"}>
           {phase === "type" ? "Check" : phase === "result" ? "Next" : "Start"}
         </button>
       </form>
+
+      <fieldset disabled={busy} className="mt-6 space-y-4 border-t border-white/20 pt-5 disabled:opacity-50">
+        <legend className="sr-only">Options</legend>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="font-semibold">Number length</span>
+          <span className="flex items-center gap-2">
+            <button type="button" aria-label="Shorter" className={stepBtn} disabled={len <= SPAN_MIN} onClick={() => setLength(len - 1)}>
+              −
+            </button>
+            <span className="w-24 text-center font-bold tabular-nums">{len} digits</span>
+            <button type="button" aria-label="Longer" className={stepBtn} disabled={len >= SPAN_MAX} onClick={() => setLength(len + 1)}>
+              +
+            </button>
+          </span>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="font-semibold">When you get it right</span>
+          <Segments
+            label="When you get it right"
+            options={[["up", "Add a digit"], ["stay", "Stay at this length"]]}
+            value={opts.climb ? "up" : "stay"}
+            onPick={(v) => {
+              change({ climb: v === "up", start: len });
+              startAgain();
+            }}
+          />
+        </div>
+        <label className="block">
+          <span className="flex justify-between gap-3 font-semibold">
+            Time to memorize {opts.extra > 0 ? "4 digits" : ""}
+            <span className="tabular-nums">{secs(opts.seconds)}</span>
+          </span>
+          <input
+            type="range"
+            min={0.5}
+            max={20}
+            step={0.5}
+            value={opts.seconds}
+            onChange={(e) => change({ seconds: Number(e.target.value) })}
+            className="mt-1 h-8 w-full cursor-pointer accent-gold"
+          />
+        </label>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="font-semibold">Extra time per added digit</span>
+          <Segments
+            label="Extra time per added digit"
+            options={[[0, "None"], [0.5, "½ s"], [1, "1 s"], [2, "2 s"]]}
+            value={opts.extra}
+            onPick={(v) => change({ extra: v })}
+          />
+        </div>
+        <p className="text-white/85">
+          {opts.extra > 0
+            ? `You get ${[4, 7, 10].map((n) => `${secs(spanSeconds(opts, n))} for ${n} digits`).join(", ")}.`
+            : "Every number stays up for the same time."}
+        </p>
+      </fieldset>
     </>
   );
 }
