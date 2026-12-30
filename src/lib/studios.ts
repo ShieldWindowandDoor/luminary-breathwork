@@ -13,7 +13,7 @@ export const STUDIOS: Studio[] = [
     href: "/primer",
     title: "Start here",
     kicker: "Mind",
-    blurb: "A short tour of the rooms and how XP works.",
+    blurb: "What is in each room, and a first thing to try today.",
     status: "live",
   },
   {
@@ -56,6 +56,13 @@ export const STUDIOS: Studio[] = [
     title: "Memory",
     kicker: "Mind",
     blurb: "Seven games, from phone numbers and names to matching pairs and a memory palace.",
+    status: "live",
+  },
+  {
+    href: "/patience",
+    title: "Patience",
+    kicker: "Mind",
+    blurb: "Seven games about waiting, going slowly and holding back.",
     status: "live",
   },
   {

@@ -6,6 +6,7 @@ import { HOUSE_HERO, studioArt } from "@/lib/house-art";
 const LIVE = [
   "/breathwork",
   "/memory",
+  "/patience",
   "/chess",
   "/esp",
   "/reaction",

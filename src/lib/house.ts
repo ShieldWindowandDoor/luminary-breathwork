@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/client";
 import { loadMemoryBests } from "@/lib/memory/scores";
+import { loadPatienceBests } from "@/lib/patience/scores";
 import { loadBests as loadChessBests } from "@/lib/chess/scores";
 import { loadYogaHolds, longestHold } from "@/lib/yoga/holds";
 import { loadNights, lucidCount, nightStreak } from "@/lib/dreams/log";
@@ -19,6 +20,7 @@ export function localBests(): { game: string; score: number; unit: string; lower
   if (typeof window === "undefined") return [];
   const reaction = Number(localStorage.getItem("lum-reaction-v1"));
   const memory = loadMemoryBests();
+  const patience = loadPatienceBests();
   const chess = loadChessBests();
   const yogaLong = longestHold(loadYogaHolds());
   const dreamNights = loadNights();
@@ -32,6 +34,11 @@ export function localBests(): { game: string; score: number; unit: string; lower
     memory.names ? { game: "memory-names", score: memory.names, unit: "names", lower: false } : null,
     memory.grid ? { game: "memory-grid", score: memory.grid, unit: "squares", lower: false } : null,
     memory.palace ? { game: "memory-palace", score: memory.palace, unit: "right", lower: false } : null,
+    patience.still ? { game: "patience-still", score: patience.still, unit: "min", lower: false } : null,
+    patience.trace ? { game: "patience-trace", score: patience.trace, unit: "s", lower: false } : null,
+    patience.pot ? { game: "patience-pot", score: patience.pot, unit: "coins", lower: false } : null,
+    patience.garden ? { game: "patience-garden", score: patience.garden, unit: "days", lower: false } : null,
+    patience.cards ? { game: "patience-cards", score: patience.cards, unit: patience.cards === 1 ? "win" : "wins", lower: false } : null,
     chess.find ? { game: "chess-find", score: chess.find, unit: "hits", lower: false } : null,
     chess.color ? { game: "chess-color", score: chess.color, unit: "hits", lower: false } : null,
     chess.knight ? { game: "chess-knight", score: chess.knight, unit: "hits", lower: false } : null,
@@ -66,6 +73,11 @@ export function gameLabel(game: string) {
     "memory-names": "Names",
     "memory-grid": "Grid",
     "memory-palace": "Memory palace",
+    "patience-still": "Do nothing",
+    "patience-trace": "Slow hand",
+    "patience-pot": "Hold out, best pot",
+    "patience-garden": "Longest flower",
+    "patience-cards": "Solitaire",
     "chess-find": "Find square",
     "chess-color": "Square color",
     "chess-knight": "Knight rays",

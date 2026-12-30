@@ -4,6 +4,7 @@ export const HOUSE_HERO = "/house/lum-hero-house.jpg";
 export const STUDIO_ART: Record<string, string> = {
   "/breathwork": "/house/lum-hero-breathwork.jpg",
   "/memory": "/house/lum-hero-memory.jpg",
+  "/patience": "/house/lum-hero-meditation.jpg",
   "/chess": "/house/lum-hero-chess.jpg",
   "/esp": "/house/lum-hero-esp.jpg",
   "/reaction": "/house/lum-hero-reaction.jpg",

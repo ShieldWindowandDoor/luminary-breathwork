@@ -2,7 +2,6 @@ import { PSYCHIC_CHAPTERS } from "@/lib/psychic/chapters";
 import { MEDIUM_CHAPTERS } from "@/lib/mediumship/chapters";
 import { CHRISTOS_CHAPTERS } from "@/lib/christos/chapters";
 import { DREAM_CHAPTERS } from "@/lib/dreams/chapters";
-import { PRIMER_CHAPTERS } from "@/lib/primer/chapters";
 import { CONVERSATION_CHAPTERS } from "@/lib/conversation/chapters";
 import { MEDITATION_CHAPTERS } from "@/lib/meditation/chapters";
 import { ATTENTION_CHAPTERS } from "@/lib/attention/chapters";
@@ -12,7 +11,6 @@ import { MODULES } from "@/lib/law/curriculum";
 import { loadProgress as loadLaw } from "@/lib/law/progress";
 
 export const HOUSE_PATHS = [
-  { id: "primer", href: "/primer", title: "Start here", chapters: PRIMER_CHAPTERS },
   { id: "psychic", href: "/psychic", title: "Psychic", chapters: PSYCHIC_CHAPTERS },
   { id: "mediumship", href: "/mediumship", title: "Mediumship", chapters: MEDIUM_CHAPTERS },
   { id: "christos", href: "/christos", title: "Christos", chapters: CHRISTOS_CHAPTERS },
